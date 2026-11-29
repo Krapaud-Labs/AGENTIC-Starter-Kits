@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+if [ "${AGENTIC_NON_INTERACTIVE:-false}" = "true" ]; then
+  echo "INPUT: mode non interactif, aucune question ne peut modifier le runtime." >&2
+  exit 4
+fi
 if root="$(git rev-parse --show-toplevel 2>/dev/null)"; then config="$root/.claude"; else config="$(cd "$script_dir/.." && pwd)"; fi
 mkdir -p "$config"
 state="$config/RUNTIME-STATE.md"

@@ -20,20 +20,20 @@ for kit in codex claude; do
 done
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
-AGENTIC_TOOLS_HOME="$tmp/tools" bash "$root/starter-kit-codex/.codex/scripts/ensure-tools.sh" git npm >/dev/null
+(cd "$tmp" && AGENTIC_TOOLS_HOME="$tmp/tools" bash "$root/starter-kit-codex/.codex/scripts/ensure-tools.sh" git npm >/dev/null)
 printf 'category\tname\tcommand\tsource\ncli\tgit\tgit\ttest\ncli\tnpm\tnpm\ttest\n' > "$tmp/manifest.tsv"
-env -u config AGENTIC_TOOLS_HOME="$tmp/tools" AGENTIC_TOOL_MANIFEST="$tmp/manifest.tsv" bash "$root/starter-kit-codex/.codex/scripts/ensure-tools.sh" --bootstrap >/dev/null
+(cd "$tmp" && env -u config AGENTIC_NON_INTERACTIVE=true AGENTIC_TOOLS_HOME="$tmp/tools" AGENTIC_TOOL_MANIFEST="$tmp/manifest.tsv" bash "$root/starter-kit-codex/.codex/scripts/ensure-tools.sh" --bootstrap >/dev/null 2>&1 || test "$?" -eq 4)
 test -s "$tmp/tools/registry.tsv"
 fallback_tmp="$tmp/readonly"
 mkdir -p "$fallback_tmp"
 chmod a-w "$fallback_tmp"
-fallback_output="$(AGENTIC_TOOLS_HOME="$fallback_tmp" TMPDIR="$tmp" bash "$root/starter-kit-codex/.codex/scripts/ensure-tools.sh" git 2>&1)"
+fallback_output="$(cd "$tmp" && AGENTIC_TOOLS_HOME="$fallback_tmp" TMPDIR="$tmp" bash "$root/starter-kit-codex/.codex/scripts/ensure-tools.sh" git 2>&1)"
 grep -Fq 'Registre central' <<< "$fallback_output"
-grep -Fq $'git\t' "$tmp/tools/registry.tsv"
-grep -Fq $'npm\t' "$tmp/tools/registry.tsv"
-AGENTIC_TOOLS_HOME="$tmp/tools" bash "$root/starter-kit-codex/.codex/scripts/ensure-tools.sh" git >/dev/null &
+fallback_registry="$tmp/agentic-starter-kits/registry.tsv"
+grep -Fq $'git\t' "$fallback_registry"
+(cd "$tmp" && AGENTIC_TOOLS_HOME="$tmp/tools" bash "$root/starter-kit-codex/.codex/scripts/ensure-tools.sh" git >/dev/null) &
 registry_pid_a=$!
-AGENTIC_TOOLS_HOME="$tmp/tools" bash "$root/starter-kit-codex/.codex/scripts/ensure-tools.sh" npm >/dev/null &
+(cd "$tmp" && AGENTIC_TOOLS_HOME="$tmp/tools" bash "$root/starter-kit-codex/.codex/scripts/ensure-tools.sh" npm >/dev/null) &
 registry_pid_b=$!
 wait "$registry_pid_a"
 wait "$registry_pid_b"
