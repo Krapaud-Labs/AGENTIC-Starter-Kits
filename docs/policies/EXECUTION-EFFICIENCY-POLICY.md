@@ -1,5 +1,23 @@
 # Politique d'efficacité d'exécution
 
+## Routage par mode
+
+Chaque demande reçoit un seul mode avant le premier outil.
+
+| Mode | Usage | Contrôles avant livraison |
+|---|---|---|
+| `intake-fast` | Initialisation d'un projet | inventaire, cadrage, documentation minimale, tracker et livraison de l'onboarding |
+| `quick-fix` | Correction ciblée | agent de domaine et tests directement concernés |
+| `feature` | Fonctionnalité ou refonte limitée | implémentation complète et validation finale proportionnée |
+| `global-feature` | Plusieurs pages ou dashboards liés | socle partagé, lots parallèles et revue finale groupée |
+| `audit` | Demande explicite d'audit complet | matrice exhaustive et agents de revue requis |
+
+Les modes `intake-fast`, `quick-fix`, `feature` et `global-feature` n'activent jamais automatiquement l'audit exhaustif. Le mode `audit` est le seul mode qui l'active par défaut.
+
+Le work item déclare `orchestration_mode`, `max_inventory_passes=1`, `max_correction_cycles=2`, `max_full_audits=1` et `audit_requested`. Une phase terminée ne peut pas être relancée sans changement de code, de preuve, de configuration, de SHA ou de demande explicite.
+
+Une initialisation `intake-fast` ne construit pas le produit et ne lance pas d'audit responsive, navigateur, accessibilité, performance ou sécurité exhaustif. Elle crée le cahier, le profil, la conception initiale, le tracker et le backlog, puis livre l'onboarding selon le Git Flow.
+
 Cette politique réduit la durée et le nombre d'appels sans supprimer les contrôles obligatoires.
 
 ## Plan unique par carte ou feature

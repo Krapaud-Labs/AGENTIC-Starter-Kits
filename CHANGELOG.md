@@ -1,5 +1,12 @@
 ## Unreleased
 
+## 2.0.37 - 2026-11-29
+
+- Ajoute les modes `intake-fast`, `quick-fix`, `feature`, `global-feature` et `audit`.
+- Empêche une demande courante de déclencher automatiquement un audit exhaustif.
+- Borne les inventaires, cycles de correction et audits complets par work item.
+- Ajoute un test de scénario commun Codex et Claude pour le routage proportionné.
+
 ## 2.0.36 - 2026-11-29
 
 - Ajoute un mode de refonte frontend globale pour traiter plusieurs dashboards comme une seule feature.

@@ -1,8 +1,8 @@
 # Politique d'efficacité d'exécution
 
-Appliquer la politique commune située dans `docs/policies/EXECUTION-EFFICIENCY-POLICY.md`. Une carte ou feature utilise un plan unique, une branche unique et une PR finale unique. Les agents spécialisés sont activés dans le même cycle, leurs lots sont non recouvrants, les audits sont consolidés et les revalidations identiques sont interdites sans changement d'état.
+Appliquer la politique commune située dans `docs/policies/EXECUTION-EFFICIENCY-POLICY.md`. Chaque demande reçoit un mode parmi `intake-fast`, `quick-fix`, `feature`, `global-feature` et `audit`. Une carte ou feature utilise un plan unique, une branche unique et une PR finale unique. Les agents spécialisés sont activés dans le même cycle, leurs lots sont non recouvrants, les audits sont consolidés et les revalidations identiques sont interdites sans changement d'état.
 
-Déclarer dans `RUNTIME-STATE.md` le mode `work_item_mode` parmi `quick-fix`, `feature` et `audit`, ainsi que `exhaustive_audit_required`. `quick-fix` n'active ni audit indépendant ni validation responsive globale. `feature` réalise une seule validation finale proportionnée. `audit` seul active la matrice exhaustive, sauf demande explicite ou risque critique documenté.
+Déclarer dans `RUNTIME-STATE.md` `orchestration_mode`, `work_item_mode`, `audit_requested`, `max_correction_cycles=2` et `max_full_audits=1`. Les modes rapides n'activent pas la matrice exhaustive. `audit` seul l'active par défaut.
 
 Le Coordinateur doit exécuter une passe d'inventaire, une passe de correction groupée et une revalidation finale. Il limite chaque agent à une relance, change d'approche après deux échecs identiques et poursuit les actions autonomes sans demander « continue » ou une confirmation intermédiaire déjà autorisée.
 

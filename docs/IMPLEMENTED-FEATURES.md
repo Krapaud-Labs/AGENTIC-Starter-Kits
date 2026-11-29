@@ -6,7 +6,14 @@ Ce document est la référence synthétique du comportement livré par les kits.
 
 | Élément | État | Preuve |
 |---|---|---|
-| Version actuelle | `2.0.36` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
+| Version actuelle | `2.0.37` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
+
+## Version 2.0.37
+
+- Route chaque demande vers un mode d orchestration proportionné.
+- Accélère l initialisation avec `intake-fast` sans audit produit exhaustif.
+- Réserve l audit complet au mode `audit` ou à une demande explicite.
+- Ajoute des budgets de passes, cycles et audits vérifiables.
 
 ## Version 2.0.36
 
