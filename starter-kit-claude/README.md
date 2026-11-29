@@ -2,7 +2,7 @@
 
 La version 2.0 inclut le runtime canonique, la migration shared et les contrôles de release multi-plateforme.
 
-![Version du kit](https://img.shields.io/badge/version-2.0.35-blue.svg)
+![Version du kit](https://img.shields.io/badge/version-2.0.36-blue.svg)
 
 Les gestionnaires sélectionnables (local, Trello ou GitHub Projects) suivent la politique commune dans `starter-kit-claude/.claude/policies/PROJECT-TRACKER-VISUAL-SYSTEM.md`.
 
@@ -12,7 +12,7 @@ Lorsqu'une décision utilisateur est indispensable, le Coordinateur émet un que
 
 Les outils manquants sont recherchés dans le registre partagé puis proposés dans un questionnaire avant toute installation.
 
-La version 2.0.35 impose la refonte desktop avant la QA responsive, la délégation frontend réelle, la preuve Docker sur le SHA livré et un audit visuel final regroupé.
+La version 2.0.36 traite les refontes multi-pages comme un lot global, répartit les lots indépendants entre agents frontend et borne les audits finaux.
 
 Les rapports spécialistes sont maintenant contrôlés par le hook de fin.
 

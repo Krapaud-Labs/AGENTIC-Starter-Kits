@@ -1,5 +1,12 @@
 ## Unreleased
 
+## 2.0.36 - 2026-11-29
+
+- Ajoute un mode de refonte frontend globale pour traiter plusieurs dashboards comme une seule feature.
+- Autorise plusieurs agents frontend sur des lots non recouvrants après construction du socle partagé.
+- Borne les corrections à deux cycles et interdit les audits répétés sans changement d état.
+- Ajoute un scénario de test Codex et Claude pour empêcher les audits page par page pendant l implémentation.
+
 ## 2.0.35 - 2026-11-29
 
 - Ajoute un pipeline frontend obligatoire avec refonte desktop avant QA responsive.

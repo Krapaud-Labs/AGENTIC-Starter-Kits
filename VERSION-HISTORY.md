@@ -1,5 +1,7 @@
 # Historique des versions
 
+| 2.0.36 | 2026-11-29 | Ajoute le mode de refonte frontend globale avec lots parallèles, cycles bornés et audit final unique. |
+
 | 2.0.35 | 2026-11-29 | Impose le pipeline frontend desktop puis responsive et la preuve Docker sur le SHA livré. |
 
 | 2.0.34 | 2026-11-27 | Empêche les boucles de démarrage liées à une synchronisation lente ou répétée. |
