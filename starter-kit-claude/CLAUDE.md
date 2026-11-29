@@ -1,5 +1,5 @@
 # Point d'entrée Claude
-<!-- ENTRYPOINT-CONTRACT: 2.0.37 -->
+<!-- ENTRYPOINT-CONTRACT: 2.1.0 -->
 
 ## Contrat obligatoire de chaque nouveau chat
 

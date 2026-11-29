@@ -6,7 +6,14 @@ Ce document est la référence synthétique du comportement livré par les kits.
 
 | Élément | État | Preuve |
 |---|---|---|
-| Version actuelle | `2.0.37` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
+| Version actuelle | `2.1.0` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
+
+## Version 2.1.0
+
+- Ajoute quatre phases obligatoires pour limiter les reprises inutiles.
+- Réutilise les preuves existantes par empreinte et interdit les analyses identiques sans changement.
+- Borne les Goals, agents, cycles, audits et PR par work item.
+- Rend l initialisation et les features courantes rapides par défaut.
 
 ## Version 2.0.37
 
