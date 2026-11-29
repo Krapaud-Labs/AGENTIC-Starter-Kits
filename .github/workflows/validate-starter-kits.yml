@@ -39,6 +39,12 @@ jobs:
       - name: Validate documentation and version consistency
         run: bash scripts/check-documentation-consistency.sh
 
+      - name: Validate orchestration 2.1 modes and contract
+        run: bash tests/test-orchestration-modes.sh && bash tests/test-orchestration-2-1-contract.sh
+
+      - name: Validate global frontend orchestration contracts
+        run: bash tests/test-global-frontend-redesign.sh && bash tests/test-frontend-delivery-pipeline.sh
+
       - name: Validate executable governance gates
         run: bash scripts/test-executable-gates.sh
 

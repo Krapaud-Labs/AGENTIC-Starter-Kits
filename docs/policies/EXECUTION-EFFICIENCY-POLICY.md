@@ -18,6 +18,21 @@ Le work item déclare `orchestration_mode`, `max_inventory_passes=1`, `max_corre
 
 Une initialisation `intake-fast` ne construit pas le produit et ne lance pas d'audit responsive, navigateur, accessibilité, performance ou sécurité exhaustif. Elle crée le cahier, le profil, la conception initiale, le tracker et le backlog, puis livre l'onboarding selon le Git Flow.
 
+## Contrat 2.1 de construction rapide
+
+Chaque Goal utilise exactement quatre phases visibles et dans cet ordre :
+
+1. `discover` : inventaire ciblé et définition du périmètre.
+2. `build` : réalisation et délégation des lots indépendants.
+3. `verify` : contrôles proportionnés au mode choisi.
+4. `deliver` : documentation finale, branche, PR et synchronisation.
+
+Une phase ne peut pas revenir à la précédente sans changement d'état documenté. Le Coordinateur ne relit pas le dépôt complet, ne recrée pas le cahier, ne recrée pas le tracker et ne relance pas un agent déjà validé. Il réutilise les empreintes et les rapports existants.
+
+Les plafonds par défaut sont les suivants : une passe de découverte, une création de Goal, une activation de chaque spécialiste, deux cycles de correction, une passe de vérification finale et une PR par branche d'intégration. Un dépassement produit un rapport de dérive et déclenche une consolidation, jamais une nouvelle boucle silencieuse.
+
+Le mode `intake-fast` s'arrête après `deliver` de l'onboarding. Le mode `feature` ne lance que les tests directement concernés puis une validation finale. Le mode `global-feature` lance les lots parallèles après le socle partagé. Le mode `audit` seul peut ouvrir la matrice exhaustive.
+
 Cette politique réduit la durée et le nombre d'appels sans supprimer les contrôles obligatoires.
 
 ## Plan unique par carte ou feature
