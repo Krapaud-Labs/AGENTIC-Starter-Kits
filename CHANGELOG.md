@@ -1,5 +1,11 @@
 ## Unreleased
 
+## 2.0.35 - 2026-11-29
+
+- Ajoute un pipeline frontend obligatoire avec refonte desktop avant QA responsive.
+- Exige une délégation réelle à frontend et une reconstruction Docker depuis le SHA observé.
+- Regroupe l audit visuel final et ajoute un test de non-régression Codex et Claude.
+
 ## 2.0.34 - 2026-11-27
 
 - Ajout d'un délai maximal de synchronisation au démarrage.
