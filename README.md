@@ -2,7 +2,7 @@
 
 Kit partagé d'orchestration pour Codex et Claude Code. Il transforme une demande en processus de travail traçable, avec cahier des charges, conception, agents spécialisés, tests, GitFlow, contrôles de livraison et reprise autonome.
 
-Version actuelle : **2.1.1**.
+Version actuelle : **2.1.1**. Les points d'entrée Codex et Claude sont alignés sur cette version.
 
 [![Version](https://img.shields.io/badge/version-2.1.1-blue.svg)](VERSION)
 

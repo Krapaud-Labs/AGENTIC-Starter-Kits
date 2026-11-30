@@ -12,7 +12,7 @@ Lorsqu'une décision utilisateur est indispensable, le Coordinateur émet un que
 
 Les outils manquants sont recherchés dans le registre partagé puis proposés dans un questionnaire avant toute installation.
 
-La version 2.1.0 utilise quatre phases courtes et réutilise les preuves existantes pour éviter les analyses et audits répétés.
+La version 2.1.1 utilise quatre phases courtes, réessaie les mises à jour shared et réutilise les preuves existantes pour éviter les analyses et audits répétés.
 
 Les rapports spécialistes sont maintenant contrôlés par le hook de fin.
 
