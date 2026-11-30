@@ -1,5 +1,12 @@
 ## Unreleased
 
+## 2.1.1 - 2026-11-30
+
+- Réessaie automatiquement la synchronisation shared après un échec temporaire au lieu de bloquer définitivement le projet.
+- Augmente le délai de synchronisation de démarrage et conserve un délai de reprise contrôlé.
+- Applique le même comportement de mise à jour automatique à Codex et Claude.
+- Ajoute la validation syntaxique des deux portes de démarrage.
+
 ## 2.1.0 - 2026-11-29
 
 - Introduit le contrat de construction rapide en quatre phases `discover`, `build`, `verify`, `deliver`.

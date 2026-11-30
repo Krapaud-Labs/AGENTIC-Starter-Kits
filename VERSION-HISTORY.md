@@ -1,5 +1,7 @@
 # Historique des versions
 
+| 2.1.1 | 2026-11-30 | Synchronisation shared automatiquement retentée après échec temporaire, avec fallback local contrôlé et comportement identique Codex/Claude. |
+
 | 2.1.0 | 2026-11-29 | Version majeure d orchestration rapide avec quatre phases, routage proportionné, budgets et anti-boucles renforcés. |
 
 | 2.0.37 | 2026-11-29 | Ajoute le routage d orchestration proportionné avec mode initialisation rapide et audit explicite. |

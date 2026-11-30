@@ -150,7 +150,9 @@ Pour Claude, remplacer `codex` par `claude`.
 
 ## Mises à jour automatiques
 
-`--updates off` est le choix par défaut et recommandé pour éviter tout usage hébergé ou toute facturation inattendue. `--updates dispatch` ajoute un workflow manuel. `--updates pr` ajoute un workflow planifié qui ouvre une PR. Ces modes sont soumis à la garde de visibilité et d'usage GitHub Actions. Un workflow existant n'est ni supprimé ni écrasé automatiquement.
+En mode `shared`, chaque démarrage vérifie automatiquement la version distante puis synchronise le kit local avant toute action projet. Une erreur réseau temporaire déclenche une nouvelle tentative contrôlée au démarrage suivant; elle ne verrouille pas définitivement le projet et le kit local reste utilisable en fallback. La synchronisation est protégée par un verrou, une sauvegarde, une validation de cohérence et une restauration automatique en cas d'échec.
+
+`--updates off` concerne uniquement le workflow GitHub Actions hébergé et n'empêche pas la mise à jour locale shared au démarrage. `--updates dispatch` ajoute un workflow manuel. `--updates pr` ajoute un workflow planifié qui ouvre une PR. Ces modes sont soumis à la garde de visibilité et d'usage GitHub Actions. Un workflow existant n'est ni supprimé ni écrasé automatiquement.
 
 Le kit n'active aucun service payant sans approbation explicite. Pour un dépôt privé, ne pas supposer que GitHub Actions est gratuit.
 
