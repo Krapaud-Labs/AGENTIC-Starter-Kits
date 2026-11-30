@@ -55,12 +55,15 @@ bash "$script_dir/check-kit-update.sh" >/dev/null 2>"$project_config/.kit-update
 if [ "$status" -ne 0 ]; then
   if [ "$status" -eq 3 ] && [ -x "$script_dir/sync-workspace-kit.sh" ]; then
     sync_attempt="$project_config/.sync-attempted"
-    sync_timeout_seconds="${KIT_SYNC_TIMEOUT_SECONDS:-30}"
-    if [ -f "$sync_attempt" ] && [ "$(cat "$sync_attempt" 2>/dev/null || true)" = "failed" ]; then
-      echo "KIT-SESSION: synchronisation déjà échouée dans cette session; utilisation du kit local" >&2
+    sync_timeout_seconds="${KIT_SYNC_TIMEOUT_SECONDS:-120}"
+    now_epoch="$(date +%s)"
+    retry_after_seconds="${KIT_SYNC_RETRY_AFTER_SECONDS:-300}"
+    last_attempt="$(sed -n 's/^failed_at=//p' "$sync_attempt" 2>/dev/null | head -1 || true)"
+    if [ -n "$last_attempt" ] && [ "$last_attempt" -ge 0 ] 2>/dev/null && [ $((now_epoch - last_attempt)) -lt "$retry_after_seconds" ]; then
+      echo "KIT-SESSION: synchronisation échouée récemment; nouvelle tentative après ${retry_after_seconds}s" >&2
       status=2
     else
-      printf 'running\n' > "$sync_attempt"
+      printf 'running\nattempted_at=%s\n' "$now_epoch" > "$sync_attempt"
       bash "$script_dir/sync-workspace-kit.sh" >> "$project_config/.kit-update-error" 2>&1 &
       sync_pid=$!
       sync_elapsed=0
@@ -71,7 +74,7 @@ if [ "$status" -ne 0 ]; then
       if kill -0 "$sync_pid" 2>/dev/null; then
         kill "$sync_pid" 2>/dev/null || true
         wait "$sync_pid" 2>/dev/null || true
-        printf 'failed\n' > "$sync_attempt"
+        printf 'failed_at=%s\n' "$(date +%s)" > "$sync_attempt"
         echo "KIT-SESSION: synchronisation interrompue après ${sync_timeout_seconds}s; utilisation du kit local" >&2
         status=2
       elif wait "$sync_pid"; then
@@ -79,7 +82,7 @@ if [ "$status" -ne 0 ]; then
         status=0
         verification_mode=remote-updated
       else
-        printf 'failed\n' > "$sync_attempt"
+        printf 'failed_at=%s\n' "$(date +%s)" > "$sync_attempt"
         status=2
       fi
     fi

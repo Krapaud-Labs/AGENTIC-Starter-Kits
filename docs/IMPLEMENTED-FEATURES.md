@@ -6,7 +6,13 @@ Ce document est la référence synthétique du comportement livré par les kits.
 
 | Élément | État | Preuve |
 |---|---|---|
-| Version actuelle | `2.1.0` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
+| Version actuelle | `2.1.1` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
+
+## Version 2.1.1
+
+- Réessaie automatiquement les synchronisations shared après un échec temporaire.
+- Évite qu'un échec ancien bloque les mises à jour des sessions suivantes.
+- Utilise le même garde de reprise pour Codex et Claude.
 
 ## Version 2.1.0
 
