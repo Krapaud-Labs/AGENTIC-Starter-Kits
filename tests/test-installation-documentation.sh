@@ -17,7 +17,7 @@ for required in \
   '--langfuse vps' \
   'LANGFUSE_PUBLIC_KEY' \
   'Cahier-des-Charges' \
-  'projet déjà existant' \
+  'Projet déjà existant' \
   'GitFlow'; do
   grep -Fq -- "$required" "$guide"
 done

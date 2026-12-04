@@ -2,7 +2,7 @@
 
 La version 2.0 inclut le runtime canonique, la migration shared et les contrôles de release multi-plateforme.
 
-![Version du kit](https://img.shields.io/badge/version-2.1.9-blue.svg)
+![Version du kit](https://img.shields.io/badge/version-2.1.10-blue.svg)
 
 Les gestionnaires sélectionnables (local, Trello ou GitHub Projects) suivent la politique commune dans `starter-kit-codex/.codex/policies/PROJECT-TRACKER-VISUAL-SYSTEM.md`.
 
@@ -14,7 +14,7 @@ Les outils manquants sont recherchés dans le registre partagé puis proposés d
 
 Python 3.11 ou plus récent est requis pour les scripts TOML. Si aucun interpréteur compatible n’est disponible, le bootstrap demande l’accord, puis installe uv et Python 3.12 dans `AGENTIC_TOOLS_HOME/python`; l’installation n’est jamais silencieuse. Les scripts d’initialisation vérifient ce prérequis avant de modifier le projet.
 
-La version 2.1.9 corrige le registre d’outils et le provisionnement central de Python, ajoute des préflights sans mutation partielle et aligne l’approbation Codex/Claude. Elle conserve Langfuse, les phases courtes, les questionnaires persistants, Playwright et les preuves réutilisables.
+La version 2.1.10 borne à 30 secondes la synchronisation distante au démarrage, l’isole dans son groupe de processus et arrête ses sous-processus avant le fallback local tracé. La CI exécute toute la suite des contrats shell Codex et Claude. La version 2.1.9 corrige le registre d’outils, le consentement avant installation et le provisionnement partagé de Python.
 
 Les rapports spécialistes sont maintenant contrôlés par le hook de fin.
 

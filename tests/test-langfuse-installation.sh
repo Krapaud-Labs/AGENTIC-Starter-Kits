@@ -4,6 +4,8 @@ set -euo pipefail
 root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
+export AGENTIC_KIT_HOME="$tmp/shared-kits"
+export AGENTIC_TOOLS_HOME="$tmp/shared-tools"
 
 run_install() {
   local target="$1" mode="$2" url="${3:-}"

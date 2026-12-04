@@ -1,5 +1,12 @@
 ## Unreleased
 
+## 2.1.10 - 2026-12-04
+
+- Limite à 30 secondes par défaut la synchronisation du kit au démarrage, l’exécute dans un groupe de processus isolé et arrête aussi ses descendants avant le fallback local.
+- Intègre toute la suite des tests shell dans un seul runner CI afin qu’aucun contrat existant ne soit omis.
+- Corrige les tests qui vérifiaient des formulations historiques au lieu des contrats actuels.
+- Complète le guide d’installation avec le rôle des clés Langfuse et leur stockage local.
+
 ## 2.1.9 - 2026-12-04
 
 - Corrige les manifestes d’outils TSV et valide désormais leur structure réelle.

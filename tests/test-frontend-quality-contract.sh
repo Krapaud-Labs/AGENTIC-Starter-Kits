@@ -18,7 +18,7 @@ for policy in "$codex_policy" "$claude_policy"; do
   grep -Fq 'composition indépendante' "$policy"
   grep -Fq 'Architecture obligatoire' "$policy"
   grep -Fq 'inventaire de réutilisation' "$policy"
-  grep -Fq 'audit complet' "$policy"
+  grep -Fq 'analyse complète après chaque micro-correction' "$policy"
   grep -Fq 'même SHA final' "$policy"
 done
 

@@ -40,70 +40,23 @@ jobs:
       - name: Validate documentation and version consistency
         run: bash scripts/check-documentation-consistency.sh
 
-      - name: Validate orchestration 2.1 modes and contract
-        run: bash tests/test-orchestration-modes.sh && bash tests/test-orchestration-2-1-contract.sh
-
-      - name: Validate parallel intermediate requests
-        run: bash tests/test-parallel-intermediate-request.sh
-
-      - name: Validate global frontend orchestration contracts
-        run: bash tests/test-global-frontend-redesign.sh && bash tests/test-frontend-delivery-pipeline.sh
-
-      - name: Validate Playwright visual proof policy
-        run: bash tests/test-visual-proof-policy.sh
-
-      - name: Validate synchronization diagnostics
-        run: bash tests/test-sync-diagnostics.sh
-
-      - name: Validate interactive questionnaire lock
-        run: bash tests/test-questionnaire-lock.sh
-
-      - name: Validate Langfuse installation choices
-        run: bash tests/test-langfuse-installation.sh
-
-      - name: Validate executable governance gates
-        run: bash scripts/test-executable-gates.sh
-
-      - name: Run isolated sandbox scenarios
-        run: bash scripts/test-sandbox-scenarios.sh
-      - name: Run initialization and recovery scenarios
-        run: bash tests/test-initialization-recovery-scenarios.sh
-
-      - name: Run shared synchronization transaction checks
-        run: bash tests/test-shared-sync-transaction.sh
-
-      - name: Run kit report corrector checks
-        run: bash tests/test-kit-report-corrector.sh
+      - name: Run complete shell contract suite
+        run: bash scripts/run-shell-contract-suite.sh
 
       - name: Verify central tool registry
         run: bash scripts/verify-central-tool-registry.sh
 
-      - name: Test central tool bootstrap and Python provisioning
-        run: bash scripts/test-central-tool-registry.sh
-
-      - name: Run context and cost controls
-        run: bash tests/test-context-cost-controls.sh
-
       - name: Run build, tracker and context regression tests
         run: python3 -m unittest tests/test_build_freshness_policy.py tests/test_github_project_workflow.py scripts/test_context_token_audit.py
 
-      - name: Run GitFlow and PR cadence controls
-        run: bash tests/test-gitflow-pr-efficiency.sh
-
       - name: Run report security controls
         run: python3 -m unittest tests/test_report_security.py tests/test_report_security_qa.py
-
-      - name: Validate Agentic 2.0 contract
-        run: bash tests/test-agentic-v2-contract.sh
 
       - name: Run Agentic 2.0 runtime, migration and orchestration tests
         run: python3 -m unittest tests/test_agentic_orchestration.py tests/test_migrate_agentic_card.py tests/test_runtime_v2.py
 
       - name: Run Agentic 2.0 chaos and compatibility tests
         run: python3 -m unittest tests/test_chaos_observability.py tests/test_compatibility_release.py
-
-      - name: Run isolated adapter simulations
-        run: bash scripts/test-sandbox-adapters.sh
 
       - name: Require all public READMEs for starter kit changes
         shell: bash

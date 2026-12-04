@@ -74,7 +74,7 @@ sync_started_at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 bash "$script_dir/check-kit-update.sh" >/dev/null 2>"$sync_error" || status=$?
 if [ "$status" -ne 0 ]; then
   if [ "$status" -eq 3 ] && [ -x "$script_dir/sync-workspace-kit.sh" ]; then
-    sync_timeout_seconds="${KIT_SYNC_TIMEOUT_SECONDS:-120}"
+    sync_timeout_seconds="${KIT_SYNC_TIMEOUT_SECONDS:-30}"
     now_epoch="$(date +%s)"
     retry_after_seconds="${KIT_SYNC_RETRY_AFTER_SECONDS:-300}"
     last_attempt="$(sed -n 's/^failed_at=//p' "$sync_attempt" 2>/dev/null | head -1 || true)"
@@ -84,27 +84,23 @@ if [ "$status" -ne 0 ]; then
     else
       printf 'status=running\nattempted_at=%s\nstarted_at=%s\n' "$now_epoch" "$sync_started_at" > "$sync_attempt"
       : > "$sync_error"
-      bash "$script_dir/sync-workspace-kit.sh" >> "$project_config/.kit-update-error" 2>&1 &
-      sync_pid=$!
-      sync_elapsed=0
-      while kill -0 "$sync_pid" 2>/dev/null && [ "$sync_elapsed" -lt "$sync_timeout_seconds" ]; do
-        sleep 1
-        sync_elapsed=$((sync_elapsed + 1))
-      done
-      if kill -0 "$sync_pid" 2>/dev/null; then
-        kill "$sync_pid" 2>/dev/null || true
-        wait "$sync_pid" 2>/dev/null || true
+      if bash "$script_dir/python.sh" "$script_dir/run-process-group-with-timeout.py" "$sync_timeout_seconds" bash "$script_dir/sync-workspace-kit.sh" >> "$project_config/.kit-update-error" 2>&1; then
+        sync_status=0
+      else
+        sync_status=$?
+      fi
+      if [ "$sync_status" -eq 124 ]; then
         printf 'status=failed\nfailed_at=%s\nreason=timeout\n' "$(date +%s)" > "$sync_attempt"
         write_sync_diagnostic "timeout" 124 "sync-timeout"
         echo "KIT-SESSION: synchronisation interrompue après ${sync_timeout_seconds}s; utilisation du kit local" >&2
         status=2
-      elif wait "$sync_pid"; then
+      elif [ "$sync_status" -eq 0 ]; then
         rm -f "$sync_attempt"
         rm -f "$sync_diagnostic" "$sync_error"
         status=0
         verification_mode=remote-updated
       else
-        sync_exit_code="$?"
+        sync_exit_code="$sync_status"
         printf 'status=failed\nfailed_at=%s\nreason=sync-exit\nexit_code=%s\n' "$(date +%s)" "$sync_exit_code" > "$sync_attempt"
         write_sync_diagnostic "sync-exit" "$sync_exit_code" "sync-command"
         status=2

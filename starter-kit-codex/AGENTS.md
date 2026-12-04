@@ -1,5 +1,5 @@
 # Point d'entrée Codex
-<!-- ENTRYPOINT-CONTRACT: 2.1.9 -->
+<!-- ENTRYPOINT-CONTRACT: 2.1.10 -->
 
 ## Contrat obligatoire de chaque nouveau chat
 
