@@ -21,6 +21,11 @@ script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 config_root="$(cd "$script_dir/.." && pwd)"
 project_root="$(git -C "$config_root/.." rev-parse --show-toplevel 2>/dev/null || (cd "$config_root/.." && pwd))"
 
+if ! bash "$config_root/scripts/python.sh" -c 'import sys; assert sys.version_info >= (3, 11)' >/dev/null 2>&1; then
+  echo "Initialisation arrêtée avant toute modification: Python 3.11+ doit être disponible dans le registre partagé. Lancez scripts/ensure-tools.sh --bootstrap et répondez au questionnaire." >&2
+  exit 4
+fi
+
 # Vérifier tout updater préexistant avant la première mutation du projet. Le
 # script ne désactive ni ne remplace un workflow appartenant déjà au projet.
 workflow="$project_root/.github/workflows/update-workspace-kit.yml"

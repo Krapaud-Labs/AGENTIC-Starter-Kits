@@ -6,11 +6,18 @@ Ce document est la référence synthétique du comportement livré par les kits.
 
 | Élément | État | Preuve |
 |---|---|---|
-| Version actuelle | `2.1.8` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
+| Version actuelle | `2.1.9` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
 
-## Version 2.1.8
+## Version 2.1.9
 
-- Automatise le démarrage contrôlé et la vérification de disponibilité de Langfuse local ou VPS.
+- Corrige les manifestes d’outils TSV et valide leurs champs et lignes réels.
+- Demande un accord via le questionnaire interactif avant toute installation, puis exige une réponse affirmative persistée correspondant aux outils exacts.
+- Provisionne uv et Python 3.12 dans le registre partagé après accord.
+- Arrête l’initialisation avant toute mutation si Python 3.11+ reste absent.
+- Ajoute des scénarios isolés pour le consentement, le provisionnement et les modifications partielles.
+- Sépare les prérequis `session` des outils `task` qui ne sont chargés qu à la demande.
+- Exécute les contrôles du registre central et trois contrats jusqu’ici absents de la CI.
+- Corrige les consignes de Git Flow du dépôt source et les doublons du changelog.
 
 ## Version 2.1.7
 

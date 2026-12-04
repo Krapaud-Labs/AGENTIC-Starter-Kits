@@ -1,5 +1,5 @@
 # Point d'entrée Codex
-<!-- ENTRYPOINT-CONTRACT: 2.1.8 -->
+<!-- ENTRYPOINT-CONTRACT: 2.1.9 -->
 
 ## Contrat obligatoire de chaque nouveau chat
 
@@ -103,4 +103,4 @@ Si le statut est absent ou pending, répondre uniquement en demandant le cahier 
 ## Synchronisation du kit externe
 
 Si le projet contient .workspace.toml et .codex/scripts/sync-workspace-kit.sh, exécuter ce synchroniseur au début d une nouvelle session avant toute analyse. Il vérifie la version distante, sauvegarde le kit local et ne remplace jamais le cahier des charges, le profil projet, l état d exécution, les décisions, les work items ou les journaux. Si la mise à jour échoue, conserver la version actuelle et poursuivre uniquement avec le kit local après signalement.
-Les outils CLI partagés, npm et Python sont centralisés dans AGENTIC_TOOLS_HOME. Le hook SessionStart source l environnement et lance automatiquement .codex/scripts/ensure-tools.sh --bootstrap. Si un outil de base reste absent après tentative d installation, le démarrage est refusé et aucune tâche ne commence. Les contrôles doivent conserver ce PATH partagé et ne jamais réinstaller un outil dans un projet si le registre central le fournit déjà. Les dépendances applicatives verrouillées par le projet restent locales dans leur environnement afin d éviter les conflits.
+Les outils CLI, runtimes, npm et Python réutilisables sont centralisés dans AGENTIC_TOOLS_HOME. Le hook SessionStart lance .codex/scripts/ensure-tools.sh --bootstrap, qui contrôle uniquement les prérequis marqués session. Les outils marqués task sont vérifiés avec --bootstrap --require <commande> quand le travail en a besoin, puis installés après accord avec --install --require <commande>. Une absence d outil de tâche ne bloque jamais le démarrage. Les dépendances applicatives verrouillées par le projet restent locales dans leur environnement.

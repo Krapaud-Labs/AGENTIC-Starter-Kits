@@ -12,12 +12,12 @@ La version courante est dans `VERSION`. Elle est toujours accompagnée d’une e
 
 ## Cycle d’un changement
 
-1. Créer une branche dédiée depuis `develop`.
+1. Créer une branche dédiée depuis `dev`.
 2. Déclarer dans la Pull Request l’impact produit : `major`, `minor`, `patch` ou `aucune`. Utiliser `aucune` lorsque le changement ne modifie pas ce que reçoit ou exécute un projet importateur.
 3. Utiliser un commit conventionnel : `feat`, `fix`, `docs`, `test`, `refactor`, `perf`, `security` ou `chore`.
 4. Ajouter une entrée dans `CHANGELOG.md`, section `Non publié`, pour tout changement important. Indiquer séparément les changements internes qui ne sont pas destinés à provoquer une release.
-5. Fusionner la feature dans `develop` par Pull Request validée.
-6. Pour une release, choisir le niveau SemVer, déplacer les entrées vers une section datée, mettre à jour `VERSION`, les versions `kit_version`, le README et les notes de Pull Request, puis ouvrir une Pull Request `develop` vers `main` avec la version dans son titre.
+5. Fusionner la feature dans `dev` par Pull Request validée.
+6. Pour une release, choisir le niveau SemVer, déplacer les entrées vers une section datée, mettre à jour `VERSION`, les versions `kit_version`, le README et les notes de Pull Request, puis ouvrir une Pull Request `dev` vers `main` avec la version dans son titre.
 7. Après fusion dans `main`, créer un tag annoté correspondant exactement à `VERSION` et publier les notes de release.
 
 ## Contrat de Pull Request

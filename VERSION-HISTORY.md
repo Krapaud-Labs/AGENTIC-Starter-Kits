@@ -1,5 +1,6 @@
 # Historique des versions
 
+| 2.1.9 | 2026-12-04 | Corrige le registre TSV, l’approbation du bootstrap, le provisionnement central de Python et le chargement à la demande des outils de tâche, avec scénarios de non-régression dans la CI. |
 | 2.1.8 | 2026-12-04 | Automatise le démarrage contrôlé et le contrôle de disponibilité de Langfuse. |
 
 | 2.1.7 | 2026-12-04 | Ajoute la configuration Langfuse après installation sans réinitialiser le projet. |

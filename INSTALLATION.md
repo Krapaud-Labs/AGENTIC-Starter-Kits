@@ -6,11 +6,9 @@ Ce guide explique comment importer un kit dans un nouveau projet et démarrer un
 
 Installer :
 
-- Git.
-- Bash sur macOS ou Linux.
+- Git et Bash sur macOS ou Linux.
 - Git for Windows avec Git Bash sur Windows.
-- Python 3.11 ou plus récent.
-- Ripgrep.
+- Python 3.11 ou plus récent est vérifié et peut être installé dans le registre partagé après accord explicite.
 - Codex ou Claude Code selon le kit choisi.
 
 Vérifier les outils :
@@ -23,6 +21,12 @@ rg --version
 ```
 
 Sous Windows, ouvrir Git Bash depuis la racine du projet. PowerShell peut être utilisé avec les wrappers `run.ps1` après installation de Git for Windows.
+
+### Interpréteur Python partagé
+
+Les scripts de configuration lisent les fichiers TOML et exigent Python 3.11 ou plus récent. Au démarrage, le kit recherche d’abord l’interpréteur système et celui du registre partagé. S’il en manque un, le questionnaire propose l’installation gratuite de `uv` et Python 3.12 sous `AGENTIC_TOOLS_HOME/python`, sans modifier les profils shell. Après accord, l’agent lance l’installation ciblée et vérifie le chemin ainsi que la version enregistrés. Les manifestes séparent les outils de session des outils de tâche; Docker, Node, les linters et les frameworks de test ne sont examinés que si le projet ou la tâche les requiert. Un refus laisse le projet intact; `init-project.sh` s’arrête avant toute modification.
+
+La distribution Python gérée et ses chemins sont documentés par [uv](https://docs.astral.sh/uv/guides/install-python/) et [sa référence de stockage partagé](https://docs.astral.sh/uv/reference/storage/).
 
 ## 2. Créer ou ouvrir le projet
 

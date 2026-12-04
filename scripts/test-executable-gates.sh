@@ -595,7 +595,9 @@ for kit in ("codex", "claude"):
             scripts = config / "scripts"
             scripts.mkdir(parents=True)
             shutil.copy2(generator, scripts / generator.name)
-            shutil.copy2(source_root / f"starter-kit-{kit}" / hidden / "scripts" / "python.sh", scripts / "python.sh")
+            source_scripts = source_root / f"starter-kit-{kit}" / hidden / "scripts"
+            shutil.copy2(source_scripts / "python.sh", scripts / "python.sh")
+            shutil.copy2(source_scripts / "tool-env.sh", scripts / "tool-env.sh")
             (config / "project-profile.toml").write_text(
                 "[delivery]\n"
                 'ci_trigger_mode = "pull-request-only"\n'

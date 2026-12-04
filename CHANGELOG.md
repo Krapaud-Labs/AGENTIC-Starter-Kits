@@ -1,5 +1,16 @@
 ## Unreleased
 
+## 2.1.9 - 2026-12-04
+
+- Corrige les manifestes d’outils TSV et valide désormais leur structure réelle.
+- Aligne le bootstrap Codex et Claude pour exiger un accord interactif persisté avant installation.
+- Sépare les prérequis de session des outils de tâche pour éviter les installations et blocages inutiles au démarrage.
+- Installe Python 3.12 et uv dans le registre partagé après accord, puis vérifie la version dans les scripts.
+- Refuse une initialisation avant toute mutation si Python 3.11+ reste absent.
+- Ajoute des scénarios isolés pour le consentement, le provisionnement partagé et l’absence de modifications partielles.
+- Ajoute les tests du registre central à la CI et corrige les consignes Git source qui pointaient vers `develop`.
+- Supprime les puces dupliquées de la section 2.1.3.
+
 ## 2.1.8 - 2026-12-04
 
 - Automatise le démarrage contrôlé et la vérification de disponibilité de Langfuse local ou VPS.
@@ -31,9 +42,6 @@
 - Ajoute un test de verrou interactif pour Codex et Claude.
 
 ## 2.1.3 - 2026-12-03
-
-- Rend les échecs de synchronisation traçables avec une cause, une phase, un code de sortie, des horodatages et une sortie non vide.
-- Conserve un diagnostic structuré lors du fallback local au lieu d'un simple marqueur `failed`.
 
 - Rend les échecs de synchronisation traçables avec une cause, une phase, un code de sortie, des horodatages et une sortie non vide.
 - Conserve un diagnostic structuré lors du fallback local au lieu d'un simple marqueur `failed`.

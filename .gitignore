@@ -19,6 +19,8 @@ coverage/
 .coverage
 htmlcov/
 .pytest_cache/
+__pycache__/
+*.py[cod]
 .mypy_cache/
 .ruff_cache/
 .cache/

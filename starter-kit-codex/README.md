@@ -2,17 +2,19 @@
 
 La version 2.0 inclut le runtime canonique, la migration shared et les contrôles de release multi-plateforme.
 
-![Version du kit](https://img.shields.io/badge/version-2.1.8-blue.svg)
+![Version du kit](https://img.shields.io/badge/version-2.1.9-blue.svg)
 
 Les gestionnaires sélectionnables (local, Trello ou GitHub Projects) suivent la politique commune dans `starter-kit-codex/.codex/policies/PROJECT-TRACKER-VISUAL-SYSTEM.md`.
 
-Le hook `SessionStart` initialise automatiquement `AGENTIC_TOOLS_HOME` et vérifie les outils de base avant toute tâche. Une session est refusée si une installation automatique ne permet pas de rendre ces outils disponibles.
+Le hook `SessionStart` initialise `AGENTIC_TOOLS_HOME` et vérifie uniquement les outils de portée `session`. Un outil manquant déclenche une demande de consentement avant installation. Les outils de portée `task` ne sont contrôlés qu au moment où le projet ou la tâche en a besoin.
 
 Lorsqu'une décision utilisateur est indispensable, le Coordinateur émet un questionnaire unique en état `waiting-for-user` et reprend après la réponse sans répéter le blocage.
 
 Les outils manquants sont recherchés dans le registre partagé puis proposés dans un questionnaire avant toute installation.
 
-La version 2.1.8 automatise le démarrage contrôlé et le contrôle de disponibilité de Langfuse. Elle conserve les quatre phases courtes, les questionnaires persistants, la parallélisation des demandes intermédiaires, les reprises shared, les diagnostics causaux, Playwright et les preuves réutilisables.
+Python 3.11 ou plus récent est requis pour les scripts TOML. Si aucun interpréteur compatible n’est disponible, le bootstrap demande l’accord, puis installe uv et Python 3.12 dans `AGENTIC_TOOLS_HOME/python`; l’installation n’est jamais silencieuse. Les scripts d’initialisation vérifient ce prérequis avant de modifier le projet.
+
+La version 2.1.9 corrige le registre d’outils et le provisionnement central de Python, ajoute des préflights sans mutation partielle et aligne l’approbation Codex/Claude. Elle conserve Langfuse, les phases courtes, les questionnaires persistants, Playwright et les preuves réutilisables.
 
 Les rapports spécialistes sont maintenant contrôlés par le hook de fin.
 
@@ -184,9 +186,9 @@ La génération des runners GitHub hébergés est conditionnée par la visibilit
 
 ## Compatibilité machine
 
-macOS et Linux : utiliser Bash avec Git, ripgrep et Python 3.11 ou plus récent.
+macOS et Linux : utiliser Bash avec Git. Le bootstrap partagé détecte Python 3.11+ ou propose son installation après accord.
 
-Windows : installer Git for Windows et Python 3.11 ou plus récent. Utiliser Git Bash, ou PowerShell avec le wrapper suivant :
+Windows : installer Git for Windows et utiliser Git Bash. Le bootstrap partagé détecte Python 3.11+ ou propose son installation après accord. PowerShell peut utiliser le wrapper suivant :
 
 ```powershell
 .\.codex\scripts\run.ps1 preflight

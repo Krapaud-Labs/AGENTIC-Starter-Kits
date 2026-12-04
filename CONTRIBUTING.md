@@ -2,7 +2,7 @@
 
 ## Flux de branches
 
-Créer une branche depuis `develop` avec un préfixe `feature/`, `fix/`, `security/`, `docs/` ou `chore/`. Ne jamais pousser directement sur `main`. La promotion passe par une Pull Request vers `develop`, puis une Pull Request de release vers `main`.
+Créer une branche depuis `dev` avec un préfixe `feature/`, `fix/`, `security/`, `docs/` ou `chore/`. Ne jamais pousser directement sur `main`. La promotion passe par une Pull Request vers `dev`, puis une Pull Request de release vers `main`.
 
 ## Commits
 
@@ -32,4 +32,4 @@ L'auteur ne s'auto-approuve pas. Les changements à risque élevé ou critique e
 
 ## Protection de main
 
-Les automatisations du starter kit créent les Pull Requests de travail vers `develop` ou `dev`, puis le Coordinateur crée et fusionne automatiquement la Pull Request unique de promotion vers `main` dans une demande de livraison active. Aucun push direct vers une branche protégée n’est autorisé.
+Les automatisations du starter kit créent les Pull Requests de travail vers `dev`, puis le Coordinateur crée et fusionne automatiquement la Pull Request unique de promotion vers `main` dans une demande de livraison active. Aucun push direct vers une branche protégée n’est autorisé.
