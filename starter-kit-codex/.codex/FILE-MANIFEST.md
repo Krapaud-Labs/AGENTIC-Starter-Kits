@@ -14,6 +14,7 @@
 - `scripts/start-goal.sh` initialise atomiquement un Goal et sa reprise dans `RUNTIME-STATE.md`.
 - `scripts/ensure-tools.sh` vérifie, installe et journalise les outils gratuits réutilisables.
 - `scripts/check-kit-update.sh` vérifie la version distante au démarrage de chaque session.
+- `scripts/lock-utils.sh` libère les verrous par propriétaire, récupère les processus morts et conserve les verrous actifs ou ambigus.
 - `scripts/validate-visual-proof.sh` refuse les preuves Playwright périmées et distingue rendu visuel et parcours authentifié.
 - `policies/`, `agents/`, `prompts/`, `skills/`, `scripts/`, `templates/`, `evaluations/`
 - `policies/DOCUMENTATION-LANGUAGE-POLICY.md` impose la qualité et la langue des documents techniques.

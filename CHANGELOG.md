@@ -1,5 +1,11 @@
 ## Unreleased
 
+## 2.1.13 - 2026-12-10
+
+- Corrige la libération des verrous de démarrage Codex et Claude, qui restaient bloqués par leur fichier PID.
+- Récupère les verrous périmés en vérifiant le processus propriétaire, sans supprimer les verrous actifs ou ambigus.
+- Place le verrou de synchronisation hors du dossier remplacé par `rsync --delete` et ajoute un délai borné avec diagnostic exploitable.
+
 ## 2.1.12 - 2026-12-06
 
 - Stabilise les questionnaires interactifs avec une clé persistante, l'affichage complet des choix, le réaffichage idempotent et la preuve de livraison en secours texte.

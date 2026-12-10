@@ -8,12 +8,28 @@ else
   project_root="$(cd "$kit_root/.." && pwd)"
 fi
 manifest="$project_root/.workspace.toml"
-lock_dir="$kit_root/.sync-workspace-kit.lock"
-if ! mkdir "$lock_dir" 2>/dev/null; then
-  echo "KIT_SYNC_BLOCKED: une synchronisation shared est déjà en cours." >&2
+source "$script_dir/lock-utils.sh"
+lock_parent="$(cd "$(dirname "$kit_root")" && pwd)"
+lock_dir="$lock_parent/.sync-workspace-kit.lock"
+legacy_lock_dir="$kit_root/.sync-workspace-kit.lock"
+sync_lock_wait_seconds="${KIT_SYNC_LOCK_WAIT_SECONDS:-20}"
+legacy_lock_deadline=$(( $(date +%s) + sync_lock_wait_seconds ))
+while [ -d "$legacy_lock_dir" ]; do
+  if KIT_LOCK_EMPTY_GRACE_SECONDS="${KIT_LEGACY_SYNC_LOCK_GRACE_SECONDS:-120}" kit_lock_reclaim "$legacy_lock_dir"; then
+    echo "KIT_SYNC_RECOVERY: ancien verrou de synchronisation périmé récupéré." >&2
+    break
+  fi
+  if [ "$(date +%s)" -ge "$legacy_lock_deadline" ]; then
+    echo "KIT_SYNC_BLOCKED: un ancien verrou de synchronisation est encore actif ou ambigu; son état est conservé ($legacy_lock_dir)." >&2
+    exit 22
+  fi
+  sleep 1
+done
+if ! kit_lock_acquire "$lock_dir" "$sync_lock_wait_seconds" "KIT_SYNC_BLOCKED" "une synchronisation shared"; then
   exit 22
 fi
-trap 'rmdir "$lock_dir" 2>/dev/null || true' EXIT
+lock_token="$KIT_LOCK_TOKEN"
+trap 'kit_lock_release "$lock_dir" "$lock_token" >/dev/null 2>&1 || true' EXIT
 if [ ! -f "$manifest" ]; then
   cat > "$manifest" <<EOF
 orchestrator = "claude"
@@ -63,7 +79,7 @@ cleanup() {
     cp "$backup_root/workspace.toml.before-update" "$manifest"
   fi
   [ -z "$tmp_dir" ] || rm -rf "$tmp_dir"
-  rmdir "$lock_dir" 2>/dev/null || true
+  kit_lock_release "$lock_dir" "$lock_token" >/dev/null 2>&1 || true
   exit "$status"
 }
 trap cleanup EXIT

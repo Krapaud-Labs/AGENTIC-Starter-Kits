@@ -1,6 +1,8 @@
 # Agentic Starter Kit pour Claude Code
 
-<!-- Version: 2.1.12 -->
+<!-- Version: 2.1.13 -->
+
+La version 2.1.13 corrige la libération des verrous de démarrage et la reprise des synchronisations partagées après arrêt inattendu.
 
 Le kit transforme Claude Code en Coordinateur de projet. Il charge les règles du projet, route le travail vers des agents spécialisés, conserve un état de reprise et vérifie les preuves de livraison. Les agents spécialisés restent dans leur domaine; le Coordinateur planifie, intègre et suit le flux.
 

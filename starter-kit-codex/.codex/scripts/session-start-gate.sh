@@ -9,29 +9,11 @@ else
 fi
 project_config="$root/.codex"
 session_lock="$project_config/.session-start.lock"
-lock_owner="$session_lock/pid"
-for lock_attempt in $(seq 1 100); do
-  if [ -d "$session_lock" ] && [ ! -s "$lock_owner" ]; then
-    if lock_mtime="$(stat -f %m "$session_lock" 2>/dev/null || stat -c %Y "$session_lock" 2>/dev/null)" && [ $(( $(date +%s) - lock_mtime )) -gt 120 ]; then
-      rmdir "$session_lock" 2>/dev/null || true
-    fi
-  elif [ -s "$lock_owner" ]; then
-    lock_pid="$(cat "$lock_owner" 2>/dev/null || true)"
-    if [ -n "$lock_pid" ] && ! kill -0 "$lock_pid" 2>/dev/null; then
-      rmdir "$session_lock" 2>/dev/null || true
-    fi
-  fi
-  if mkdir "$session_lock" 2>/dev/null; then
-    printf '%s\n' "$$" > "$lock_owner"
-    trap 'rmdir "$session_lock" 2>/dev/null || true' EXIT
-    break
-  fi
-  sleep 0.05
-  if [ "$lock_attempt" -eq 100 ]; then
-    echo "KIT-SESSION: une autre session initialise déjà ce projet" >&2
-    exit 4
-  fi
-done
+source "$script_dir/lock-utils.sh"
+session_lock_wait_seconds="${KIT_SESSION_LOCK_WAIT_SECONDS:-120}"
+kit_lock_acquire "$session_lock" "$session_lock_wait_seconds" "KIT-SESSION" "une autre conversation initialise ce projet"
+session_lock_token="$KIT_LOCK_TOKEN"
+trap 'exit_status=$?; kit_lock_release "$session_lock" "$session_lock_token" || true; exit "$exit_status"' EXIT
 if [ -x "$script_dir/archive-project-brief.sh" ]; then
   bash "$script_dir/archive-project-brief.sh"
 fi
