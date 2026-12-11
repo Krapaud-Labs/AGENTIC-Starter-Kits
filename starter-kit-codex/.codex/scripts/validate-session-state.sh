@@ -5,7 +5,19 @@ if root="$(git rev-parse --show-toplevel 2>/dev/null)" && [ -f "$root/.codex/RUN
 [ -f "$state" ] || { echo "SESSION: RUNTIME-STATE.md absent" >&2; exit 1; }
 schema="$script_dir/validate-runtime-schema.sh"
 [ -x "$schema" ] && bash "$schema" "$state"
-value() { sed -n "s/^-[[:space:]]*$1:[[:space:]]*//p" "$state" | head -n 1; }
+value() {
+  awk -v key="$1" '
+    {
+      line = $0
+      sub(/^[[:space:]]*-[[:space:]]*/, "", line)
+      if (line ~ ("^" key ":[[:space:]]*")) {
+        sub("^" key ":[[:space:]]*", "", line)
+        result = line
+      }
+    }
+    END { print result }
+  ' "$state"
+}
 for key in execution_status next_action last_observable_evidence required_action_status pending_request_id pending_turn_id budget_status environment_status session_status native_goal_status native_goal_id native_goal_evidence; do
   v="$(value "$key")"
   [ -n "$v" ] && [[ "$v" != *A_COMPLETER* ]] || { echo "SESSION: champ absent ou incomplet: $key" >&2; exit 1; }

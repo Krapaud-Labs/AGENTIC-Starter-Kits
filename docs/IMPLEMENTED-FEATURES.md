@@ -6,7 +6,12 @@ Ce document est la référence synthétique du comportement livré par les kits.
 
 | Élément | État | Preuve |
 |---|---|---|
-| Version actuelle | `2.1.13` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
+| Version actuelle | `2.1.14` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
+
+## Version 2.1.14
+
+- Les gardes, contrôles de reprise et validateurs lisent la dernière occurrence d'une clé runtime historique sans interrompre le script sur un `SIGPIPE`.
+- Des tests isolés vérifient les runtimes anciens aux entrées répétées pour Codex et Claude.
 
 ## Version 2.1.12
 

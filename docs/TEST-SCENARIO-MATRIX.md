@@ -30,6 +30,7 @@ Cette matrice décrit les comportements attendus des kits Codex et Claude. Elle 
 | Réseau indisponible ou délai dépassé | Fallback local borné, diagnostic causal, aucun verrou permanent | CI + Sandbox | Code de sortie, journal et état du verrou |
 | Deux conversations démarrent ensemble | Sessions séparées; synchronisation protégée contre les collisions | Sandbox | Identifiants de session et résultat des verrous |
 | Runtime absent, incomplet ou contenant des clés dupliquées | Bootstrap/réconciliation récupérable sans boucle auto-bloquante ni perte du Goal | CI + Sandbox | État normalisé et tests de transition |
+| Garde de réponse sur un runtime historique à clés répétées | Lecture de la dernière valeur sans SIGPIPE; état terminal validé ou refus explicite avec diagnostic utile | CI + Sandbox | Tests Codex/Claude avec doublons et valeurs anciennes |
 | Réponse interactive reçue | Réponse conservée jusqu'à résolution; les messages intermédiaires ne l'effacent pas | CI + Sandbox | Identifiant de demande et état après reprise |
 
 ## Routage, Goals et agents

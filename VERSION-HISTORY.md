@@ -4,6 +4,7 @@ Chronologie des versions publiées et des versions préparées dans le dépôt. 
 
 | Version | Date | Évolution |
 |---|---|---|
+| 2.1.14 | 2026-12-11 | Corrige la lecture des clés runtime historiques dupliquées et ajoute des tests de garde Codex/Claude. |
 | 2.1.13 | 2026-12-10 | Corrige les verrous de session Codex/Claude et la synchronisation shared, avec récupération sûre, attente bornée et diagnostics du propriétaire. |
 | 2.1.12 | 2026-12-06 | Persiste les demandes utilisateur et les preuves visuelles; limite conception, responsive et audits aux besoins réels de la carte pour accélérer les features sans perdre les contrôles finaux. |
 | 2.1.11 | 2026-12-04 | Clarifie les règles de promotion et de CI, aligne le suivi Kanban entre GitHub Projects et Trello, corrige les guides et restaure un historique complet depuis les tags publiés. |

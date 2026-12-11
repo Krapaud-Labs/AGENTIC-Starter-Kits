@@ -5,7 +5,19 @@ script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 config="$(cd "$script_dir/.." && pwd)"
 if root="$(git rev-parse --show-toplevel 2>/dev/null)" && [ -f "$root/.claude/RUNTIME-STATE.md" ]; then state="$root/.claude/RUNTIME-STATE.md"; else state="$config/RUNTIME-STATE.md"; fi
 
-value() { sed -n "s/^-[[:space:]]*$1:[[:space:]]*//p; s/^$1:[[:space:]]*//p" "$state" 2>/dev/null | head -n 1; }
+value() {
+  awk -v key="$1" '
+    {
+      line = $0
+      sub(/^[[:space:]]*-[[:space:]]*/, "", line)
+      if (line ~ ("^" key ":[[:space:]]*")) {
+        sub("^" key ":[[:space:]]*", "", line)
+        result = line
+      }
+    }
+    END { print result }
+  ' "$state"
+}
 [ -f "$state" ] || { echo "RECOVERY CHECK: état runtime absent" >&2; exit 1; }
 status="$(value execution_status)"
 condition="$(value goal_blocked_condition)"

@@ -1,5 +1,10 @@
 ## Unreleased
 
+## 2.1.14 - 2026-12-11
+
+- Corrige la lecture des runtimes historiques à clés répétées dans les gardes et validateurs; la dernière valeur est lue sans pipeline `sed | head` susceptible de s'arrêter sur `SIGPIPE`.
+- Ajoute des scénarios Codex et Claude couvrant les anciennes entrées mixtes et les valeurs canoniques les plus récentes.
+
 ## 2.1.13 - 2026-12-10
 
 - Corrige la libération des verrous de démarrage Codex et Claude, qui restaient bloqués par leur fichier PID.

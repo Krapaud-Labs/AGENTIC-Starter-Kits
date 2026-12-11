@@ -7,7 +7,19 @@ if root="$(git rev-parse --show-toplevel 2>/dev/null)" && [ -f "$root/.claude/RU
 fail() { echo "GARDE REPONSE: $*" >&2; exit 1; }
 [ -f "$state" ] || fail "RUNTIME-STATE.md absent"
 "$script_dir/guard-repeated-blocker.sh" || fail "même blocage répété sans changement d'approche"
-value() { sed -n "s/^-[[:space:]]*$1:[[:space:]]*//p; s/^$1:[[:space:]]*//p" "$state" | head -n 1; }
+value() {
+  awk -v key="$1" '
+    {
+      line = $0
+      sub(/^[[:space:]]*-[[:space:]]*/, "", line)
+      if (line ~ ("^" key ":[[:space:]]*")) {
+        sub("^" key ":[[:space:]]*", "", line)
+        result = line
+      }
+    }
+    END { print result }
+  ' "$state"
+}
 status="$(value execution_status)"; next="$(value next_action)"; open="$(value open_checklist_items)"; evidence="$(value last_observable_evidence)"
 ci="$(value ci_status)"; trello="$(value trello_sync_status)"; attempts="$(value attempt_count)"; max_attempts="$(value max_attempts)"; redundant="$(value redundant_confirmation_requested)"
 required="$(value required_action_status)"; budget="$(value budget_status)"; environment="$(value environment_status)"; shutdown="$(value environment_shutdown_status)"; pending_request="$(value pending_request_id)"; pending_turn="$(value pending_turn_id)"
