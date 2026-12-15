@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from datetime import datetime, timezone, timezone
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -26,7 +26,7 @@ SECTIONS = [
 ]
 DOCS_CHECK = "Mettre à jour et relire les README, la documentation, le changelog et les notes de release applicables avant la PR"
 READBACK_FIELDS = {
-    "github": {"issue", "project_item", "status", "priority", "labels", "body"},
+    "github": {"issue", "project_item", "status", "priority", "labels", "body", "assignees", "issue_type", "milestone", "project_fields", "issue_state"},
     "trello": {"card", "list", "status", "priority", "labels", "description", "checklist"},
 }
 
@@ -122,6 +122,23 @@ def validate(plan: dict[str, Any], snapshot: dict[str, Any] | None = None) -> li
         if card.get("requires_delivery_docs", True):
             if not checklist or DOCS_CHECK.casefold() not in checklist[-1].casefold():
                 errors.append(f"{prefix}: le dernier élément de checklist doit être le contrôle documentaire avant PR")
+        if platform == "github":
+            for field in ("assignees", "issue_type", "milestone"):
+                value = card.get(field)
+                valid = _strings(value) if field == "assignees" else isinstance(value, str) and bool(value.strip())
+                if not valid:
+                    errors.append(f"{prefix}: champ GitHub obligatoire absent ou vide: {field}")
+            project_values = card.get("project_fields")
+            if not isinstance(project_values, dict):
+                errors.append(f"{prefix}: project_fields doit renseigner chaque champ du Project")
+            else:
+                expected_fields = plan.get("project_field_catalog", [])
+                missing_fields = sorted(set(expected_fields) - set(project_values)) if isinstance(expected_fields, list) else []
+                if missing_fields:
+                    errors.append(f"{prefix}: champs Project non renseignés: {', '.join(missing_fields)}")
+                for field_name, value in project_values.items():
+                    if value is None or value == "" or value == []:
+                        errors.append(f"{prefix}: valeur vide pour le champ Project {field_name}")
 
     orders = [card.get("execution_order") for card in cards if isinstance(card, dict) and isinstance(card.get("execution_order"), int)]
     if len(orders) != len(set(orders)):
@@ -217,6 +234,19 @@ def validate(plan: dict[str, Any], snapshot: dict[str, Any] | None = None) -> li
         if actual_texts != expected_checklist:
             errors.append(f"{card_id}: checklist absente, incomplète ou dans le mauvais ordre")
         if platform == "github":
+            expected_assignees = expected.get("assignees", [])
+            if actual.get("assignees") != expected_assignees or not _strings(actual.get("assignees")):
+                errors.append(f"{card_id}: assignees distants absents ou différents du manifeste")
+            for field in ("issue_type", "milestone"):
+                if actual.get(field) != expected.get(field) or not str(actual.get(field, "")).strip():
+                    errors.append(f"{card_id}: champ distant {field} absent ou différent du manifeste")
+            if actual.get("project_fields") != expected.get("project_fields"):
+                errors.append(f"{card_id}: champs Project absents ou différents du manifeste")
+            expected_state = "closed" if expected.get("status") == expected_columns[-1] else "open"
+            if actual.get("issue_state") != expected_state:
+                errors.append(f"{card_id}: Issue doit être {expected_state} pour le statut {expected.get('status')}")
+            if actual.get("project_status") != expected.get("status"):
+                errors.append(f"{card_id}: statut de l'élément Project différent du statut attendu")
             if actual.get("is_draft") is not False:
                 errors.append(f"{card_id}: une Issue suivie ne peut pas rester en brouillon")
             if actual.get("project_linked") is not True:
