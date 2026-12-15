@@ -29,7 +29,7 @@ Avant toute création de carte, vérifier que les étiquettes obligatoires du ma
 
 ## Travail et clôture d'une carte
 
-Si une carte comporte au moins deux lots indépendants et que le parallélisme réduit le délai, créer ou activer plusieurs agents spécialisés avant le démarrage. Si une carte contient au moins deux tâches indépendantes, évaluer explicitement ce seuil avant de commencer. Enregistrer leurs identifiants, lots disjoints, dépendances et preuves attendues dans le Goal et dans la carte. Si le parallélisme n'est pas utile, continuer avec le spécialiste propriétaire sans créer de threads superflus.
+Si une carte comporte au moins deux lots indépendants et que le parallélisme réduit le délai, le coordinateur doit créer ou activer plusieurs agents spécialisés avant le démarrage. Si une carte contient au moins deux tâches indépendantes, évaluer explicitement ce seuil avant de commencer. Enregistrer leurs identifiants, lots disjoints, dépendances et preuves attendues dans le Goal et dans la carte. Si le parallélisme n'est pas utile, continuer avec le spécialiste propriétaire sans créer de threads superflus.
 
 Avant le travail, relire la carte exacte et la déplacer dans la liste En cours, puis confirmer sa position distante. À chaque checkpoint de travail, ne cocher que les tâches réalisées et prouvées. Publier une synthèse uniquement quand une preuve, un statut, un blocage ou la prochaine action change de façon utile. Les commentaires Trello respectent les consignes de ponctuation, de langue et de rendu de la politique commune.
 
@@ -39,4 +39,4 @@ La checklist de livraison place en dernière position la mise à jour et la rele
 
 Si Trello est inaccessible, enregistrer les écritures à reprendre dans le work item et le manifeste local, sans réessayer la même opération en boucle. Après deux échecs identiques, changer de voie. Utiliser le navigateur existant pour les capacités absentes, puis relire le tableau. Si aucune voie ne fonctionne, noter pending_activation, préserver les preuves et avancer les tâches indépendantes.
 
-Toute action expressément demandée par l'utilisateur est autorisée sans confirmation répétée. Ne jamais attendre une validation humaine pour une écriture réversible déjà autorisée.
+Toute action expressément demandée par l'utilisateur est autorisée sans confirmation répétée. Ne jamais demander une seconde confirmation pour une écriture réversible déjà autorisée.
