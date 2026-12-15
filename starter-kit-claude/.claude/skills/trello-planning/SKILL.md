@@ -29,6 +29,8 @@ Rechercher les connecteurs Trello déjà disponibles dans la session et vérifie
 
 ## Travail et clôture d'une carte
 
+Si une carte contient au moins deux tâches indépendantes et que le parallélisme réduit le délai, créer ou activer plusieurs agents spécialisés avant le démarrage. Enregistrer leurs identifiants, lots disjoints, dépendances et preuves attendues dans le Goal et dans la carte. Si le parallélisme n'est pas utile, continuer avec le spécialiste propriétaire sans créer de threads superflus.
+
 Avant le travail, relire la carte exacte et la déplacer dans la liste En cours, puis confirmer sa position distante. À chaque checkpoint de travail, ne cocher que les tâches réalisées et prouvées. Publier une synthèse uniquement quand une preuve, un statut, un blocage ou la prochaine action change de façon utile. Les commentaires Trello respectent les consignes de ponctuation, de langue et de rendu de la politique commune.
 
 La checklist de livraison place en dernière position la mise à jour et la relecture des README, de la documentation, du changelog et des notes de release applicables avant la PR. Une carte utilise une branche et une seule PR finale par carte. Créer la PR après l'achèvement vérifié de la carte, attendre toutes les CI requises et traiter les échecs. Ne déplacer en Terminé qu'après fusion vers dev, CI entièrement verte, documentation relue et relecture finale de la carte et de chaque checklist. Aucune promotion vers main n'est implicite.

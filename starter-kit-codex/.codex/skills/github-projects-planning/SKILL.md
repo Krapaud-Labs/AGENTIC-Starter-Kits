@@ -32,6 +32,8 @@ Les quatre statuts sont Backlog, In progress, Review et Done, dans cet ordre. Co
 
 ## Travail et clôture d'une carte
 
+Si une carte contient au moins deux tâches indépendantes et que le parallélisme réduit le délai, créer ou activer les agents spécialisés concernés avant le démarrage. Enregistrer leurs identifiants, lots disjoints et preuves attendues dans le Goal et l'Issue. Sinon, traiter séquentiellement sans créer d'agent superflu.
+
 Avant le travail, relire la carte exacte et la déplacer dans In progress, puis confirmer le statut distant. Cocher uniquement une tâche dont le résultat et la preuve ont été relus. Maintenir Issue et Project cohérents.
 
 La checklist de livraison place en dernière position la mise à jour et la relecture des README, de la documentation, du changelog et des notes de release applicables avant la PR. Une carte utilise une branche et une seule PR finale par carte. Créer la PR après l'achèvement vérifié de la carte, attendre toutes les CI requises et les corriger en cas d'échec. Ne déclarer Done qu'après fusion vers dev, CI entièrement verte, documentation relue et dernière relecture de l'Issue et du Project. Aucune promotion vers main n'est implicite.
