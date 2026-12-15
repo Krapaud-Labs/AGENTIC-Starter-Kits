@@ -27,6 +27,7 @@ def make_plan(platform="github", status=None):
         "columns": columns,
         "label_catalog": ["Fonctionnalité", "Frontend"],
         "strict_inventory": True,
+        "project_field_catalog": ["Phase", "Priority"],
         "cards": [{
             "id": "MVP-001",
             "execution_order": 1,
@@ -39,6 +40,10 @@ def make_plan(platform="github", status=None):
             "description": description,
             "checklist": checklist,
             "requires_delivery_docs": True,
+            "assignees": ["project-owner"],
+            "issue_type": "Feature",
+            "milestone": "MVP",
+            "project_fields": {"Phase": "MVP", "Priority": "P1"},
         }],
     }
 
@@ -68,6 +73,12 @@ def make_snapshot(plan, status=None):
             "checklist": checklist,
             "is_draft": False,
             "project_linked": True,
+            "assignees": list(card.get("assignees", [])),
+            "issue_type": card.get("issue_type"),
+            "milestone": card.get("milestone"),
+            "project_fields": dict(card.get("project_fields", {})),
+            "project_status": actual_status,
+            "issue_state": "closed" if actual_status == plan["columns"][-1] else "open",
             "delivery_verified": actual_status == plan["columns"][-1],
             "completion_evidence": ["PR fusionnée et CI verte"] if actual_status == plan["columns"][-1] else [],
         }],
@@ -76,6 +87,33 @@ def make_snapshot(plan, status=None):
 
 
 class TrackerSnapshotTests(unittest.TestCase):
+    def test_requires_assignee_type_milestone_and_all_project_fields(self):
+        plan = make_plan()
+        card = plan["cards"][0]
+        card["assignees"] = []
+        card["issue_type"] = ""
+        card["milestone"] = ""
+        card["project_fields"].pop("Phase")
+        errors = validator.validate(plan)
+        for phrase in ("assignees", "issue_type", "milestone", "champs Project non renseignés"):
+            self.assertTrue(any(phrase in error for error in errors), phrase)
+
+    def test_working_issue_must_remain_open_and_move_with_project(self):
+        plan = make_plan(status="In progress")
+        snapshot = make_snapshot(plan, status="In progress")
+        self.assertEqual([], validator.validate(plan, snapshot))
+        snapshot["cards"][0]["issue_state"] = "closed"
+        self.assertTrue(any("Issue doit être open" in error for error in validator.validate(plan, snapshot)))
+
+    def test_done_requires_project_done_and_closed_issue(self):
+        plan = make_plan(status="Done")
+        snapshot = make_snapshot(plan, status="Done")
+        self.assertEqual([], validator.validate(plan, snapshot))
+        snapshot["cards"][0]["issue_state"] = "open"
+        snapshot["cards"][0]["project_status"] = "Review"
+        errors = validator.validate(plan, snapshot)
+        self.assertTrue(any("Issue doit être closed" in error for error in errors))
+        self.assertTrue(any("statut de l'élément Project" in error for error in errors))
     def test_valid_plan_and_readback_for_both_platforms(self):
         for platform in ("github", "trello"):
             with self.subTest(platform=platform):
