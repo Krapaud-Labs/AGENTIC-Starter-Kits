@@ -54,3 +54,7 @@ Joignez le cahier des charges, ou demandez explicitement sa reconstitution à pa
 Le kit ne modifie pas l'orchestrateur Codex et ne peut pas garantir qu'une plateforme native relance un Goal après la fin d'un tour. Les hooks appliquent les contrôles que Codex expose; leur approbation dépend de l'interface et de la configuration de l'utilisateur. Une règle de documentation ne remplace jamais une preuve d'exécution. Les connecteurs, le navigateur, les accès distants et les workflows CI ne sont utilisés que s'ils sont disponibles et autorisés.
 
 La version affichée est maintenue avec `VERSION` et `.codex/KIT.toml`. Consulter [VERSIONING.md](../VERSIONING.md) pour les changements et releases.
+
+## Clôture automatique du runtime
+
+Avant de rendre la main, le garde canonise les statuts descriptifs uniquement si le Goal natif est terminé, que la livraison et la PR sont vérifiées, que la CI est réussie, que la branche distante est relue et qu'aucune case ne reste ouverte. Il ferme alors automatiquement l'action suivante et marque la session terminée. Si une preuve ou une case manque, il conserve l'état courant et le garde indique le contrôle restant.

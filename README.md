@@ -180,3 +180,7 @@ L'updater est désactivé par défaut avec `--updates off`. Les modes `dispatch`
 - [README Claude Code](starter-kit-claude/README.md)
 
 Toute modification du kit doit mettre à jour la documentation concernée, les tests, le changelog et le versionnement dans le même work item.
+
+## Clôture automatique du runtime
+
+Avant de rendre la main, le garde canonise les statuts descriptifs uniquement si le Goal natif est terminé, que la livraison et la PR sont vérifiées, que la CI est réussie, que la branche distante est relue et qu'aucune case ne reste ouverte. Il ferme alors automatiquement l'action suivante et marque la session terminée. Si une preuve ou une case manque, il conserve l'état courant et le garde indique le contrôle restant.
