@@ -6,6 +6,8 @@ if root="$(git rev-parse --show-toplevel 2>/dev/null)" && [ -f "$root/.claude/RU
 
 fail() { echo "GARDE REPONSE: $*" >&2; exit 1; }
 [ -f "$state" ] || fail "RUNTIME-STATE.md absent"
+finalizer="$script_dir/finalize-runtime-state.sh"
+[ -x "$finalizer" ] && bash "$finalizer" "$state" >/dev/null
 "$script_dir/guard-repeated-blocker.sh" || fail "même blocage répété sans changement d'approche"
 value() {
   awk -v key="$1" '
