@@ -87,3 +87,10 @@ Chaque anomalie de synchronisation reçoit un seul diagnostic avec l'opération,
 
 
 Le manifeste contient les champs platform, columns, label_catalog et cards. Chaque carte contient id, execution_order, title, status, priority, type_label, domain_label, labels, description et checklist. Un relevé contient platform, columns, label_catalog, cards et readback. La relecture précise source, reference, observed_at, last_write_at et fields. Chaque tâche relue possède text et checked. Les cartes GitHub relues indiquent aussi is_draft et project_linked. Une carte en Done doit avoir toutes ses tâches cochées, delivery_verified à true et des completion_evidence non vides.
+
+
+## Champs et transitions GitHub Projects
+
+Chaque Issue planifiée reçoit un assignee, un type, un milestone adapté à sa phase, ses labels, sa priorité et une valeur pour chaque champ disponible dans le Project. Le responsable par défaut vient du propriétaire du projet ou du work item. Aucune échéance n'est inventée.
+
+Pendant le travail, déplacer l'élément Project dans In progress et garder l'Issue ouverte. À l'ouverture de la PR, passer à Review. Après fusion vers dev, CI requise verte et relecture finale, passer à Done et fermer l'Issue. Vérifier les deux changements séparément.

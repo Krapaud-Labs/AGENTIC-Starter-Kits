@@ -48,6 +48,13 @@ Dans GitHub Projects, les statuts utilisent les options natives `Backlog`, `In p
 
 Pour GitHub Projects, conserver les champs et vues natifs et utiliser uniquement le contenu français dans les Issues, descriptions, tâches, commentaires et preuves. Réutiliser les labels existants par nom et couleur et créer uniquement les labels manquants si nécessaire. Une Issue et son élément Project forment une seule carte logique. Toute modification de l'un exige la relecture des deux.
 
+## Champs et transitions GitHub Projects
+
+À la création d'une Issue planifiée, renseigner l'assignee, le type d'Issue, le milestone adapté à la phase, les labels, la priorité et chaque champ existant dans le Project. Lire les options et les personnes assignables avant de choisir les valeurs. Utiliser le propriétaire du projet ou le responsable du work item comme assignee par défaut. Déduire type, milestone et champs de la définition réelle du travail. Ne jamais inventer une échéance.
+
+Après écriture, relire l'Issue et l'élément Project, y compris assignees, type, milestone, labels, priorité et toutes les valeurs personnalisées.
+
+Au début du travail, déplacer l'élément Project dans In progress et garder l'Issue ouverte. À la soumission de la PR, déplacer l'élément dans Review et garder l'Issue ouverte. Après fusion vers dev, CI requise verte et relecture finale, déplacer l'élément dans Done et fermer l'Issue. Relire séparément l'état de l'Issue et le statut Project à chaque transition.
 ## Livraison
 
 Une carte correspond par défaut à une branche de travail et une seule PR finale. Pendant le travail, seuls les commits et pushes de la branche dédiée sont autorisés. La PR vers `dev` ou `develop` est créée uniquement après la dernière tâche, la mise à jour et relecture des README, de la documentation, du changelog et des notes de release, puis la validation de la Definition of Done. La fusion et la mise à jour de `dev` sont nécessaires avant la promotion vers `main`.
