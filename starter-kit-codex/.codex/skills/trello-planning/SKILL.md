@@ -16,7 +16,7 @@ Lire le cahier accepté, le profil, les décisions de conception, les work items
 ## Procédure
 
 1. Vérifier la couverture des fonctionnalités prévues par le cahier et les documents de conception. Chaque carte d'exécution correspond à une feature distincte et possède un identifiant stable, une priorité, ses dépendances et une Definition of Done.
-2. Avant toute création de carte, vérifier que les étiquettes obligatoires du manifeste existent dans le catalogue distant ou les créer avant la carte. Classer chaque proposition hors périmètre si elle n’est pas prévue par le cahier ou une conception acceptée. Une proposition hors périmètre ne doit pas être ajoutée à la carte.
+2. Avant toute création de carte, vérifier que les étiquettes obligatoires du manifeste existent dans le catalogue distant ou les créer avant la carte. classer chaque proposition hors périmètre si elle n’est pas prévue par le cahier ou une conception acceptée. Une proposition hors périmètre ne doit pas être ajoutée à la carte.
 3. Les listes sont en français et restent dans l'ordre À faire, En cours, À vérifier, Terminé. Réutiliser les listes et labels nommés existants, sans créer de doublons.
 4. Exécuter python3 .codex/scripts/validate-project-tracker.py --plan manifeste.json. Ne synchroniser aucun élément tant que le manifeste échoue.
 5. Utiliser le connecteur Trello en lecture-écriture pour les capacités exposées. Le navigateur général de l'utilisateur complète uniquement les opérations absentes ou défaillantes. Après chaque écriture, relire la carte et sa checklist avec les opérations dédiées. Corriger immédiatement tout champ manquant ou tronqué.
