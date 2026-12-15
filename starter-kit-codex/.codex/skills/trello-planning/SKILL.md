@@ -24,7 +24,7 @@ Lire le cahier accepté, le profil, les décisions de conception, les work items
 7. Avant le travail, relire la carte exacte et la déplacer dans En cours, puis confirmer sa position distante. À chaque checkpoint, ne cocher que les tâches réalisées et prouvées.
 8. Si une carte comporte au moins deux lots indépendants, évaluer explicitement le parallélisme. Quand il réduit le délai, le coordinateur doit créer ou activer plusieurs agents spécialisés avant le démarrage. Les cartes avec au moins deux tâches indépendantes déclenchent cette évaluation. Enregistrer les identifiants réels, lots disjoints, dépendances et preuves attendues. Sinon, garder un seul spécialiste propriétaire.
 9. Une PR n'est pas un journal de progression. Ajouter comme dernière tâche de checklist la mise à jour et la relecture des README, de la documentation, du changelog et des notes de release applicables avant la PR. Utiliser une branche et une seule PR finale par carte, après achèvement vérifié. Attendre toutes les CI requises, traiter les échecs et ne déplacer en Terminé qu'après fusion vers dev et relecture finale complète. Aucune promotion vers main n'est implicite.
-10. Toute action expressément demandée par l'utilisateur est autorisée sans confirmation répétée. Ne jamais demander une seconde confirmation pour une action Trello déjà autorisée.
+10. Toute action expressément demandée par l'utilisateur est autorisée sans confirmation répétée. Ne pas demander une seconde confirmation équivalente. Ne jamais demander une seconde confirmation pour une action Trello déjà autorisée.
 
 ## Sortie
 
