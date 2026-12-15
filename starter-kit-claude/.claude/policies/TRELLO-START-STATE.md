@@ -1,9 +1,9 @@
-# État initial d’un élément Trello
+# Démarrage d’un élément Trello
 
-Cette procédure s’applique uniquement lorsque Trello est le gestionnaire déclaré dans le profil du projet. Pour tout autre gestionnaire, appliquer la politique correspondante.
+Cette procédure s'applique uniquement si Trello est le gestionnaire sélectionné dans le profil. La liste active canonique est En cours.
 
-Avant le travail lié à une carte, vérifier son identifiant stable, son périmètre, ses dépendances, son responsable, ses étiquettes, ses tâches et sa définition de terminé. La carte doit être dans `In Progress`; si nécessaire, effectuer le changement puis relire l’état distant.
+Avant de commencer, relire la carte distante par son identifiant stable. Vérifier le périmètre, les dépendances, le responsable, la priorité, les étiquettes nommées, la checklist et la Definition of Done. Si la carte n'est pas dans En cours, la déplacer via le connecteur puis relire la liste réellement enregistrée.
 
-Réaliser les tâches selon leurs dépendances. Après chaque écriture distante, relire les champs modifiés. Aux checkpoints importants, enregistrer les preuves localement, regrouper les mises à jour liées, puis relire ces champs ainsi que la prochaine tâche ouverte. Une tâche sans preuve reste ouverte. Les écritures locales connexes peuvent être regroupées avant cette relecture. Ne pas marquer plusieurs tâches rétrospectivement.
+Après chaque écriture de suivi, relire les champs modifiés. Pour une checklist, utiliser la lecture dédiée. Ne cocher une tâche qu'après réalisation et preuve observables. Les relectures complètes de toutes les cartes sont réservées à l'initialisation, à une migration, à une demande d'audit ou à une clôture globale.
 
-Si Trello est indisponible, consigner localement l’écriture à reprendre et ne jamais présenter une synchronisation distante comme confirmée.
+En cas d'indisponibilité, consigner l'écriture et sa prochaine tentative sans déclarer la synchronisation réussie. Après deux échecs identiques, utiliser une voie alternative autorisée au lieu de répéter la même opération.

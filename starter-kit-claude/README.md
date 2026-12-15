@@ -30,12 +30,14 @@ Joignez le cahier des charges, ou demandez explicitement sa reconstitution à pa
 
 - **Coordinateur** : comprend la demande, maintient le Goal, choisit les spécialistes, assemble leurs résultats et assure le Git Flow.
 - **Spécialistes** : réalisent uniquement les tâches de leur domaine et fournissent des preuves réelles.
-- **Suivi** : local, GitHub Projects ou Trello selon `tracking.mode` dans le profil du projet.
+- **Suivi** : local, GitHub Projects ou Trello selon `tracking.mode` dans le profil du projet. Les synchronisations distantes passent par un manifeste et une relecture vérifiée avec `.claude/scripts/validate-project-tracker.py`.
 - **Validation** : contrôles rapides ciblés pendant l'implémentation; audits complets à la fin de la carte, sur demande ou dans une carte d'audit dédiée.
 - **Installation d'outils** : vérifie d'abord le registre partagé; demande le consentement avant toute installation.
 - **Livraison** : branche dédiée et PR unique vers `dev`; la promotion vers `main` exige une demande explicite et des contrôles CI requis entièrement verts.
 
 ## Documentation utile
+
+- [Convention commune GitHub Projects et Trello](.claude/policies/PROJECT-TRACKER-VISUAL-SYSTEM.md)
 
 - [Présentation générale](../README.md)
 - [Carte de tous les documents](../DOCUMENTATION-MAP.md)

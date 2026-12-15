@@ -59,6 +59,10 @@ Cette matrice décrit les comportements attendus des kits Codex et Claude. Elle 
 | Ordre et dépendances | L'agent commence le premier item prêt et ne saute pas une dépendance | CI + Sandbox | Séquence, statuts et dépendances observés |
 | Périmètre du cahier | Aucun critère ou item n'est ajouté pour une fonction non prévue | CI + Sandbox | Comparaison au périmètre et aux décisions |
 | Passage à terminé | Tous les critères, preuves, docs requises et livraison sont vérifiés | CI + Conditionnel | Checklist relue et état final |
+| Manifeste GitHub Projects ou Trello | Refus avant écriture si colonnes, ordre, labels, descriptions, priorités ou checklist sont incomplets | CI | tests de `test_github_project_workflow.py` |
+| Relecture distante après écriture | Refus si le contenu est tronqué, si l'étiquette n'est pas attachée ou si la lecture précède la dernière écriture | CI | scénarios de relevé distant dans `test_github_project_workflow.py` |
+| Issue GitHub planifiée | Refus si elle reste en brouillon ou n'est pas liée au Project | CI | scénario Issue brouillon ou non reliée |
+| Clôture de carte | Refus de `Done` si une case reste ouverte, si la livraison n'est pas prouvée ou si la preuve de clôture manque | CI | scénarios de clôture du validateur
 
 ## Hooks, qualité et livraison
 

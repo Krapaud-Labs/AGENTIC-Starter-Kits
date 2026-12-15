@@ -135,6 +135,8 @@ Le suivi est choisi explicitement dans `[tracking].mode` : `local`, `github` ou 
 
 Les règles de contenu, labels, priorités, colonnes, checklists, commentaires, relecture et statut sont communes aux modes GitHub Projects et Trello. Une carte ou Issue n'est jamais créée sans description détaillée, propriétaire, périmètre, dépendances, critères d'acceptation, preuves attendues et Definition of Done.
 
+Avant une synchronisation, le Coordinateur valide un manifeste de cartes. Après le lot, il compare ce manifeste à un relevé réellement relu du service avec un validateur fourni dans les deux distributions. Une carte absente, tronquée, sans labels, mal placée, restée en brouillon ou prématurément terminée fait échouer ce contrôle.
+
 Le suivi utilise quatre étapes : prévu, en cours, en revue et terminé. GitHub Projects conserve `Backlog`, `In progress`, `Review` et `Done`; Trello utilise `À faire`, `En cours`, `À vérifier` et `Terminé`. Sur GitHub Projects, `Review` est rouge et `Done` violet lorsque les options natives le permettent. Les labels de blocage, de priorité ou de domaine restent distincts du statut.
 
 ## Conception, audits et tests

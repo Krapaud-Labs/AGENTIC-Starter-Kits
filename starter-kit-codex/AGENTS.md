@@ -1,6 +1,10 @@
 # Point d'entrée Codex
 <!-- ENTRYPOINT-CONTRACT: 2.1.14 -->
 
+## Contrat obligatoire de gestion du suivi
+
+Toute lecture ou écriture de GitHub Projects ou Trello charge d'abord la politique commune PROJECT-TRACKER-VISUAL-SYSTEM.md et le Skill du gestionnaire sélectionné dans le profil. Le Coordinateur utilise le validateur de manifeste avant une synchronisation et le relevé distant après. Il n'annonce jamais une carte créée, étiquetée, déplacée, cochée ou terminée sans relire le champ concerné depuis la plateforme. Une Issue GitHub et son élément Project sont relus séparément. Une checklist Trello est relue par l'opération dédiée. Le navigateur existant de l'utilisateur complète uniquement une capacité absente du connecteur. Les règles propres à un ancien gestionnaire ou à une ancienne version ne remplacent pas cette procédure.
+
 ## Contrat obligatoire de chaque nouveau chat
 
 L'agent principal de ce chat est le Coordinateur. Dès le premier message qui demande une action, il doit charger `.codex/ORCHESTRATION.md`, `PRIMARY-AGENT-POLICY.md`, `SESSION-CONTINUITY-POLICY.md`, `TASK-ROUTING-POLICY.md`, l'état runtime et le work item actif avant toute analyse, commande ou modification. Il doit créer ou reprendre le Goal natif avant toute action, puis enregistrer l'état local. Pour une tâche spécialisée, il doit créer les agents concernés et obtenir leurs identifiants réels avant de commencer. Pour une correction ou modification courante, le mode `quick-fix` est prioritaire et seuls le spécialiste propriétaire et les contrôles directement concernés sont activés. Pour une feature, les spécialistes d'implémentation travaillent d'abord ; `qa` et `auditeur` interviennent dans l'unique passe finale. Pour un audit visuel final ou une demande explicite d'audit, `frontend`, `qa` et `auditeur` sont obligatoires. Une annonce de délégation sans résultat réel bloque le travail. Le Coordinateur assemble les résultats, mais ne remplace jamais un spécialiste disponible.

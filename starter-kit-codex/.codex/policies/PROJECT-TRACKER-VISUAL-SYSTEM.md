@@ -12,6 +12,8 @@ Utiliser quatre étapes dans cet ordre : travail prévu, travail en cours, revue
 
 Ces quatre étapes restent fixes quelle que soit la taille de l'équipe. Les labels et métadonnées décrivent le type, le domaine, le blocage, la priorité, l'échéance et la phase; ils ne remplacent pas le statut.
 
+Dans GitHub Projects, conserver le champ natif `Status` et configurer ses options `Backlog`, `In progress`, `Review` et `Done` dans cet ordre. Appliquer le rouge à `Review` et le violet à `Done` lorsque la plateforme le permet. Ne pas remplacer les autres champs natifs.
+
 ## Numérotation, description et labels
 
 Attribuer avant création un identifiant stable et topologique au format `[MVP-001]` ou `[POST-MVP-001]`. Ne jamais renuméroter un élément publié. Le titre est court, français, unique et orienté action.
@@ -55,3 +57,23 @@ Ne jamais marquer `Done` sur une PR seulement créée ou sur une CI verte. Aprè
 ## Statuts canoniques et fréquence de relecture
 
 Les quatre étapes de travail sont prévues, en cours, en revue et terminées, quel que soit le gestionnaire. Elles correspondent aux noms natifs documentés ci-dessus; la rédaction des contenus de suivi reste en français. Les labels, marqueurs de blocage, de priorité, d'échéance ou de phase ne deviennent pas des colonnes. Utiliser uniquement le gestionnaire choisi dans le profil. Après chaque écriture distante, relire les champs modifiés. Regrouper les mises à jour connexes et relire aussi aux checkpoints importants (fin de lot, blocage ou reprise, livraison, PR, CI et fusion), sans synchroniser chaque micro-événement local.
+
+
+## Porte de conformité exécutable
+
+Les Skills Trello et GitHub Projects sont des adaptateurs de cette politique. Ils ne peuvent pas redéfinir les statuts, les labels, la langue ou les critères de clôture. En cas de divergence, appliquer ce document et corriger le Skill avant toute synchronisation.
+
+Pour toute création ou mise en conformité, produire un manifeste JSON avec le gestionnaire choisi, les colonnes attendues, le catalogue de labels et chaque carte prévue. Exécuter scripts/validate-project-tracker.py --plan manifeste.json avant la première écriture distante. Le manifeste inclut les identifiants, titres, statuts, priorités, labels de type et de domaine, descriptions complètes et checklists dans leur ordre final.
+
+Utiliser le connecteur de la plateforme pour lire et écrire tout ce qu'il expose. Après chaque opération de création ou modification, relire les champs touchés depuis la plateforme avant de passer à l'opération suivante ou à la carte suivante. Pour une Issue GitHub, relire séparément l'Issue et son élément Project. Pour une checklist Trello, utiliser l'opération de lecture dédiée. Si le connecteur ne sait pas effectuer une opération précise, utiliser le navigateur déjà contrôlé par l'utilisateur pour ce seul complément, consigner la capacité manquante, puis relire l'état complet. Ne jamais demander une confirmation pour une action déjà explicitement demandée.
+
+Après le lot, créer un relevé JSON normalisé avec les valeurs réellement retournées par le connecteur ou le navigateur de l'utilisateur, l'URL, l'horodatage, la date de dernière écriture, les champs relus, le catalogue et l'état de toutes les cartes. Exécuter scripts/validate-project-tracker.py --plan manifeste.json --snapshot relevé.json. Toute erreur interdit de déclarer la synchronisation vérifiée, de cocher le contrôle concerné ou de clôturer l'initialisation. Corriger l'écart puis reprendre la relecture.
+
+Pour une carte en cours, ne valider que la carte active et les changements réalisés depuis la dernière preuve. Une relecture globale complète des cartes est réservée à l'initialisation, à une migration du tableau, à une demande d'audit ou à la clôture globale du gestionnaire. Cela évite de refaire un audit complet pendant chaque incrément.
+
+Avant une carte de livraison, le plan place le dernier contrôle documentaire avant PR en dernière position de la checklist. La PR unique est créée après la Definition of Done de la branche. Review signifie que la vérification finale de livraison reste en cours. Done n'est permis qu'après relecture des cases, des preuves, de la fusion attendue et de la mise à jour documentaire.
+
+Chaque anomalie de synchronisation reçoit un seul diagnostic avec l'opération, l'identifiant de l'élément, le résultat retourné et la relecture manquante. Tenter une fois le connecteur, puis une alternative disponible adaptée. Après deux échecs identiques, changer de voie ou laisser un état pending_activation précis tout en poursuivant le travail indépendant. Ne pas répéter le même appel ni prétendre à une écriture réussie.
+
+
+Le manifeste contient les champs platform, columns, label_catalog et cards. Chaque carte contient id, execution_order, title, status, priority, type_label, domain_label, labels, description et checklist. Un relevé contient platform, columns, label_catalog, cards et readback. La relecture précise source, reference, observed_at, last_write_at et fields. Chaque tâche relue possède text et checked. Les cartes GitHub relues indiquent aussi is_draft et project_linked. Une carte en Done doit avoir toutes ses tâches cochées, delivery_verified à true et des completion_evidence non vides.

@@ -17,6 +17,10 @@ La matrice `SPECIALIST-CONTRACTS.toml` est obligatoire et fait foi pour le routa
 - Inscrire anomalie, impact, correction, revalidation et risque résiduel dans le journal qualité.
 - Ne pas approuver son propre travail. Un agent ne clôture pas une carte dont un livrable ou une preuve reste manquant.
 
+## Attribution des opérations de suivi
+
+Le Coordinateur reste responsable des écritures GitHub Projects et Trello, sauf affectation explicite et bornée à un spécialiste. Un spécialiste qui reçoit une tâche de suivi lit la politique commune, le Skill sélectionné et le protocole de relecture avant d'agir. Il n'ajoute pas, ne déplace pas et ne clôture pas de cartes en dehors de son affectation. Il remet au Coordinateur l'identifiant distant, les champs écrits, les valeurs relues et les preuves. Une annonce dans un rapport ne remplace pas la relecture du service.
+
 ## Contrats spécialisés
 
 | Agent | Activation | Livrable minimum | Refus obligatoire |

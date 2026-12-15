@@ -25,6 +25,7 @@ Cette carte indique quel document consulter selon la question. Les procédures c
 - [Système visuel commun des suivis](starter-kit-codex/.codex/policies/PROJECT-TRACKER-VISUAL-SYSTEM.md) et [version Claude](starter-kit-claude/.claude/policies/PROJECT-TRACKER-VISUAL-SYSTEM.md) : règles partagées entre GitHub Projects et Trello.
 - [Démarrage Trello](starter-kit-codex/.codex/policies/TRELLO-START-STATE.md) et [conventions visuelles Trello](starter-kit-codex/.codex/policies/TRELLO-VISUAL-SYSTEM.md) : détails spécifiques à Trello.
 - [Planification GitHub Projects](starter-kit-codex/.codex/skills/github-projects-planning/SKILL.md) et [version Claude](starter-kit-claude/.claude/skills/github-projects-planning/SKILL.md).
+- Validateur de manifeste et de relevé distant : `.codex/scripts/validate-project-tracker.py` et `.claude/scripts/validate-project-tracker.py`. Ses scénarios sont dans `tests/test_github_project_workflow.py`.
 
 ## Codex
 
