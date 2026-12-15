@@ -25,7 +25,7 @@ Avant toute création de carte, vérifier que les étiquettes obligatoires du ma
 2. Créer ou réutiliser les quatre listes dans l'ordre commun. Créer ou réutiliser les labels par nom exact et couleur lisible; vérifier le catalogue distant avant de créer des labels pour éviter les doublons.
 3. Créer ou mettre à jour une carte à la fois. Après chaque écriture, relire via le connecteur le titre, la liste, la description, les labels attachés, la priorité et les checklists. La lecture d'une carte ne remplace pas la lecture dédiée des checklists. Si le navigateur complète une capacité absente, vérifier visuellement cette action et relire ensuite l'état via le connecteur lorsqu'il est disponible.
 4. N'annoncer le succès d'une écriture qu'après relecture du contenu réellement enregistré. Corriger immédiatement les champs manquants ou tronqués avant de commencer la carte suivante.
-5. Après le lot, créer un relevé JSON normalisé des valeurs distantes et exécuter python3 .codex/scripts/validate-project-tracker.py --plan manifeste.json --snapshot relevé.json. Une erreur laisse le tableau syncing, énumère uniquement les écarts observés et interdit toute carte suivante tant que la carte courante n’est pas conforme.
+5. Après le lot, créer un relevé JSON normalisé des valeurs distantes et exécuter python3 .codex/scripts/validate-project-tracker.py --plan manifeste.json --snapshot relevé.json. Une erreur laisse le tableau syncing et énumère uniquement les écarts observés. En cas d’écart, interdire toute carte suivante tant que la carte courante n’est pas conforme.
 
 ## Travail et clôture d'une carte
 
