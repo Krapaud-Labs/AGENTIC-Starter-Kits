@@ -15,7 +15,7 @@ Rechercher les connecteurs Trello déjà disponibles dans la session et vérifie
 
 1. Lire le cahier accepté, le profil, les décisions de conception, les work items, les politiques communes et le tableau local s'il existe.
 2. Rechercher un tableau existant par nom, URL et identifiant avant d'en créer un. Lire toutes les listes, étiquettes nommées, membres et cartes. Les listes sont en français et restent dans l'ordre À faire, En cours, À vérifier, Terminé.
-3. Vérifier la couverture des fonctionnalités prévues par le cahier et les documents de conception. Chaque carte d'exécution possède une feature distincte, un identifiant stable, une priorité, un responsable si connu, ses dépendances et une Definition of Done. Les cartes macro ne remplacent pas les cartes d'exécution.
+Avant toute création de carte, vérifier que les étiquettes obligatoires du manifeste existent dans le catalogue distant ou les créer avant la carte.\n\n3. Vérifier la couverture des fonctionnalités prévues par le cahier et les documents de conception. Chaque carte d'exécution possède une feature distincte, un identifiant stable, une priorité, un responsable si connu, ses dépendances et une Definition of Done. Les cartes macro ne remplacent pas les cartes d'exécution.
 4. Préparer le manifeste du lot avec les colonnes, le catalogue de labels, le titre, la liste, la description française détaillée, les labels nommés, la checklist ordonnée et les preuves attendues.
 5. Exécuter python3 .claude/scripts/validate-project-tracker.py --plan manifeste.json. Ne synchroniser aucun élément tant que le manifeste échoue.
 
@@ -29,7 +29,7 @@ Rechercher les connecteurs Trello déjà disponibles dans la session et vérifie
 
 ## Travail et clôture d'une carte
 
-Si une carte contient au moins deux tâches indépendantes et que le parallélisme réduit le délai, créer ou activer plusieurs agents spécialisés avant le démarrage. Enregistrer leurs identifiants, lots disjoints, dépendances et preuves attendues dans le Goal et dans la carte. Si le parallélisme n'est pas utile, continuer avec le spécialiste propriétaire sans créer de threads superflus.
+Si une carte comporte au moins deux lots indépendants et que le parallélisme réduit le délai, créer ou activer plusieurs agents spécialisés avant le démarrage. Si une carte contient au moins deux tâches indépendantes, évaluer explicitement ce seuil avant de commencer. Enregistrer leurs identifiants, lots disjoints, dépendances et preuves attendues dans le Goal et dans la carte. Enregistrer leurs identifiants, lots disjoints, dépendances et preuves attendues dans le Goal et dans la carte. Si le parallélisme n'est pas utile, continuer avec le spécialiste propriétaire sans créer de threads superflus.
 
 Avant le travail, relire la carte exacte et la déplacer dans la liste En cours, puis confirmer sa position distante. À chaque checkpoint de travail, ne cocher que les tâches réalisées et prouvées. Publier une synthèse uniquement quand une preuve, un statut, un blocage ou la prochaine action change de façon utile. Les commentaires Trello respectent les consignes de ponctuation, de langue et de rendu de la politique commune.
 
