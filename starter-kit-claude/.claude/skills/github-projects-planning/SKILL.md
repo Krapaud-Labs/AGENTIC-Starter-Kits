@@ -17,7 +17,9 @@ Utiliser ce Skill uniquement si le profil sélectionne GitHub Projects et l'acti
 4. Préparer le manifeste de toutes les cartes du lot, avec identifiants stables, texte français, colonne, priorité, labels de type et de domaine, description complète et checklist ordonnée.
 5. Exécuter python3 .claude/scripts/validate-project-tracker.py --plan manifeste.json. Corriger le manifeste jusqu'à réussite avant toute écriture distante.
 
-## Procédure\n\n### Statuts et champs
+## Procédure
+
+### Statuts et champs
 
 Les quatre statuts sont Backlog, In progress, Review et Done, dans cet ordre. Conserver le champ natif Status et régler ses quatre options aux valeurs canoniques si elles manquent. Appliquer les couleurs prévues par la politique commune sans remplacer les autres champs natifs. Une Issue et son élément Project sont une seule carte logique. Une Issue planifiée est liée au Project, porte les labels de type et de domaine et conserve la checklist dans son corps Markdown. Le champ Priority reste distinct du statut.
 
@@ -38,9 +40,19 @@ Avant le travail, relire la carte exacte et la déplacer dans In progress, puis 
 
 La checklist de livraison place en dernière position la mise à jour et la relecture des README, de la documentation, du changelog et des notes de release applicables avant la PR. Une carte utilise une branche et une seule PR finale par carte. Créer la PR après l'achèvement vérifié de la carte, attendre toutes les CI requises et les corriger en cas d'échec. Ne déclarer Done qu'après fusion vers dev, CI entièrement verte, documentation relue et dernière relecture de l'Issue et du Project. Aucune promotion vers main n'est implicite.
 
-## Sortie\n\n### Vérification distante
+## Sortie
+
+### Vérification distante
 
 À la fin du lot ou de l'initialisation, exporter un relevé normalisé des colonnes, labels, Issues, éléments Project, champs, descriptions, checklists et preuves de relecture. Le relier au manifeste et exécuter .claude/scripts/validate-project-tracker.py --plan manifeste.json --snapshot relevé.json. Un échec bloque seulement la synchronisation ou la clôture concernée. Corriger les écarts prouvables, puis exécuter une nouvelle lecture. Une intégration absente ne justifie jamais d'inventer une synchronisation réussie ou de bloquer les tâches indépendantes.
 
 Toute modification requise par l'utilisateur est autorisée sans confirmation répétée. En cas de limitation du connecteur, utiliser le navigateur existant de l'utilisateur pour la capacité manquante et poursuivre avec les lectures disponibles.
-\n\n## Mesures\n\nConsigner le nombre d'Issues et d'éléments Project relus, les écarts corrigés, les doublons détectés, les checklists ouvertes et les résultats des validations du manifeste et du snapshot.\n\n## Arrêt\n\nArrêter uniquement l'écriture ou la clôture concernée lorsqu'une lecture distante échoue ou qu'un écart reste prouvé. Préserver les données existantes, tenter la voie alternative autorisée après deux échecs identiques et poursuivre les tâches indépendantes. Ne jamais présenter comme vérifiée une écriture dont la relecture n'a pas confirmé le résultat.\n
+
+
+## Mesures
+
+Consigner le nombre d'Issues et d'éléments Project relus, les écarts corrigés, les doublons détectés, les checklists ouvertes et les résultats des validations du manifeste et du snapshot.
+
+## Arrêt
+
+Arrêter uniquement l'écriture ou la clôture concernée lorsqu'une lecture distante échoue ou qu'un écart reste prouvé. Préserver les données existantes, tenter la voie alternative autorisée après deux échecs identiques et poursuivre les tâches indépendantes. Ne jamais présenter comme vérifiée une écriture dont la relecture n'a pas confirmé le résultat.
