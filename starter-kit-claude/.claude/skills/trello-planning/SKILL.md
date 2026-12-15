@@ -11,7 +11,7 @@ Appliquer le contrat commun PROJECT-TRACKER-VISUAL-SYSTEM.md au tableau Trello s
 
 ## Entrées
 
-Lire le cahier accepté, le profil, les décisions de conception, les work items, le contrat commun et le tableau local s'il existe. Rechercher les connecteurs Trello déjà disponibles et vérifier leurs opérations de lecture et d'écriture. Lire le tableau existant par nom, URL et identifiant avant toute création. Préparer un manifeste de carte avec le titre français, la description détaillée, la liste, la priorité, les étiquettes obligatoires, les labels nommés, les dépendances, la checklist ordonnée et les preuves attendues.
+Lire le cahier accepté, le profil, les décisions de conception, les work items, le contrat commun et le tableau local s'il existe. Rechercher les connecteurs Trello déjà disponibles et vérifier leurs opérations de lecture et d'écriture. Si aucune écriture n'est exposée, conserver un checkpoint local et poursuivre les tâches indépendantes. La checklist requiert une lecture dédiée via l'opération Trello correspondante. Lire le tableau existant par nom, URL et identifiant avant toute création. Préparer un manifeste de carte avec le titre français, la description détaillée, la liste, la priorité, les étiquettes obligatoires, les labels nommés, les dépendances, la checklist ordonnée et les preuves attendues.
 
 ## Procédure
 
