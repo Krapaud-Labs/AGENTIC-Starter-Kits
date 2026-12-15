@@ -16,7 +16,7 @@ Rechercher les connecteurs Trello déjà disponibles dans la session et vérifie
 1. Lire le cahier accepté, le profil, les décisions de conception, les work items, les politiques communes et le tableau local s'il existe.
 2. Rechercher un tableau existant par nom, URL et identifiant avant d'en créer un. Lire toutes les listes, étiquettes nommées, membres et cartes. Les listes sont en français et restent dans l'ordre À faire, En cours, À vérifier, Terminé.
 Avant toute création de carte, vérifier que les étiquettes obligatoires du manifeste existent dans le catalogue distant ou les créer avant la carte.\n\n3. Vérifier la couverture des fonctionnalités prévues par le cahier et les documents de conception. Chaque carte d'exécution possède une feature distincte, un identifiant stable, une priorité, un responsable si connu, ses dépendances et une Definition of Done. Les cartes macro ne remplacent pas les cartes d'exécution.
-4. Préparer le manifeste du lot avec les colonnes, le catalogue de labels, le titre, la liste, la description française détaillée, les labels nommés, la checklist ordonnée et les preuves attendues.
+4. Préparer un manifeste de carte pour chaque création ou mise à jour, avec les colonnes, le catalogue de labels, le titre, la liste, la description française détaillée, les labels nommés, la checklist ordonnée et les preuves attendues. Classer chaque proposition hors périmètre si elle n’est pas prévue par le cahier ou une conception acceptée, et ne pas l’ajouter à la carte.
 5. Exécuter python3 .codex/scripts/validate-project-tracker.py --plan manifeste.json. Ne synchroniser aucun élément tant que le manifeste échoue.
 
 ## Création et mise à jour
@@ -25,7 +25,7 @@ Avant toute création de carte, vérifier que les étiquettes obligatoires du ma
 2. Créer ou réutiliser les quatre listes dans l'ordre commun. Créer ou réutiliser les labels par nom exact et couleur lisible; vérifier le catalogue distant avant de créer des labels pour éviter les doublons.
 3. Créer ou mettre à jour une carte à la fois. Après chaque écriture, relire via le connecteur le titre, la liste, la description, les labels attachés, la priorité et les checklists. La lecture d'une carte ne remplace pas la lecture dédiée des checklists. Si le navigateur complète une capacité absente, vérifier visuellement cette action et relire ensuite l'état via le connecteur lorsqu'il est disponible.
 4. N'annoncer le succès d'une écriture qu'après relecture du contenu réellement enregistré. Corriger immédiatement les champs manquants ou tronqués avant de commencer la carte suivante.
-5. Après le lot, créer un relevé JSON normalisé des valeurs distantes et exécuter python3 .codex/scripts/validate-project-tracker.py --plan manifeste.json --snapshot relevé.json. Une erreur laisse le tableau syncing et énumère uniquement les écarts observés.
+5. Après le lot, créer un relevé JSON normalisé des valeurs distantes et exécuter python3 .codex/scripts/validate-project-tracker.py --plan manifeste.json --snapshot relevé.json. Une erreur laisse le tableau syncing, énumère uniquement les écarts observés et interdit toute carte suivante tant que la carte courante n’est pas conforme.
 
 ## Travail et clôture d'une carte
 
@@ -33,10 +33,10 @@ Si une carte comporte au moins deux lots indépendants et que le parallélisme r
 
 Avant le travail, relire la carte exacte et la déplacer dans la liste En cours, puis confirmer sa position distante. À chaque checkpoint de travail, ne cocher que les tâches réalisées et prouvées. Publier une synthèse uniquement quand une preuve, un statut, un blocage ou la prochaine action change de façon utile. Les commentaires Trello respectent les consignes de ponctuation, de langue et de rendu de la politique commune.
 
-La checklist de livraison place en dernière position la mise à jour et la relecture des README, de la documentation, du changelog et des notes de release applicables avant la PR. Une carte utilise une branche et une seule PR finale par carte. Créer la PR après l'achèvement vérifié de la carte, attendre toutes les CI requises et traiter les échecs. Ne déplacer en Terminé qu'après fusion vers dev, CI entièrement verte, documentation relue et relecture finale de la carte et de chaque checklist. Aucune promotion vers main n'est implicite.
+Une PR n'est pas un journal de progression. La checklist de livraison place en dernière position la mise à jour et la relecture des README, de la documentation, du changelog et des notes de release applicables avant la PR. Une carte utilise une branche et une seule PR finale par carte. Créer la PR après l'achèvement vérifié de la carte, attendre toutes les CI requises et traiter les échecs. Ne déplacer en Terminé qu'après fusion vers dev, CI entièrement verte, documentation relue et relecture finale de la carte et de chaque checklist. Aucune promotion vers main n'est implicite.
 
 ## Reprise et indisponibilité
 
 Si Trello est inaccessible, enregistrer les écritures à reprendre dans le work item et le manifeste local, sans réessayer la même opération en boucle. Après deux échecs identiques, changer de voie. Utiliser le navigateur existant pour les capacités absentes, puis relire le tableau. Si aucune voie ne fonctionne, noter pending_activation, préserver les preuves et avancer les tâches indépendantes.
 
-Toute action expressément demandée par l'utilisateur est autorisée sans confirmation répétée. Ne jamais demander une seconde confirmation pour une écriture réversible déjà autorisée.
+Toute action expressément demandée par l'utilisateur est autorisée sans confirmation répétée. Ne pas demander une seconde confirmation pour une action Trello déjà autorisée. Ne jamais demander une seconde confirmation pour une écriture réversible déjà autorisée.
