@@ -22,6 +22,7 @@ La branche `dev` peut être alimentée automatiquement par les agents autorisés
 - Les tâches indépendantes continuent sans boucle globale ni demande artificielle de « continue ».
 - `blocked` est réservé à une dépendance externe réellement inaccessible ou à une décision humaine indispensable.
 - Une conclusion exige des preuves, un état runtime cohérent et une livraison vérifiée.
+- Avant push, le registre exige des preuves pour toutes les portes locales. Seules les portes d’intégration et de livraison peuvent rester `pending` jusqu’aux preuves du push, de la PR, de la CI verte et de la fusion. La clôture exige alors toutes les portes vérifiées.
 - Les verrous de démarrage et de synchronisation sont libérés par leur propriétaire, récupérés s'ils sont périmés et conservés s'ils sont actifs ou ambigus; la synchronisation reste bornée et diagnostiquée.
 - La CI exécute la suite complète des tests shell des deux kits, pas seulement une sélection fixe.
 
