@@ -8,7 +8,7 @@ Ce contrat est obligatoire pour tout agent, Skill, work item et mode projet. En 
 
 Avant toute action, le Coordinateur construit la liste des obligations applicables à partir du cahier, du profil, du work item, des politiques, du Skill actif, de la carte et de la Definition of Done. Chaque obligation possède : un identifiant, un responsable, un déclencheur, une action, une preuve, un état et une prochaine vérification.
 
-Le registre exécutable est conservé dans `work-items/<identifiant>/obligations.tsv`. Il est créé avec le work item et validé par `scripts/validate-obligations.sh` avant push et livraison.
+Le registre exécutable est conservé dans `work-items/<identifiant>/obligations.tsv`. Il est créé avec le work item et validé par `scripts/validate-obligations.sh --pre-push` avant push, puis en mode strict avec `--require-active` avant clôture. Le mode pré-push tolère uniquement `integration-gate` et `delivery-gate` en `pending`, puisque leurs preuves dépendent du push, de la PR, de la CI et de la fusion; toute porte locale doit déjà être `verified` ou `not-applicable` avec preuve.
 
 États autorisés : `pending`, `running`, `verified`, `needs-review`, `blocked` et `not-applicable`. `not-applicable` exige une justification. Une obligation sans preuve reste `pending`.
 

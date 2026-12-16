@@ -435,8 +435,108 @@ PY
 
   perl -0pi -e 's/\tpending\tnot-collected\t/\tverified\ttest-evidence\t/g' "$config/work-items/demo/obligations.tsv"
   bash "$config/scripts/validate-obligations.sh" --require-active >/dev/null
+
+  set_obligation_status() {
+    python3 - "$config/work-items/demo/obligations.tsv" "$1" "$2" "$3" <<'PY_STATUS'
+from pathlib import Path
+import sys
+path = Path(sys.argv[1])
+gate, status, evidence = sys.argv[2:]
+rows = path.read_text().splitlines()
+for index, row in enumerate(rows[1:], 1):
+    fields = row.split("\t")
+    if fields[0] == gate:
+        fields[3] = status
+        fields[4] = evidence
+        rows[index] = "\t".join(fields)
+        break
+else:
+    raise SystemExit(f"Porte absente du registre: {gate}")
+path.write_text("\n".join(rows) + "\n")
+PY_STATUS
+  }
+  set_obligation_status integration-gate pending not-collected
+  set_obligation_status delivery-gate pending not-collected
+  bash "$config/scripts/validate-obligations.sh" --pre-push >/dev/null
+  if bash "$config/scripts/validate-obligations.sh" --require-active >/dev/null 2>&1; then
+    echo "ECHEC TEST: la validation stricte a accepté les portes post-push pending pour $kit"
+    exit 1
+  fi
+  set_obligation_status validation-gate pending not-collected
+  if bash "$config/scripts/validate-obligations.sh" --pre-push >/dev/null 2>&1; then
+    echo "ECHEC TEST: --pre-push a accepté une porte locale pending pour $kit"
+    exit 1
+  fi
+  set_obligation_status validation-gate verified test-evidence
+  set_obligation_status integration-gate running test-evidence
+  if bash "$config/scripts/validate-obligations.sh" --pre-push >/dev/null 2>&1; then
+    echo "ECHEC TEST: --pre-push a accepté une integration-gate running pour $kit"
+    exit 1
+  fi
+  set_obligation_status integration-gate pending not-collected
+  set_obligation_status delivery-gate blocked test-evidence
+  if bash "$config/scripts/validate-obligations.sh" --pre-push >/dev/null 2>&1; then
+    echo "ECHEC TEST: --pre-push a accepté une delivery-gate blocked pour $kit"
+    exit 1
+  fi
+  set_obligation_status integration-gate verified test-evidence
+  set_obligation_status delivery-gate verified test-evidence
+  bash "$config/scripts/validate-obligations.sh" --require-active >/dev/null
   (cd "$test_root" && bash "$config/scripts/guard-before-response.sh") >/dev/null
 
+  push_fixture="$test_root/external-project"
+  mkdir -p "$push_fixture"
+  git -C "$push_fixture" init --quiet
+  git -C "$push_fixture" checkout --quiet -b fix/push-obligations
+  git -C "$push_fixture" config user.email test@example.invalid
+  git -C "$push_fixture" config user.name test
+  git -C "$push_fixture" config commit.gpgsign false
+  mkdir -p "$push_fixture/$hidden/scripts" "$push_fixture/.github/workflows"
+  cp "$source_config/scripts/verify-before-push.sh" "$push_fixture/$hidden/scripts/"
+  cp "$source_config/scripts/verify-consumer-index.sh" "$push_fixture/$hidden/scripts/"
+  cp "$source_config/scripts/validate-obligations.sh" "$push_fixture/$hidden/scripts/"
+  printf '%s\n' "$hidden/" > "$push_fixture/.gitignore"
+  printf '%s\n' 'kit_mode = "external"' > "$push_fixture/.workspace.toml"
+  printf '%s\n' 'name: Update workspace kit' > "$push_fixture/.github/workflows/update-workspace-kit.yml"
+  printf '%s\n' 'baseline' > "$push_fixture/README.md"
+  git -C "$push_fixture" add .gitignore .workspace.toml .github README.md
+  git -C "$push_fixture" commit --quiet -m baseline
+  mkdir -p "$push_fixture/$hidden/work-items/demo"
+  printf '%s\n' '| Statut | in-progress |' > "$push_fixture/$hidden/work-items/demo/brief.md"
+  printf '%s\n' \
+    $'gate\towner\ttrigger\tstatus\tevidence\tnext_check' \
+    $'intake-gate\tcoordinateur\tdemande\tverified\tbrief accepté\tComplete' \
+    $'design-gate\tfrontend\tavant code\tverified\tconception\tComplete' \
+    $'scope-gate\tcoordinateur\tavant code\tverified\tbranche propre\tComplete' \
+    $'validation-gate\tqa\taprès code\tverified\ttests verts\tComplete' \
+    $'documentation-gate\tdocumentation\tavant push\tverified\tREADME mis à jour\tComplete' \
+    $'integration-gate\tcoordinateur\taprès CI\tpending\tnot-collected\tPR CI fusion' \
+    $'audit-gate\tauditeur\taprès QA\tverified\trevue indépendante\tComplete' \
+    $'delivery-gate\tcoordinateur\taprès push\tpending\tnot-collected\tPR et fusion' \
+    > "$push_fixture/$hidden/work-items/demo/obligations.tsv"
+  (cd "$push_fixture" && bash "$hidden/scripts/verify-before-push.sh") >/dev/null
+  set_obligation_status_for_fixture() {
+    python3 - "$push_fixture/$hidden/work-items/demo/obligations.tsv" "$1" "$2" <<'PY_FIXTURE'
+from pathlib import Path
+import sys
+path = Path(sys.argv[1])
+gate, status = sys.argv[2:]
+rows = path.read_text().splitlines()
+for index, row in enumerate(rows[1:], 1):
+    fields = row.split("\t")
+    if fields[0] == gate:
+        fields[3] = status
+        fields[4] = "not-collected"
+        rows[index] = "\t".join(fields)
+        break
+path.write_text("\n".join(rows) + "\n")
+PY_FIXTURE
+  }
+  set_obligation_status_for_fixture validation-gate pending
+  if (cd "$push_fixture" && bash "$hidden/scripts/verify-before-push.sh") >/dev/null 2>&1; then
+    echo "ECHEC TEST: le contrôle external a laissé passer validation-gate pending pour $kit"
+    exit 1
+  fi
 
   perl -0pi -e 's/goal_status: .*/goal_status: active/; s/goal_delivery_status: .*/goal_delivery_status: pending/; s/integration_branch: .*/integration_branch: dev/; s/pushed_integration_commit: .*/pushed_integration_commit: none/; s/pull_request_status: .*/pull_request_status: not-required/' "$config/RUNTIME-STATE.md"
   if (cd "$test_root" && bash "$config/scripts/guard-before-response.sh") >/dev/null 2>&1; then

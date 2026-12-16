@@ -2,6 +2,7 @@
 
 - Aligne les Skills Trello et GitHub Projects sur un contrat commun, avec quatre statuts cohérents, labels nommés, contenu français et une seule PR finale par carte.
 - Ajoute un validateur de manifestes et de relevés distants livré dans Codex et Claude, avec des tests contre les champs manquants, les états incohérents et les preuves périmées.
+- Rend le contrôle pré-push conscient des étapes : les portes locales restent strictes, tandis que les portes d’intégration et de livraison restent en attente jusqu’aux preuves de PR, de CI et de fusion.
 
 ## 2.1.14 - 2026-12-11
 

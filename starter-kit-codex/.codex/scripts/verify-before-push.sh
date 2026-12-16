@@ -30,8 +30,7 @@ if [ -f "$root/.workspace.toml" ]; then
   workflow="$root/.github/workflows/update-workspace-kit.yml"
   [ -f "$workflow" ] || { echo "ECHEC EXTERNAL: workflow de mise à jour absent"; exit 1; }
   grep -q 'Update workspace kit' "$workflow" || { echo "ECHEC EXTERNAL: workflow invalide"; exit 1; }
-  # Une mise à jour externe du kit ne doit pas être bloquée par les Goals produit historiques.
-  # Les obligations produit restent contrôlées dans le projet applicatif, pas dans ce lot de synchronisation.
+  bash "$script_dir/validate-obligations.sh" --pre-push
   echo "Validation external avant push OK"
   exit 0
 fi
@@ -114,11 +113,11 @@ fi
 
 git -C "$root" diff --check
 git -C "$root" diff --cached --check
+bash "$script_dir/validate-obligations.sh" --pre-push
 if [ "$source_repository" = "true" ]; then
   echo "Validation avant push du dépôt source du kit OK"
   exit 0
 fi
-bash "$script_dir/validate-obligations.sh" --if-present
 bash "$script_dir/preflight.sh"
 bash "$script_dir/verify-project-boundary.sh"
 bash "$script_dir/run-project-checks.sh" --execute

@@ -49,6 +49,10 @@ Joignez le cahier des charges, ou demandez explicitement sa reconstitution à pa
 - [Politiques Claude Code](.claude/policies/)
 - [Skills disponibles](.claude/skills/)
 
+## Contrôle avant push
+
+Le contrôle valide le registre du work item en mode pré-push. Avant le push, seules les portes d’intégration (`integration-gate`) et de livraison (`delivery-gate`) peuvent rester `pending` : leurs preuves apparaissent après le push, la PR, la CI verte et la fusion. Toutes les portes locales doivent déjà être prouvées. La clôture relance le validateur en mode strict et exige alors toutes les preuves de livraison.
+
 ## Limites importantes
 
 Le kit ne modifie pas l'orchestrateur Claude Code et ne peut pas garantir qu'une plateforme native relance un Goal après la fin d'un tour. Les hooks appliquent les contrôles que Claude Code expose; leur approbation dépend de l'interface et de la configuration de l'utilisateur. Une règle de documentation ne remplace jamais une preuve d'exécution. Les connecteurs, le navigateur, les accès distants et les workflows CI ne sont utilisés que s'ils sont disponibles et autorisés.

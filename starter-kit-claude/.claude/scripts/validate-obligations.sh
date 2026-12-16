@@ -4,6 +4,10 @@ set -euo pipefail
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 config="$(cd "$script_dir/.." && pwd)"
 mode="${1:---if-present}"
+case "$mode" in
+  --if-present|--require-active|--pre-push) ;;
+  *) echo "ECHEC OBLIGATIONS: mode invalide: $mode"; exit 2 ;;
+esac
 
 active=""
 while IFS= read -r brief; do
@@ -48,7 +52,15 @@ while IFS=$'\t' read -r gate owner trigger status evidence next_check extra; do
         echo "ECHEC OBLIGATIONS: preuve absente pour $gate ($status)"; fail=1
       fi
       ;;
-    pending|running|needs-review|blocked)
+    pending)
+      case "$mode:$gate" in
+        --pre-push:integration-gate|--pre-push:delivery-gate)
+          echo "Porte post-push conservée en attente: $gate"
+          ;;
+        *) echo "ECHEC OBLIGATIONS: $gate reste $status"; fail=1 ;;
+      esac
+      ;;
+    running|needs-review|blocked)
       echo "ECHEC OBLIGATIONS: $gate reste $status"
       fail=1
       ;;
