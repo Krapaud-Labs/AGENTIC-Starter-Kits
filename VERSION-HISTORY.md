@@ -4,6 +4,7 @@ Chronologie des versions publiées et des versions préparées dans le dépôt. 
 
 | Version | Date | Évolution |
 |---|---|---|
+| 2.1.15 | 2026-12-18 | Utilise le kit local après échec réseau, tente GitHub CLI en secours et espace les reprises. |
 | 2.1.14 | 2026-12-11 | Corrige la lecture des clés runtime historiques dupliquées et ajoute des tests de garde Codex/Claude. |
 | 2.1.13 | 2026-12-10 | Corrige les verrous de session Codex/Claude et la synchronisation shared, avec récupération sûre, attente bornée et diagnostics du propriétaire. |
 | 2.1.12 | 2026-12-06 | Persiste les demandes utilisateur et les preuves visuelles; limite conception, responsive et audits aux besoins réels de la carte pour accélérer les features sans perdre les contrôles finaux. |

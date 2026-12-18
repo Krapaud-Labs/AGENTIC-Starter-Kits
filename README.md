@@ -2,9 +2,9 @@
 
 Kit partagé d'orchestration pour Codex et Claude Code. Il transforme une demande en processus de travail traçable, avec cahier des charges, conception, agents spécialisés, tests, GitFlow, contrôles de livraison et reprise autonome.
 
-Version actuelle : **2.1.14**. Les points d'entrée Codex et Claude sont alignés sur cette version.
+Version actuelle : **2.1.15**. Les points d'entrée Codex et Claude sont alignés sur cette version.
 
-[![Version](https://img.shields.io/badge/version-2.1.14-blue.svg)](VERSION)
+[![Version](https://img.shields.io/badge/version-2.1.15-blue.svg)](VERSION)
 
 La branche `dev` peut être alimentée automatiquement par les agents autorisés. La promotion vers `main` reste soumise à une demande humaine explicite.
 
@@ -23,6 +23,7 @@ La branche `dev` peut être alimentée automatiquement par les agents autorisés
 - `blocked` est réservé à une dépendance externe réellement inaccessible ou à une décision humaine indispensable.
 - Une conclusion exige des preuves, un état runtime cohérent et une livraison vérifiée.
 - Avant push, le registre exige des preuves pour toutes les portes locales. Seules les portes d’intégration et de livraison peuvent rester `pending` jusqu’aux preuves du push, de la PR, de la CI verte et de la fusion. La clôture exige alors toutes les portes vérifiées.
+- Une vérification réseau indisponible ne bloque pas le démarrage : le kit installé est validé, le diagnostic est conservé et les tentatives sont espacées. GitHub CLI est essayé après l’échec de la source `raw.githubusercontent.com`.
 - Les verrous de démarrage et de synchronisation sont libérés par leur propriétaire, récupérés s'ils sont périmés et conservés s'ils sont actifs ou ambigus; la synchronisation reste bornée et diagnostiquée.
 - La CI exécute la suite complète des tests shell des deux kits, pas seulement une sélection fixe.
 

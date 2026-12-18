@@ -6,7 +6,14 @@ Ce document est la référence synthétique du comportement livré par les kits.
 
 | Élément | État | Preuve |
 |---|---|---|
-| Version actuelle | `2.1.14` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
+| Version actuelle | `2.1.15` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
+
+## Version 2.1.15
+
+- La porte de démarrage conserve le kit installé lorsque la vérification distante échoue et enregistre la cause sans bloquer la session.
+- La vérification tente GitHub CLI si la source `raw.githubusercontent.com` échoue.
+- Les échecs réseau sont temporisés pour éviter une nouvelle attente à chaque conversation.
+- Les tests couvrent le fallback hors ligne, la temporisation, le secours GitHub CLI et les portes Codex et Claude.
 
 ## Version 2.1.14
 

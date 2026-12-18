@@ -50,7 +50,20 @@ write_sync_diagnostic() {
   } > "$sync_diagnostic"
 }
 sync_started_at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-bash "$script_dir/check-kit-update.sh" >/dev/null 2>"$sync_error" || status=$?
+retry_after_seconds="${KIT_SYNC_RETRY_AFTER_SECONDS:-300}"
+now_epoch="$(date +%s)"
+last_attempt="$(sed -n 's/^failed_at=//p' "$sync_attempt" 2>/dev/null | head -1 || true)"
+if [ -n "$last_attempt" ] && [ "$last_attempt" -ge 0 ] 2>/dev/null && [ $((now_epoch - last_attempt)) -lt "$retry_after_seconds" ]; then
+  echo "KIT-SESSION: échec réseau récent; le démarrage continue avec le kit installé et une nouvelle vérification sera faite après ${retry_after_seconds}s" >&2
+  status=2
+else
+  : > "$sync_error"
+  bash "$script_dir/check-kit-update.sh" >/dev/null 2>"$sync_error" || status=$?
+  if [ "$status" -eq 2 ]; then
+    printf 'status=failed\nattempted_at=%s\nfailed_at=%s\nreason=version-check-unavailable\n' "$now_epoch" "$now_epoch" > "$sync_attempt"
+    write_sync_diagnostic "remote-check-unavailable" 2 "version-check"
+  fi
+fi
 if [ "$status" -ne 0 ]; then
   if [ "$status" -eq 3 ] && [ -x "$script_dir/sync-workspace-kit.sh" ]; then
     sync_timeout_seconds="${KIT_SYNC_TIMEOUT_SECONDS:-30}"
@@ -104,7 +117,9 @@ bash "$script_dir/validate-agentic-contract.sh" >/dev/null
 cached_kit_mtime="$(sed -n 's/^kit_mtime=//p' "$project_config/.session-kit-validated" 2>/dev/null | head -1 || true)"
 cached_kit_hash="$(sed -n 's/^kit_sha256=//p' "$project_config/.session-kit-validated" 2>/dev/null | head -1 || true)"
 printf 'kit_version=%s\nvalidated_at=%s\nmode=%s\n' "$(sed -n 's/^kit_version = "\([^"]*\)"/\1/p' "$config/KIT.toml")" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$mode" > "$config/.session-kit-validated"
-cp "$config/.session-kit-validated" "$project_config/.session-kit-validated"
+if [ ! "$config/.session-kit-validated" -ef "$project_config/.session-kit-validated" ]; then
+  cp "$config/.session-kit-validated" "$project_config/.session-kit-validated"
+fi
 rm -f "$config/.session-kit-validated"
 manifest_hash="missing"
 [ -f "$root/.workspace.toml" ] && manifest_hash="$(shasum -a 256 "$root/.workspace.toml" | awk '{print $1}')"

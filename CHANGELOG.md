@@ -1,5 +1,13 @@
 ## Unreleased
 
+- Rend le démarrage résilient aux échecs de vérification réseau : tente curl puis GitHub CLI, utilise le kit local avec un diagnostic exploitable et espace les nouvelles tentatives.
+
+## 2.1.15 - 2026-12-18
+
+- Corrige le repli local Codex et Claude lorsque la vérification distante échoue avant le lancement du synchroniseur.
+- Ajoute un secours par GitHub CLI si l’accès à `raw.githubusercontent.com` échoue, ainsi qu’une temporisation des nouvelles tentatives après un échec réseau.
+- Ajoute des scénarios exécutables de démarrage hors ligne, de reprise via GitHub CLI et de repli sans boucle.
+
 - Aligne les Skills Trello et GitHub Projects sur un contrat commun, avec quatre statuts cohérents, labels nommés, contenu français et une seule PR finale par carte.
 - Ajoute un validateur de manifestes et de relevés distants livré dans Codex et Claude, avec des tests contre les champs manquants, les états incohérents et les preuves périmées.
 - Rend le contrôle pré-push conscient des étapes : les portes locales restent strictes, tandis que les portes d’intégration et de livraison restent en attente jusqu’aux preuves de PR, de CI et de fusion.

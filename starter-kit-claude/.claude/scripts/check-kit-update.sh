@@ -17,7 +17,6 @@ source_url="${source_url%.git}"
 case "$source_url" in */VERSION) ;; *) source_url="${source_url}/main/VERSION" ;; esac
 printf 'Version locale du kit: %s\n' "$local_version"
 printf 'Source distante du kit: %s\n' "$source_url"
-if ! command -v curl >/dev/null 2>&1; then echo 'Vérification distante impossible: curl absent' >&2; exit 2; fi
 cache="$config/.kit-remote-version-cache"
 cache_ttl="${AGENTIC_KIT_CHECK_TTL_SECONDS:-300}"
 now="$(date +%s)"
@@ -32,13 +31,31 @@ if [ "${AGENTIC_KIT_CHECK_FORCE:-0}" != "1" ] && [ -s "$cache" ]; then
   fi
 fi
 if [ -z "$remote_version" ]; then
-  remote_version="$(curl --fail --silent --show-error --location --max-time 10 "${source_url}?_kit_check=$now" | tr -d '[:space:]')" || { echo 'Vérification distante impossible: source indisponible' >&2; exit 2; }
+  curl_status=127
+  if command -v curl >/dev/null 2>&1; then
+    if remote_candidate="$(curl --fail --silent --show-error --location --connect-timeout "${AGENTIC_KIT_CHECK_CONNECT_TIMEOUT_SECONDS:-3}" --max-time "${AGENTIC_KIT_CHECK_TIMEOUT_SECONDS:-5}" "${source_url}?_kit_check=$now" 2>/dev/null | tr -d '[:space:]')" && [ -n "$remote_candidate" ]; then
+      remote_version="$remote_candidate"
+    else
+      curl_status=$?
+    fi
+  fi
+  if [ -z "$remote_version" ] && [[ "$source_url" == https://raw.githubusercontent.com/Krapaud-Labs/AGENTIC-Starter-Kits/main/VERSION ]] && command -v gh >/dev/null 2>&1; then
+    encoded_version="$(gh api 'repos/Krapaud-Labs/AGENTIC-Starter-Kits/contents/VERSION?ref=main' --jq .content 2>/dev/null | tr -d '\n' || true)"
+    if [ -n "$encoded_version" ]; then
+      decoded_version="$(printf '%s' "$encoded_version" | base64 --decode 2>/dev/null || printf '%s' "$encoded_version" | base64 -D 2>/dev/null || true)"
+      remote_version="$(printf '%s' "$decoded_version" | tr -d '[:space:]')"
+    fi
+  fi
+  if [ -z "$remote_version" ]; then
+    printf 'Vérification distante impossible: curl absent ou en échec (code %s); secours GitHub CLI absent ou indisponible. Le kit local reste utilisable.\n' "$curl_status" >&2
+    exit 2
+  fi
+  if ! [[ "$remote_version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$ ]]; then
+    echo "Vérification distante invalide: la version reçue ne respecte pas SemVer." >&2
+    exit 2
+  fi
+  printf '%s\t%s\t%s\n' "$now" "$source_url" "$remote_version" > "$cache"
 fi
-if [ "$cache_hit" = false ] && [[ "$source_url" == https://raw.githubusercontent.com/Krapaud-Labs/AGENTIC-Starter-Kits/main/VERSION ]] && command -v gh >/dev/null 2>&1; then
-  gh_version="$(gh api 'repos/Krapaud-Labs/AGENTIC-Starter-Kits/contents/VERSION?ref=main' --jq .content 2>/dev/null | tr -d '\n' | base64 --decode | tr -d '[:space:]' || true)"
-  [ -n "$gh_version" ] && remote_version="$gh_version"
-fi
-printf '%s\t%s\t%s\n' "$now" "$source_url" "$remote_version" > "$cache"
 printf 'Version distante du kit: %s\n' "$remote_version"
 version_key() { local a b c; IFS=. read -r a b c _ <<< "$1"; printf '%03d%03d%03d' "${a:-0}" "${b:-0}" "${c:-0}"; }
 if [ "$(version_key "$local_version")" -ge "$(version_key "$remote_version")" ]; then echo 'Kit à jour'; else echo "Mise à jour du kit disponible: $local_version -> $remote_version"; exit 3; fi
