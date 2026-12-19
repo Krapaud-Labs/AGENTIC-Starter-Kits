@@ -1,3 +1,10 @@
+## 2.1.17 - 2026-12-19
+
+- Rend la livraison automatique de `.workspace.toml` réentrante quand la branche locale `chore/kit-update-<version>` subsiste après une tentative échouée.
+- Réutilise uniquement une branche existante dont l'historique et le diff correspondent au changement de manifeste attendu; sinon, crée une branche de récupération sans toucher au worktree occupé.
+- Détecte une PR déjà ouverte pour éviter de la créer une seconde fois.
+- Ajoute des tests d'intégration avec dépôt Git distant temporaire pour les branches réutilisables et occupées.
+
 ## 2.1.16 - 2026-12-18
 
 - Rend la récupération du contrôle navigateur concrète et commune à Codex et Claude, avec distinction entre navigateur installé, Playwright, capacité réellement exposée, session et permissions.

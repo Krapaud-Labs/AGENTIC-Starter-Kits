@@ -6,7 +6,14 @@ Ce document est la référence synthétique du comportement livré par les kits.
 
 | Élément | État | Preuve |
 |---|---|---|
-| Version actuelle | `2.1.16` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
+| Version actuelle | `2.1.17` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
+
+## Version 2.1.17
+
+- La livraison du manifeste après synchronisation réutilise une branche locale dédiée seulement si elle ne contient que le changement attendu.
+- Si cette branche est déjà utilisée ou contient d'autres changements, une branche de récupération isolée est créée sans réinitialiser ni supprimer le travail existant.
+- Une PR déjà ouverte pour la branche est détectée pour éviter les créations en double.
+- Les comportements sont couverts par des scénarios exécutables Codex/Claude avec un dépôt distant local temporaire.
 
 ## Version 2.1.16
 

@@ -1,9 +1,9 @@
 # Agentic Starter Kit pour Claude Code
 
-<!-- Version: 2.1.16 -->
+<!-- Version: 2.1.17 -->
 Le contrôle navigateur est diagnostiqué séparément du navigateur installé. Le kit réattache une session existante quand il le peut et sélectionne une solution de repli qui ne prétend pas contrôler Chrome utilisateur.
 
-La version 2.1.16 utilise le kit installé si la vérification réseau échoue, tente GitHub CLI en secours et espace les nouvelles tentatives.
+La version 2.1.17 reprend sans erreur la branche locale de mise à jour laissée par un essai précédent, et isole les branches occupées sans écraser leur travail.
 
 Le kit transforme Claude Code en Coordinateur de projet. Il charge les règles du projet, route le travail vers des agents spécialisés, conserve un état de reprise et vérifie les preuves de livraison. Les agents spécialisés restent dans leur domaine; le Coordinateur planifie, intègre et suit le flux.
 
