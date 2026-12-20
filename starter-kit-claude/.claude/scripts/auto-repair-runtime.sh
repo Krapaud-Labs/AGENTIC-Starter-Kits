@@ -2,7 +2,11 @@
 set -euo pipefail
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 config="$(cd "$script_dir/.." && pwd)"
-root="$(git rev-parse --show-toplevel 2>/dev/null || cd "$config/.." && pwd)"
+if root="$(git -C "$PWD" rev-parse --show-toplevel 2>/dev/null)"; then
+  :
+else
+  root="$(cd "$config/.." && pwd)"
+fi
 state="$root/.claude/RUNTIME-STATE.md"
 [ -s "$state" ] || bash "$script_dir/bootstrap-runtime-state.sh"
 budget="$(sed -n 's/^- goal_budget:[[:space:]]*//p' "$state" | head -1)"
