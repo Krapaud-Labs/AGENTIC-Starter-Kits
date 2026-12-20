@@ -4,6 +4,7 @@ Chronologie des versions publiées et des versions préparées dans le dépôt. 
 
 | Version | Date | Évolution |
 |---|---|---|
+| 2.1.21 | 2026-12-20 | Corrige la racine Git et le mode exécutable de l’auto-réparation runtime Codex/Claude, avec validation SessionStart. |
 | 2.1.20 | 2026-12-20 | Ajoute le secours Git borné pour vérifier et synchroniser le kit lorsque les transports HTTP échouent, avec tests Codex/Claude. |
 | 2.1.19 | 2026-12-20 | Répare les points d'entrée shared via leur cible régulière, valide strictement les liens actifs et teste Codex/Claude. |
 | 2.1.18 | 2026-12-19 | Sépare les routes GitHub et la vérification des Goals, et empêche les rattachements non prouvés ou les Goals en double. |

@@ -1,6 +1,6 @@
 # Agentic Starter Kit pour Claude Code
 
-<!-- Version: 2.1.20 -->
+<!-- Version: 2.1.21 -->
 Le contrôle navigateur est diagnostiqué séparément du navigateur installé. Le kit réattache une session existante quand il le peut et sélectionne une solution de repli qui ne prétend pas contrôler Chrome utilisateur.
 
 La version 2.1.20 ajoute une vérification et une synchronisation par fetch Git borné si les routes raw, GitHub CLI ou archive sont indisponibles.
