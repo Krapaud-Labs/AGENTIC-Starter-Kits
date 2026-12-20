@@ -1,7 +1,16 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+source_path="${BASH_SOURCE[0]}"
+while [ -L "$source_path" ]; do
+  source_dir="$(cd -P -- "$(dirname -- "$source_path")" >/dev/null 2>&1 && pwd)"
+  source_target="$(readlink "$source_path")"
+  case "$source_target" in
+    /*) source_path="$source_target" ;;
+    *) source_path="$source_dir/$source_target" ;;
+  esac
+done
+script_dir="$(cd -P -- "$(dirname -- "$source_path")" && pwd)"
 config="$(cd -- "$script_dir/.." && pwd -P)"
 kit_root="$(cd -- "$config/.." && pwd -P)"
 kit_name="claude"

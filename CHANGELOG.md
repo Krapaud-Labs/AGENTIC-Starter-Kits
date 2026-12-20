@@ -1,3 +1,8 @@
+## 2.1.22 - 2026-12-20
+
+- Corrige la résolution du chemin physique des scripts de réparation lorsqu'ils sont invoqués via un lien symbolique depuis une installation shared Codex ou Claude.
+- Répare le point d'entrée de projet géré sans le remplacer par un fichier local et ajoute une régression des deux orchestrateurs.
+
 ## 2.1.21 - 2026-12-20
 
 - Corrige la résolution de la racine Git dans l’auto-réparation runtime Codex et Claude pour éviter la concaténation de chemins.

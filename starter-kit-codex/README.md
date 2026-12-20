@@ -1,6 +1,6 @@
 # Agentic Starter Kit pour Codex
 
-<!-- Version: 2.1.21 -->
+<!-- Version: 2.1.22 -->
 Le contrôle navigateur est diagnostiqué séparément du navigateur installé. Le kit réattache une session existante quand il le peut et sélectionne une solution de repli qui ne prétend pas contrôler Chrome utilisateur.
 
 La version 2.1.20 ajoute une vérification et une synchronisation par fetch Git borné si les routes raw, GitHub CLI ou archive sont indisponibles.
@@ -11,7 +11,7 @@ La synchronisation shared essaie raw et GitHub CLI, puis un fetch Git limité da
 
 ## Installation prise en charge
 
-L'installation `shared` est l'unique mode pris en charge. Elle installe une copie du kit dans le registre commun de la machine et relie le projet à cette copie. Ne copiez pas manuellement `AGENTS.md` ou `.codex`.
+L'installation `shared` est l'unique mode pris en charge. Elle installe une copie du kit dans le registre commun de la machine et relie le projet à cette copie. Ne copiez pas manuellement `AGENTS.md` ou `.codex`. Les scripts de démarrage suivent aussi le lien symbolique du script lui-même afin de résoudre le registre du kit, puis valident le lien de point d'entrée du projet.
 
 ```bash
 bash install.sh --kit codex --mode shared --target "/chemin/absolu/vers/mon-projet"
