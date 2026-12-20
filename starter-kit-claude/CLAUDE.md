@@ -1,5 +1,5 @@
 # Point d'entrée Claude
-<!-- ENTRYPOINT-CONTRACT: 2.1.18 -->
+<!-- ENTRYPOINT-CONTRACT: 2.1.19 -->
 
 ## Contrat obligatoire de gestion du suivi
 

@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+config="$(cd -- "$script_dir/.." && pwd -P)"
+kit_root="$(cd -- "$config/.." && pwd -P)"
+kit_name="claude"
+entry_name="CLAUDE.md"
+project_root="${KIT_PROJECT_ROOT:-}"
+if [ -z "$project_root" ]; then
+  project_root="$(git -C "$PWD" rev-parse --show-toplevel 2>/dev/null || true)"
+fi
+project_root="${project_root:-$kit_root}"
+entry="$project_root/$entry_name"
+active_entry="$kit_root/$entry_name"
+manifest="$project_root/.workspace.toml"
+kit_version="$(sed -n 's/^kit_version = "\([^"]*\)"/\1/p' "$config/KIT.toml")"
+[ -n "$kit_version" ] || { echo "ENTRYPOINT: version KIT.toml absente" >&2; exit 1; }
+[ -f "$active_entry" ] && [ ! -L "$active_entry" ] || { echo "ENTRYPOINT: point d'entrée actif absent ou symbolique: $active_entry" >&2; exit 1; }
+
+if [ -L "$entry" ]; then
+  link_target="$(readlink "$entry")"
+  case "$link_target" in /*) ;; *) link_target="$(dirname -- "$entry")/$link_target" ;; esac
+  kit_home="$(sed -n 's/^kit_home = "\(.*\)"/\1/p' "$manifest" 2>/dev/null || true)"
+  kit_home="${kit_home:-${AGENTIC_KIT_HOME:-${XDG_DATA_HOME:-$HOME/.local/share}/agentic-starter-kits/kits}}"
+  case "$kit_home" in /*) ;; *) kit_home="$project_root/$kit_home" ;; esac
+  if [ -d "$kit_home" ]; then kit_home="$(cd -- "$kit_home" && pwd -P)"; fi
+  if [ -d "$(dirname -- "$link_target")" ]; then
+    link_target="$(cd -- "$(dirname -- "$link_target")" && pwd -P)/$(basename -- "$link_target")"
+  fi
+  if [ "$link_target" != "$active_entry" ]; then
+    managed_prefix="$kit_home/$kit_name/"
+    case "$link_target" in
+      "$managed_prefix"*)
+        managed_relative="${link_target#"$managed_prefix"}"
+        case "$managed_relative" in */"$entry_name")
+          version_dir="${managed_relative%/"$entry_name"}"
+          case "$version_dir" in ''|*/*|.|..) echo "ENTRYPOINT: ancienne cible shared invalide; lien préservé" >&2; exit 1 ;; esac
+          ;;
+          *) echo "ENTRYPOINT: ancienne cible shared invalide; lien préservé" >&2; exit 1 ;;
+        esac
+        ;;
+      *) echo "ENTRYPOINT: lien $entry est hors du registre shared connu; lien préservé" >&2; exit 1 ;;
+    esac
+    ln -sfn "$active_entry" "$entry"
+    echo "ENTRYPOINT: lien shared actualisé vers le kit actif $kit_version" >&2
+  fi
+  entry_target="$active_entry"
+else
+  entry_target="$entry"
+fi
+
+marker_count="$(grep -c '^<!-- ENTRYPOINT-CONTRACT:' "$entry_target" || true)"
+[ "$marker_count" = 1 ] || { echo "ENTRYPOINT: un marqueur de contrat unique est requis dans $entry_target" >&2; exit 1; }
+temporary="$(mktemp "${entry_target}.tmp.XXXXXX")"
+if ! awk -v version="$kit_version" '
+  BEGIN { count = 0 }
+  /^<!-- ENTRYPOINT-CONTRACT:/ { count++; print "<!-- ENTRYPOINT-CONTRACT: " version " -->"; next }
+  { print }
+  END { if (count != 1) exit 2 }
+' "$entry_target" > "$temporary"; then
+  rm -f "$temporary"
+  echo "ENTRYPOINT: mise à jour atomique du marqueur impossible" >&2
+  exit 1
+fi
+mode=""
+if mode="$(stat -c '%a' "$entry_target" 2>/dev/null)" && [[ "$mode" =~ ^[0-7]{3,4}$ ]]; then
+  :
+else
+  mode="$(stat -f '%Lp' "$entry_target" 2>/dev/null || true)"
+fi
+[[ "$mode" =~ ^[0-7]{3,4}$ ]] || { rm -f "$temporary"; echo "ENTRYPOINT: mode du point d'entrée illisible" >&2; exit 1; }
+chmod "$mode" "$temporary"
+mv -f "$temporary" "$entry_target"
+echo "ENTRYPOINT: contrat Claude aligné sur $kit_version"
