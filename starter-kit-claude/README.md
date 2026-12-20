@@ -64,4 +64,6 @@ La version affichée est maintenue avec `VERSION` et `.claude/KIT.toml`. Consult
 
 ## Clôture automatique du runtime
 
+À `SessionStart`, le réparateur runtime est exécutable et résout la racine Git du projet séparément de son chemin d’installation shared. Il peut ainsi normaliser et valider le runtime local sans confondre le projet avec le kit.
+
 Avant de rendre la main, le garde canonise les statuts descriptifs uniquement si le Goal natif est terminé, que la livraison et la PR sont vérifiées, que la CI est réussie, que la branche distante est relue et qu'aucune case ne reste ouverte. Il ferme alors automatiquement l'action suivante et marque la session terminée. Si une preuve ou une case manque, il conserve l'état courant et le garde indique le contrôle restant.
