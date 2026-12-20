@@ -96,6 +96,9 @@ source_kit="$(find "$tmp_dir" -mindepth 2 -maxdepth 2 -type d -name starter-kit-
 rsync -a --delete --exclude 'backups/' --exclude 'PROJECT-BRIEF.md' --exclude 'project-profile.toml' --exclude 'project-inventory.md' --exclude 'RUNTIME-STATE.md' --exclude 'decisions/' --exclude 'work-items/' --exclude 'reports/' --exclude 'metrics/' --exclude 'evaluations/' "$source_kit/.claude/" "$kit_root/"
 printf 'applied\n' > "$backup_root/operation.phase"
 cp "$source_kit/CLAUDE.md" "$kit_root/CLAUDE.md"
+for required_file in KIT.toml scripts/update-entrypoint-contract.sh scripts/validate-entrypoint.sh scripts/session-start-gate.sh; do
+  [ -f "$kit_root/$required_file" ] || { echo "Fichier obligatoire absent après synchronisation: .claude/$required_file" >&2; exit 1; }
+done
 for local_file in PROJECT-BRIEF.md project-profile.toml RUNTIME-STATE.md; do
   if [ ! -f "$kit_root/$local_file" ]; then
     candidate="$source_kit/.claude/$local_file"

@@ -6,7 +6,14 @@ Ce document est la référence synthétique du comportement livré par les kits.
 
 | Élément | État | Preuve |
 |---|---|---|
-| Version actuelle | `2.1.18` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
+| Version actuelle | `2.1.19` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
+
+## Version 2.1.19
+
+- Les portes de démarrage Codex et Claude appellent un réparateur commun du point d'entrée au lieu d'éditer directement `AGENTS.md` ou `CLAUDE.md` avec `sed -i`.
+- En installation shared, le réparateur actualise seulement une cible connue du registre puis remplace atomiquement son marqueur; un lien extérieur est préservé et signalé.
+- Les validateurs vérifient l'unicité et la valeur exacte du marqueur, ainsi que la cible physique du lien symbolique.
+- Un test isolé couvre le lien shared ancien, le marqueur périmé sur sa cible et l'entrée régulière pour les deux kits.
 
 ## Version 2.1.18
 
