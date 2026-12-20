@@ -68,7 +68,7 @@ STUB
   done
   chmod +x "$config/scripts/"*.sh
   cp "$source_config/KIT.toml" "$config/KIT.toml"
-  sed -i.bak 's/2\.1\.21/2.1.19/' "$config/KIT.toml"
+  sed -i.bak 's/2\\.1\\.22/2.1.19/' "$config/KIT.toml"
   rm -f "$config/KIT.toml.bak"
   printf '# entry\n<!-- ENTRYPOINT-CONTRACT: 2.1.19 -->\n' > "$project/$entry"
   printf 'orchestrator = "%s"\nkit_version = "2.1.19"\nsource = "https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits"\nkit_mode = "shared"\n' "$kit" > "$project/.workspace.toml"
@@ -92,7 +92,7 @@ STUB
   cp "$source_config"/scripts/{sync-workspace-kit.sh,git-source-utils.sh,lock-utils.sh,python.sh,tool-env.sh,run-process-group-with-timeout.py} "$archive_config/scripts/"
   chmod +x "$archive_config/scripts/"*.sh
   cp "$source_config/KIT.toml" "$archive_config/KIT.toml"
-  sed -i.bak 's/2\.1\.21/2.1.19/' "$archive_config/KIT.toml"
+  sed -i.bak 's/2\\.1\\.22/2.1.19/' "$archive_config/KIT.toml"
   rm -f "$archive_config/KIT.toml.bak"
   printf '# entry\n<!-- ENTRYPOINT-CONTRACT: 2.1.19 -->\n' > "$archive_project/$entry"
   printf 'orchestrator = "%s"\nkit_version = "2.1.19"\nsource = "https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits"\nkit_mode = "shared"\n' "$kit" > "$archive_project/.workspace.toml"
