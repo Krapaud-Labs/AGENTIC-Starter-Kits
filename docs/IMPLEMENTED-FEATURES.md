@@ -6,7 +6,13 @@ Ce document est la référence synthétique du comportement livré par les kits.
 
 | Élément | État | Preuve |
 |---|---|---|
-| Version actuelle | `2.1.21` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
+| Version actuelle | `2.1.22` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
+
+## Version 2.1.22
+
+- Les scripts d'entrée Codex et Claude suivent leur propre lien symbolique jusqu'au registre partagé avant de résoudre la racine du kit.
+- Les portes de démarrage peuvent donc valider et réparer le lien d'entrée du projet sans interpréter le lien projet comme le fichier actif du kit.
+- Une régression couvre l'invocation symbolique des deux réparateurs.
 
 ## Version 2.1.20
 

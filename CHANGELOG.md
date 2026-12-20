@@ -1,7 +1,7 @@
-## Unreleased
+## 2.1.22 - 2026-12-20
 
-- Résout le chemin physique des scripts d’entrée partagés avant de valider `AGENTS.md` ou `CLAUDE.md`, y compris quand le script est lui-même un lien symbolique.
-- Ajoute une régression pour l’exécution du réparateur à travers un lien symbolique dans le projet.
+- Corrige la résolution du chemin physique des scripts de réparation lorsqu'ils sont invoqués via un lien symbolique depuis une installation shared Codex ou Claude.
+- Répare le point d'entrée de projet géré sans le remplacer par un fichier local et ajoute une régression des deux orchestrateurs.
 
 ## 2.1.21 - 2026-12-20
 
