@@ -154,6 +154,8 @@ Les contrôles locaux, les tests projet, les tests sandbox Codex et Claude, la C
 
 Chaque projet possède un `RUNTIME-STATE.md` local. Le kit shared ne mélange jamais le runtime de deux projets ou de deux conversations.
 
+À `SessionStart`, Codex et Claude résolvent explicitement la racine Git avant l’auto-réparation du runtime. Les scripts de réparation sont exécutables dans la distribution shared; si le runtime est absent ou non canonique, sa normalisation sauvegardée s’exécute avant les validateurs.
+
 Le runtime conserve le Goal, l'état d'exécution, l'action courante, la prochaine action, les portes ouvertes, les agents créés et les preuves. `guard-before-response.sh` refuse une conclusion si une action autonome, une preuve ou une livraison reste ouverte.
 
 Les hooks doivent être relus et approuvés dans l'interface de l'orchestrateur avant la première action projet. Si un hook se bloque lui-même, le kit utilise la procédure de bootstrap ou de réconciliation prévue, sans supprimer le runtime ni créer un second Goal.
