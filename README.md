@@ -26,6 +26,7 @@ La branche `dev` peut être alimentée automatiquement par les agents autorisés
 - Une vérification réseau indisponible ne bloque pas le démarrage : le kit installé est validé, le diagnostic est conservé et les tentatives sont espacées. Après `raw.githubusercontent.com` et GitHub CLI, un fetch Git borné peut vérifier la version et fournir les fichiers du commit `main`; le kit installé reste intact si les voies échouent.
 - Un échec du contrôle navigateur déclenche un diagnostic de la capacité exposée, de la session et de l'onglet. La réparation est bornée et le fallback respecte la preuve attendue.
 - Les verrous de démarrage et de synchronisation sont libérés par leur propriétaire, récupérés s'ils sont périmés et conservés s'ils sont actifs ou ambigus; la synchronisation reste bornée et diagnostiquée.
+- Les scripts d’entrée symboliques résolvent leur cible dans le registre partagé avant de contrôler le point d'entrée du projet.
 - La CI exécute la suite complète des tests shell des deux kits, pas seulement une sélection fixe.
 
 Le détail des fonctionnalités et des tests est disponible dans [docs/IMPLEMENTED-FEATURES.md](docs/IMPLEMENTED-FEATURES.md).

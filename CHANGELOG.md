@@ -1,3 +1,8 @@
+## Unreleased
+
+- Résout le chemin physique des scripts d’entrée partagés avant de valider `AGENTS.md` ou `CLAUDE.md`, y compris quand le script est lui-même un lien symbolique.
+- Ajoute une régression pour l’exécution du réparateur à travers un lien symbolique dans le projet.
+
 ## 2.1.21 - 2026-12-20
 
 - Corrige la résolution de la racine Git dans l’auto-réparation runtime Codex et Claude pour éviter la concaténation de chemins.
