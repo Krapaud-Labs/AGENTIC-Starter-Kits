@@ -6,14 +6,21 @@ Ce document est la référence synthétique du comportement livré par les kits.
 
 | Élément | État | Preuve |
 |---|---|---|
-| Version actuelle | `2.1.19` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
+| Version actuelle | `2.1.20` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
+
+## Version 2.1.20
+
+- Le contrôle de version distante essaie raw, GitHub CLI, puis un fetch Git profond limité dans le temps.
+- La synchronisation récupère l’archive du commit vérifié via Git lorsque l’archive HTTP échoue. Elle refuse d’appliquer le contenu si la version lue du commit ne correspond plus à la version vérifiée.
+- En cas d’échec de tous les transports, le kit installé est conservé et les tentatives restent bornées.
+- Des tests isolés couvrent les deux kits, l’échec des points d’accès HTTP, le secours Git d’archive et la cohérence de version.
 
 ## Version 2.1.19
 
-- Les portes de démarrage Codex et Claude appellent un réparateur commun du point d'entrée au lieu d'éditer directement `AGENTS.md` ou `CLAUDE.md` avec `sed -i`.
+- Les portes de démarrage Codex et Claude appellent un réparateur commun du point d’entrée au lieu d’éditer directement `AGENTS.md` ou `CLAUDE.md` avec `sed -i`.
 - En installation shared, le réparateur actualise seulement une cible connue du registre puis remplace atomiquement son marqueur; un lien extérieur est préservé et signalé.
-- Les validateurs vérifient l'unicité et la valeur exacte du marqueur, ainsi que la cible physique du lien symbolique.
-- Un test isolé couvre le lien shared ancien, le marqueur périmé sur sa cible et l'entrée régulière pour les deux kits.
+- Les validateurs vérifient l’unicité et la valeur exacte du marqueur, ainsi que la cible physique du lien symbolique.
+- Un test isolé couvre le lien shared ancien, le marqueur périmé sur sa cible et l’entrée régulière pour les deux kits.
 
 ## Version 2.1.18
 

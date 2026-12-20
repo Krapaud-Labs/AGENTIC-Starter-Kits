@@ -1,5 +1,5 @@
 # Point d'entrée Codex
-<!-- ENTRYPOINT-CONTRACT: 2.1.19 -->
+<!-- ENTRYPOINT-CONTRACT: 2.1.20 -->
 
 ## Contrat obligatoire de gestion du suivi
 
