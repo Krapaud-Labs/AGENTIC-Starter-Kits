@@ -1,3 +1,9 @@
+## 2.1.21 - 2026-12-20
+
+- Corrige la résolution de la racine Git dans l’auto-réparation runtime Codex et Claude pour éviter la concaténation de chemins.
+- Rend les scripts auto-repair exécutables afin que SessionStart lance réellement la réparation du runtime.
+- Ajoute une régression couvrant le contexte Git, les permissions de script et les deux orchestrateurs.
+
 ## 2.1.20 - 2026-12-20
 
 - Ajoute un secours par fetch Git limité dans le temps pour lire la version distante et récupérer le kit lorsque raw.githubusercontent.com, GitHub CLI ou l’archive HTTP échouent.

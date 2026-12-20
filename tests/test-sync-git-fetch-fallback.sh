@@ -7,7 +7,7 @@ trap 'rm -rf "$tmp"' EXIT
 source_bare="$tmp/source.git"
 source_seed="$tmp/source-seed"
 mkdir -p "$source_seed/starter-kit-codex/.codex/scripts" "$source_seed/starter-kit-claude/.claude/scripts"
-printf '2.1.20\n' > "$source_seed/VERSION"
+printf '2.1.21\n' > "$source_seed/VERSION"
 mkdir -p "$tmp/bin"
 for kit in codex claude; do
   cat > "$tmp/bin/curl" <<'STUB'
@@ -19,9 +19,9 @@ STUB
   if [ "$kit" = codex ]; then hidden=.codex; entry=AGENTS.md; else hidden=.claude; entry=CLAUDE.md; fi
   source_config="$source_seed/starter-kit-$kit/$hidden"
   cp "$root/starter-kit-$kit/$hidden/scripts/git-source-utils.sh" "$source_config/scripts/git-source-utils.sh"
-  printf 'kit_name = "%s"\nkit_version = "2.1.20"\nschema_version = 1\n' "$kit" > "$source_config/KIT.toml"
+  printf 'kit_name = "%s"\nkit_version = "2.1.21"\nschema_version = 1\n' "$kit" > "$source_config/KIT.toml"
   printf '{}\n' > "$source_config/hooks.json"
-  printf '# entry\n<!-- ENTRYPOINT-CONTRACT: 2.1.20 -->\n' > "$source_seed/starter-kit-$kit/$entry"
+  printf '# entry\n<!-- ENTRYPOINT-CONTRACT: 2.1.21 -->\n' > "$source_seed/starter-kit-$kit/$entry"
   for file in update-entrypoint-contract.sh validate-entrypoint.sh validate-agentic-contract.sh verify-billing-mode.sh validate-documentation.sh session-start-gate.sh; do
     printf '#!/usr/bin/env bash\nexit 0\n' > "$source_config/scripts/$file"
     chmod +x "$source_config/scripts/$file"
@@ -35,7 +35,7 @@ git -C "$source_seed" config user.name Kit-Test
 git -C "$source_seed" config user.email kit-test@example.invalid
 git -C "$source_seed" config commit.gpgsign false
 git -C "$source_seed" add .
-git -C "$source_seed" commit --quiet -m 'kit source 2.1.20'
+git -C "$source_seed" commit --quiet -m 'kit source 2.1.21'
 git -C "$source_seed" remote add origin "$source_bare"
 git -C "$source_seed" push --quiet origin main
 
@@ -68,7 +68,7 @@ STUB
   done
   chmod +x "$config/scripts/"*.sh
   cp "$source_config/KIT.toml" "$config/KIT.toml"
-  sed -i.bak 's/2\.1\.20/2.1.19/' "$config/KIT.toml"
+  sed -i.bak 's/2\.1\.21/2.1.19/' "$config/KIT.toml"
   rm -f "$config/KIT.toml.bak"
   printf '# entry\n<!-- ENTRYPOINT-CONTRACT: 2.1.19 -->\n' > "$project/$entry"
   printf 'orchestrator = "%s"\nkit_version = "2.1.19"\nsource = "https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits"\nkit_mode = "shared"\n' "$kit" > "$project/.workspace.toml"
@@ -81,10 +81,10 @@ STUB
 
   if ! (cd "$project" && PATH="$tmp/bin:$PATH" AGENTIC_KIT_GIT_SOURCE_OVERRIDE="$source_bare" bash "$config/scripts/sync-workspace-kit.sh") >"$tmp/$kit-sync.out" 2>"$tmp/$kit-sync.err"; then cat "$tmp/$kit-sync.out" "$tmp/$kit-sync.err" >&2; exit 1; fi
   grep -Fq 'KIT_SYNC_SOURCE: archive récupérée via git-fetch' "$tmp/$kit-sync.err"
-  grep -Fq 'kit_version = "2.1.20"' "$project/.workspace.toml"
-  grep -Fq 'kit_version = "2.1.20"' "$config/KIT.toml"
+  grep -Fq 'kit_version = "2.1.21"' "$project/.workspace.toml"
+  grep -Fq 'kit_version = "2.1.21"' "$config/KIT.toml"
   [ -f "$config/scripts/git-source-utils.sh" ]
-  grep -Fq "Kit $([ "$kit" = codex ] && printf Codex || printf Claude) mis à jour : 2.1.19 -> 2.1.20" "$tmp/$kit-sync.out"
+  grep -Fq "Kit $([ "$kit" = codex ] && printf Codex || printf Claude) mis à jour : 2.1.19 -> 2.1.21" "$tmp/$kit-sync.out"
 
   archive_project="$tmp/$kit-archive-project"
   archive_config="$archive_project/$hidden"
@@ -92,7 +92,7 @@ STUB
   cp "$source_config"/scripts/{sync-workspace-kit.sh,git-source-utils.sh,lock-utils.sh,python.sh,tool-env.sh,run-process-group-with-timeout.py} "$archive_config/scripts/"
   chmod +x "$archive_config/scripts/"*.sh
   cp "$source_config/KIT.toml" "$archive_config/KIT.toml"
-  sed -i.bak 's/2\.1\.20/2.1.19/' "$archive_config/KIT.toml"
+  sed -i.bak 's/2\.1\.21/2.1.19/' "$archive_config/KIT.toml"
   rm -f "$archive_config/KIT.toml.bak"
   printf '# entry\n<!-- ENTRYPOINT-CONTRACT: 2.1.19 -->\n' > "$archive_project/$entry"
   printf 'orchestrator = "%s"\nkit_version = "2.1.19"\nsource = "https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits"\nkit_mode = "shared"\n' "$kit" > "$archive_project/.workspace.toml"
@@ -100,7 +100,7 @@ STUB
   cat > "$tmp/bin/curl" <<'STUB'
 #!/usr/bin/env bash
 if [[ "$*" == *raw.githubusercontent.com/Krapaud-Labs/AGENTIC-Starter-Kits/main/VERSION* ]]; then
-  printf '2.1.20\n'
+  printf '2.1.21\n'
   exit 0
 fi
 printf 'archive endpoint intentionally unavailable\n' >&2
@@ -112,7 +112,7 @@ STUB
     exit 1
   fi
   grep -Fq 'KIT_SYNC_SOURCE: archive récupérée via git-fetch' "$tmp/$kit-archive-sync.err"
-  grep -Fq 'kit_version = "2.1.20"' "$archive_project/.workspace.toml"
+  grep -Fq 'kit_version = "2.1.21"' "$archive_project/.workspace.toml"
 done
 
 echo 'PASS: Codex et Claude vérifient puis synchronisent le kit via un fetch Git borné quand curl et gh échouent.'
