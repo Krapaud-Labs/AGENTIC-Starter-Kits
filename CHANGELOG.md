@@ -1,3 +1,9 @@
+## 2.1.20 - 2026-12-20
+
+- Ajoute un secours par fetch Git limité dans le temps pour lire la version distante et récupérer le kit lorsque raw.githubusercontent.com, GitHub CLI ou l’archive HTTP échouent.
+- Vérifie que la version du commit récupéré correspond à celle déjà contrôlée avant d’appliquer les fichiers.
+- Conserve le kit local en cas d’échec et nettoie les répertoires temporaires; couvre les chemins de contrôle et d’archive pour Codex et Claude.
+
 ## 2.1.19 - 2026-12-20
 
 - Remplace l'édition in-place risquée des points d'entrée partagés par une réparation atomique de leur cible régulière.
