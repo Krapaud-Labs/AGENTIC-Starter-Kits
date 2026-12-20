@@ -4,6 +4,7 @@ Chronologie des versions publiées et des versions préparées dans le dépôt. 
 
 | Version | Date | Évolution |
 |---|---|---|
+| 2.1.18 | 2026-12-19 | Sépare les routes GitHub et la vérification des Goals, et empêche les rattachements non prouvés ou les Goals en double. |
 | 2.1.17 | 2026-12-19 | Rend la livraison automatique du manifeste réentrante, réutilise uniquement les branches sûres et préserve les worktrees actifs. |
 | 2.1.16 | 2026-12-18 | Renforce la récupération navigateur Codex/Claude, les solutions de repli selon la preuve et les tests de panne. |
 | 2.1.15 | 2026-12-18 | Utilise le kit local après échec réseau, tente GitHub CLI en secours et espace les reprises. |
