@@ -47,11 +47,11 @@ for kit in codex claude; do
   assert_contains "$source/scripts/validate-documentation.sh" 'non applicable dans le kit'
   assert_contains "$source/scripts/validate-session-state.sh" 'git rev-parse --show-toplevel'
   assert_contains "$source/scripts/guard-before-response.sh" 'git rev-parse --show-toplevel'
-  assert_contains "$source/scripts/validate-entrypoint.sh" 'git rev-parse --show-toplevel'
+  assert_contains "$source/scripts/validate-entrypoint.sh" 'git -C.*rev-parse --show-toplevel'
 assert_contains "$source/scripts/resolve-user-input.sh" 'process-user-response'
 assert_contains "$source/hooks/pre-tool-use.sh" 'resolve-user-input\\.sh'
 assert_contains "$source/scripts/guard-before-response.sh" 'demande utilisateur encore en attente'
-  assert_contains "$source/scripts/session-start-gate.sh" 'ENTRYPOINT-CONTRACT:'
+  assert_contains "$source/scripts/session-start-gate.sh" 'update-entrypoint-contract\.sh'
   assert_contains "$source/hooks/session-start.sh" 'check-kit-reports.sh'
   test -x "$source/scripts/check-kit-reports.sh"
   test -x "$source/scripts/flush-kit-report-outbox.sh"

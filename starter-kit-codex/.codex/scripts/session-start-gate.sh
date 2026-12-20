@@ -20,12 +20,11 @@ fi
 if [ ! -s "$project_config/RUNTIME-STATE.md" ] && [ -x "$script_dir/bootstrap-runtime-state.sh" ]; then
   bash "$script_dir/bootstrap-runtime-state.sh"
 fi
-entry="$root/AGENTS.md"
-kit_version="$(sed -n 's/^kit_version = "\([^\"]*\)"/\1/p' "$config/KIT.toml")"
-if [ -f "$entry" ] && grep -q '^<!-- ENTRYPOINT-CONTRACT:' "$entry"; then
-  sed -i.bak "s/^<!-- ENTRYPOINT-CONTRACT:.*-->$/<!-- ENTRYPOINT-CONTRACT: $kit_version -->/" "$entry"
-  rm -f "$entry.bak"
+if [ ! -f "$script_dir/update-entrypoint-contract.sh" ]; then
+  echo "KIT-SESSION: réparateur du point d'entrée absent" >&2
+  exit 1
 fi
+KIT_PROJECT_ROOT="$root" bash "$script_dir/update-entrypoint-contract.sh"
 mode="$(sed -n 's/^kit_mode = "\([^"]*\)"/\1/p' "$root/.workspace.toml" 2>/dev/null || echo native)"
 tool_status=0
 bash "$script_dir/ensure-tools.sh" --bootstrap >/dev/null 2>"$project_config/.tool-bootstrap-error" || tool_status=$?

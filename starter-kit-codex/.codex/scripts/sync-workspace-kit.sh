@@ -100,7 +100,7 @@ if [ ! -f "$project_root/AGENTS.md" ]; then
   cp "$source_kit/AGENTS.md" "$project_root/AGENTS.md"
 fi
 [ -x "$kit_root/scripts/validate-entrypoint.sh" ] || chmod +x "$kit_root/scripts/validate-entrypoint.sh"
-for required_file in KIT.toml hooks.json scripts/validate-entrypoint.sh scripts/validate-agentic-contract.sh scripts/verify-billing-mode.sh scripts/validate-documentation.sh; do
+for required_file in KIT.toml hooks.json scripts/update-entrypoint-contract.sh scripts/validate-entrypoint.sh scripts/validate-agentic-contract.sh scripts/verify-billing-mode.sh scripts/validate-documentation.sh; do
   [ -e "$kit_root/$required_file" ] || { echo "Fichier obligatoire absent après synchronisation: .codex/$required_file" >&2; exit 1; }
 done
 sed -i.bak "s/^kit_version = .*/kit_version = \"$latest\"/" "$kit_root/KIT.toml"

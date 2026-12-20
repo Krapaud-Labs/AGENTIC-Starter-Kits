@@ -1,3 +1,10 @@
+## 2.1.19 - 2026-12-20
+
+- Remplace l'édition in-place risquée des points d'entrée partagés par une réparation atomique de leur cible régulière.
+- Répare les liens symboliques managed qui pointent vers une ancienne version et préserve tout lien externe au registre partagé.
+- Rend les validateurs Codex et Claude stricts sur la cible active et sur l'unique marqueur de version.
+- Ajoute des scénarios isolés pour le lien shared périmé, le marqueur périmé et le point d'entrée régulier.
+
 ## 2.1.18 - 2026-12-19
 
 - Sépare explicitement la vérification d'accès à la source du kit, aux Issues GitHub, aux Projects, aux PR et au push.
