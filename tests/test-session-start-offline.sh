@@ -9,7 +9,7 @@ for kit in codex claude; do
   case_root="$temporary/$kit"
   mkdir -p "$case_root/project/$config_name/scripts" "$case_root/bin"
   project="$case_root/project"; config="$project/$config_name"
-  for file in session-start-gate.sh update-entrypoint-contract.sh check-kit-update.sh lock-utils.sh; do cp "$source_config/scripts/$file" "$config/scripts/"; done
+  for file in session-start-gate.sh update-entrypoint-contract.sh check-kit-update.sh git-source-utils.sh lock-utils.sh; do cp "$source_config/scripts/$file" "$config/scripts/"; done
   cp "$source_config/KIT.toml" "$config/KIT.toml"
   cp "$repo_root/starter-kit-$kit/$entry_name" "$project/$entry_name"
   printf 'source = "https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits"\nkit_mode = "shared"\n' > "$project/.workspace.toml"
@@ -38,11 +38,11 @@ STUB
   chmod +x "$case_root/bin/curl" "$case_root/bin/gh"
   local_version="$(sed -n 's/^kit_version = "\([^"]*\)"/\1/p' "$config/KIT.toml")"
   export KIT_TEST_PROJECT="$project" KIT_TEST_CALLS="$case_root/calls" KIT_TEST_VERSION="$local_version"
-  export KIT_TEST_GH_MODE=unavailable KIT_SYNC_RETRY_AFTER_SECONDS=3600
+  export KIT_TEST_GH_MODE=unavailable KIT_SYNC_RETRY_AFTER_SECONDS=3600 AGENTIC_KIT_GIT_TIMEOUT_SECONDS=1
   (cd "$project" && PATH="$case_root/bin:$PATH" bash "$config/scripts/session-start-gate.sh") >"$case_root/first.out" 2>"$case_root/first.err"
   grep -Fq 'verification_mode=local-fallback' "$config/.session-kit-validated"
   grep -Fq 'reason=remote-check-unavailable' "$config/.kit-sync-diagnostic"
-  grep -Fq 'secours GitHub CLI absent ou indisponible' "$config/.kit-sync-diagnostic"
+  grep -Fq 'GitHub CLI et fetch Git borné absents ou indisponibles' "$config/.kit-sync-diagnostic"
   [ -f "$project/contract-ran" ] || { echo "Le kit $kit n'a pas terminé la porte locale hors ligne." >&2; exit 1; }
   grep -Fq 'failed_at=' "$config/.sync-attempted"
   (cd "$project" && PATH="$case_root/bin:$PATH" bash "$config/scripts/session-start-gate.sh") >"$case_root/second.out" 2>"$case_root/second.err"
@@ -52,7 +52,7 @@ STUB
 
   gh_root="$temporary/$kit-gh"; mkdir -p "$gh_root/project/$config_name/scripts"
   gh_project="$gh_root/project"; gh_config="$gh_project/$config_name"
-  for file in session-start-gate.sh update-entrypoint-contract.sh check-kit-update.sh lock-utils.sh ensure-tools.sh validate-agentic-contract.sh; do cp "$config/scripts/$file" "$gh_config/scripts/"; done
+  for file in session-start-gate.sh update-entrypoint-contract.sh check-kit-update.sh git-source-utils.sh lock-utils.sh ensure-tools.sh validate-agentic-contract.sh; do cp "$config/scripts/$file" "$gh_config/scripts/"; done
   cp "$config/KIT.toml" "$gh_config/KIT.toml"
   cp "$repo_root/starter-kit-$kit/$entry_name" "$gh_project/$entry_name"
   printf 'source = "https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits"\nkit_mode = "shared"\n' > "$gh_project/.workspace.toml"
