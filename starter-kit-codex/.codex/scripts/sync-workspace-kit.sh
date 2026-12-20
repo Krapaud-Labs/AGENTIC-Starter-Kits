@@ -9,6 +9,7 @@ else
 fi
 manifest="$project_root/.workspace.toml"
 source "$script_dir/lock-utils.sh"
+source "$script_dir/git-source-utils.sh"
 lock_parent="$(cd "$(dirname "$kit_root")" && pwd)"
 lock_dir="$lock_parent/.sync-workspace-kit.lock"
 legacy_lock_dir="$kit_root/.sync-workspace-kit.lock"
@@ -50,6 +51,8 @@ esac
 raw_base="${source_url/github.com/raw.githubusercontent.com}"
 latest=""
 remote_channel=""
+git_source_dir=""
+git_source_url=""
 if latest_candidate="$(curl -fsSL --connect-timeout 5 --max-time 15 "$raw_base/main/VERSION" 2>/dev/null | tr -d '[:space:]')" && [ -n "$latest_candidate" ]; then
   latest="$latest_candidate"
   remote_channel="raw"
@@ -60,10 +63,28 @@ if [ -z "$latest" ] && command -v gh >/dev/null 2>&1; then
     remote_channel="github-api-via-gh"
   fi
 fi
-[ -n "$latest" ] || { echo "KIT_SYNC_BLOCKED: aucune voie de version GitHub vérifiable (raw DNS/API gh/connecteur)." >&2; echo "KIT_SYNC_ACTION: conserver le kit installé et réessayer automatiquement à la prochaine session." >&2; exit 20; }
+if [ -z "$latest" ] && command -v git >/dev/null 2>&1; then
+  git_source_url="${AGENTIC_KIT_GIT_SOURCE_OVERRIDE:-$(kit_git_source_url "$source_url" 2>/dev/null || true)}"
+  if [ -n "$git_source_url" ]; then
+    git_source_dir="$(mktemp -d "${TMPDIR:-/tmp}/agentic-kit-source.XXXXXX")"
+    if kit_git_fetch_main "$git_source_dir" "$git_source_url" main "$script_dir" "${AGENTIC_KIT_GIT_TIMEOUT_SECONDS:-15}" >/dev/null 2>&1; then
+      latest="$(kit_git_remote_version "$git_source_dir")"
+      if [ -n "$latest" ]; then remote_channel="git-fetch"; else rm -rf "$git_source_dir"; git_source_dir=""; fi
+    else
+      rm -rf "$git_source_dir"
+      git_source_dir=""
+    fi
+  fi
+fi
+[ -n "$latest" ] || { echo "KIT_SYNC_BLOCKED: aucune version vérifiable via raw, GitHub CLI ou fetch Git borné." >&2; echo "KIT_SYNC_ACTION: conserver le kit installé et laisser le fallback local démarrer; retenter à la prochaine session." >&2; exit 20; }
+if ! [[ "$latest" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$ ]]; then
+  [ -z "$git_source_dir" ] || rm -rf "$git_source_dir"
+  echo "KIT_SYNC_BLOCKED: la version distante ne respecte pas SemVer." >&2
+  exit 20
+fi
 installed="$(sed -n 's/^kit_version = "\(.*\)"/\1/p' "$manifest")"
-[ -n "$installed" ] || { echo "Version installée absente du manifeste." >&2; exit 1; }
-[ "$installed" = "$latest" ] && { echo "Kit Codex déjà à jour : $installed (source: $remote_channel)"; exit 0; }
+[ -n "$installed" ] || { [ -z "$git_source_dir" ] || rm -rf "$git_source_dir"; echo "Version installée absente du manifeste." >&2; exit 1; }
+[ "$installed" = "$latest" ] && { [ -z "$git_source_dir" ] || rm -rf "$git_source_dir"; echo "Kit Codex déjà à jour : $installed (source: $remote_channel)"; exit 0; }
 backup_parent="$(mktemp -d "${TMPDIR:-/tmp}/agentic-kit-backup.XXXXXX")"
 backup_root="$backup_parent/kit-$installed-$(date +%Y%m%d-%H%M%S)"
 mkdir -p "$backup_root"
@@ -80,6 +101,7 @@ cleanup() {
     cp "$backup_root/workspace.toml.before-update" "$manifest"
   fi
   [ -z "$tmp_dir" ] || rm -rf "$tmp_dir"
+  [ -z "$git_source_dir" ] || rm -rf "$git_source_dir"
   kit_lock_release "$lock_dir" "$lock_token" >/dev/null 2>&1 || true
   exit "$status"
 }
@@ -87,9 +109,35 @@ trap cleanup EXIT
 tmp_dir="$(mktemp -d)"
 archive="$tmp_dir/kit.tar.gz"
 if ! curl -fsSL --connect-timeout 5 --max-time 30 -L "${source_url%/}/archive/refs/heads/main.tar.gz" -o "$archive"; then
-  echo "KIT_SYNC_BLOCKED: version distante $latest détectée via $remote_channel, mais l'archive GitHub est inaccessible." >&2
-  echo "KIT_SYNC_ACTION: réessayer avec le même canal de version dès que le téléchargement est disponible." >&2
-  exit 21
+  if [ -z "$git_source_dir" ] && command -v git >/dev/null 2>&1; then
+    git_source_url="${AGENTIC_KIT_GIT_SOURCE_OVERRIDE:-$(kit_git_source_url "$source_url" 2>/dev/null || true)}"
+    if [ -n "$git_source_url" ]; then
+      git_source_dir="$(mktemp -d "${TMPDIR:-/tmp}/agentic-kit-source.XXXXXX")"
+      if ! kit_git_fetch_main "$git_source_dir" "$git_source_url" main "$script_dir" "${AGENTIC_KIT_GIT_TIMEOUT_SECONDS:-15}" >/dev/null 2>&1; then
+        rm -rf "$git_source_dir"
+        git_source_dir=""
+      fi
+    fi
+  fi
+  if [ -n "$git_source_dir" ]; then
+    git_archive_version="$(kit_git_remote_version "$git_source_dir")"
+    if [ "$git_archive_version" != "$latest" ]; then
+      echo "KIT_SYNC_BLOCKED: la version lue via Git a changé entre vérification et récupération." >&2
+      echo "KIT_SYNC_ACTION: relancer une vérification de version avant d'appliquer une archive." >&2
+      exit 21
+    fi
+    : > "$archive"
+    if kit_git_remote_archive "$git_source_dir" "$archive"; then
+      echo "KIT_SYNC_SOURCE: archive récupérée via git-fetch" >&2
+    else
+      echo "KIT_SYNC_BLOCKED: Git a répondu, mais l'archive du kit n'a pas pu être construite." >&2
+      exit 21
+    fi
+  else
+    echo "KIT_SYNC_BLOCKED: version distante $latest détectée via $remote_channel, mais les transports curl et git ne fournissent pas l'archive." >&2
+    echo "KIT_SYNC_ACTION: conserver le kit installé et réessayer à la prochaine session; ne pas relancer en boucle." >&2
+    exit 21
+  fi
 fi
 tar -xzf "$archive" -C "$tmp_dir"
 source_kit="$(find "$tmp_dir" -mindepth 2 -maxdepth 2 -type d -name starter-kit-codex | head -n 1)"
@@ -100,7 +148,7 @@ if [ ! -f "$project_root/AGENTS.md" ]; then
   cp "$source_kit/AGENTS.md" "$project_root/AGENTS.md"
 fi
 [ -x "$kit_root/scripts/validate-entrypoint.sh" ] || chmod +x "$kit_root/scripts/validate-entrypoint.sh"
-for required_file in KIT.toml hooks.json scripts/update-entrypoint-contract.sh scripts/validate-entrypoint.sh scripts/validate-agentic-contract.sh scripts/verify-billing-mode.sh scripts/validate-documentation.sh; do
+for required_file in KIT.toml hooks.json scripts/git-source-utils.sh scripts/update-entrypoint-contract.sh scripts/validate-entrypoint.sh scripts/validate-agentic-contract.sh scripts/verify-billing-mode.sh scripts/validate-documentation.sh; do
   [ -e "$kit_root/$required_file" ] || { echo "Fichier obligatoire absent après synchronisation: .codex/$required_file" >&2; exit 1; }
 done
 sed -i.bak "s/^kit_version = .*/kit_version = \"$latest\"/" "$kit_root/KIT.toml"
