@@ -1,3 +1,17 @@
+## 2.1.18 - 2026-12-19
+
+- Sépare explicitement la vérification d'accès à la source du kit, aux Issues GitHub, aux Projects, aux PR et au push.
+- Exige une relecture vérifiée d'une Issue avant d'annoncer qu'un Goal lui est rattaché; garde une référence locale en attente sans dupliquer l'Issue.
+- Vérifie le Goal natif dans son scope avant création; l'absence d'une entrée runtime seule ne permet pas de créer un Goal supplémentaire.
+- Ajoute des tests de contrat pour ces indépendances et garde-fous.
+
+## 2.1.17 - 2026-12-19
+
+- Rend la livraison automatique de `.workspace.toml` réentrante quand la branche locale `chore/kit-update-<version>` subsiste après une tentative échouée.
+- Réutilise uniquement une branche existante dont l'historique et le diff correspondent au changement de manifeste attendu; sinon, crée une branche de récupération sans toucher au worktree occupé.
+- Détecte une PR déjà ouverte pour éviter de la créer une seconde fois.
+- Ajoute des tests d'intégration avec dépôt Git distant temporaire pour les branches réutilisables et occupées.
+
 ## 2.1.16 - 2026-12-18
 
 - Rend la récupération du contrôle navigateur concrète et commune à Codex et Claude, avec distinction entre navigateur installé, Playwright, capacité réellement exposée, session et permissions.

@@ -6,7 +6,21 @@ Ce document est la référence synthétique du comportement livré par les kits.
 
 | Élément | État | Preuve |
 |---|---|---|
-| Version actuelle | `2.1.16` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
+| Version actuelle | `2.1.18` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
+
+## Version 2.1.18
+
+- Sépare les capacités GitHub utilisées pour télécharger le kit, lire une Issue, modifier un Project ou publier une branche.
+- Empêche de créer un Goal doublon sur la seule absence d'un enregistrement runtime et exige la relecture native avant création.
+- N'annonce un rattachement à une Issue qu'après avoir relu le dépôt, le numéro et le contenu par une voie vérifiée.
+- Conserve un statut local `pending-verification` si l'Issue n'est pas accessible, sans créer de doublon ni arrêter les tâches indépendantes.
+
+## Version 2.1.17
+
+- La livraison du manifeste après synchronisation réutilise une branche locale dédiée seulement si elle ne contient que le changement attendu.
+- Si cette branche est déjà utilisée ou contient d'autres changements, une branche de récupération isolée est créée sans réinitialiser ni supprimer le travail existant.
+- Une PR déjà ouverte pour la branche est détectée pour éviter les créations en double.
+- Les comportements sont couverts par des scénarios exécutables Codex/Claude avec un dépôt distant local temporaire.
 
 ## Version 2.1.16
 
