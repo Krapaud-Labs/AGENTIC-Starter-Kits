@@ -1,3 +1,10 @@
+## 2.1.18 - 2026-12-19
+
+- Sépare explicitement la vérification d'accès à la source du kit, aux Issues GitHub, aux Projects, aux PR et au push.
+- Exige une relecture vérifiée d'une Issue avant d'annoncer qu'un Goal lui est rattaché; garde une référence locale en attente sans dupliquer l'Issue.
+- Vérifie le Goal natif dans son scope avant création; l'absence d'une entrée runtime seule ne permet pas de créer un Goal supplémentaire.
+- Ajoute des tests de contrat pour ces indépendances et garde-fous.
+
 ## 2.1.17 - 2026-12-19
 
 - Rend la livraison automatique de `.workspace.toml` réentrante quand la branche locale `chore/kit-update-<version>` subsiste après une tentative échouée.
