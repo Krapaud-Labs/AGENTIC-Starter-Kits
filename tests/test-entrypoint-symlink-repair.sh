@@ -47,7 +47,7 @@ for kit in codex claude; do
 
   linked_script_project="$tmp/$kit/project-with-linked-script"
   mkdir -p "$linked_script_project/$hidden/scripts"
-  printf 'orchestrator = "%s"\\nkit_mode = "shared"\\nkit_home = "%s"\\n' "$kit" "$kit_home" > "$linked_script_project/.workspace.toml"
+  printf 'orchestrator = "%s"\nkit_mode = "shared"\nkit_home = "%s"\n' "$kit" "$kit_home" > "$linked_script_project/.workspace.toml"
   ln -s "$old/$entry_name" "$linked_script_project/$entry_name"
   ln -s "$active/$hidden/scripts/update-entrypoint-contract.sh" "$linked_script_project/$hidden/scripts/update-entrypoint-contract.sh"
   KIT_PROJECT_ROOT="$linked_script_project" bash "$linked_script_project/$hidden/scripts/update-entrypoint-contract.sh" >/dev/null
