@@ -3,6 +3,8 @@ set -euo pipefail
 
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 config="$(cd "$script_dir/.." && pwd)"
+source "$script_dir/resolve-project-root.sh"
+config="$(kit_resolve_config_root "$config")"
 root="$(git -C "$config/.." rev-parse --show-toplevel 2>/dev/null || (cd "$config/.." && pwd))"
 state="$config/RUNTIME-STATE.md"
 events="$config/runtime-events.log"
@@ -37,21 +39,24 @@ except FileNotFoundError:
     mode = 0o600
 content = state.read_text(encoding="utf-8")
 replacements = {
-    "- Dernière mise à jour : ": f"- Dernière mise à jour : {now}",
-    "- Étape : ": f"- Étape : {stage}",
-    "- Dernière action réalisée : ": f"- Dernière action réalisée : {single_line}",
-    "- execution_status: ": f"- execution_status: {runtime_status}",
-    "- current_action: ": f"- current_action: {single_line}",
-    "- last_observable_evidence: ": f"- last_observable_evidence: {now} | {single_line}",
+    "Dernière mise à jour": f"{now}",
+    "Étape": f"{stage}",
+    "Dernière action réalisée": f"{single_line}",
+    "execution_status": f"{runtime_status}",
+    "current_action": f"{single_line}",
+    "last_observable_evidence": f"{now} | {single_line}",
 }
 lines = content.splitlines()
-for prefix, replacement in replacements.items():
+import re
+for key, value in replacements.items():
+    prefix = re.compile(rf"^- {re.escape(key)}\s*:\s*")
     for index, line in enumerate(lines):
-        if line.startswith(prefix):
-            lines[index] = replacement
+        match = prefix.match(line)
+        if match:
+            lines[index] = f"{match.group(0)}{value}"
             break
     else:
-        raise SystemExit(f"ECHEC CHECKPOINT: champ runtime absent: {prefix}")
+        raise SystemExit(f"ECHEC CHECKPOINT: champ runtime absent: - {key}: ")
 temporary = state.with_name(state.name + f".tmp.{os.getpid()}")
 temporary.write_text("\n".join(lines) + "\n", encoding="utf-8")
 os.chmod(temporary, mode)

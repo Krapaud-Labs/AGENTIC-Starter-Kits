@@ -3,7 +3,8 @@ set -euo pipefail
 
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 config="$(cd "$script_dir/.." && pwd)"
-root="$(git -C "$config/.." rev-parse --show-toplevel 2>/dev/null || { echo "Git requis pour valider un push"; exit 1; })"
+source "$script_dir/resolve-project-root.sh"
+root="$(kit_resolve_project_root "$config")" || { echo "Git requis pour valider un push"; exit 1; }
 
 bash "$script_dir/verify-consumer-index.sh"
 

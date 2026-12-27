@@ -8,6 +8,19 @@ kit_lock_process_start() {
   ps -p "$1" -o lstart= 2>/dev/null | sed 's/^[[:space:]]*//; s/[[:space:]]*$//'
 }
 
+kit_lock_pid_is_dead() {
+  local pid="$1" error normalized
+  if error="$(kill -0 "$pid" 2>&1)"; then
+    return 1
+  fi
+  normalized="$(printf '%s' "$error" | tr '[:upper:]' '[:lower:]')"
+  case "$normalized" in
+    *"no such process"*|*"no process"*|*"process does not exist"*) return 0 ;;
+    *"permission denied"*|*"operation not permitted"*|*"not permitted"*|*"access denied"*|*"denied"*) return 1 ;;
+    *) return 1 ;;
+  esac
+}
+
 kit_lock_mtime() {
   stat -f %m "$1" 2>/dev/null || stat -c %Y "$1" 2>/dev/null
 }
@@ -19,7 +32,7 @@ kit_lock_reclaimable() {
   if [ ! -s "$owner" ]; then
     legacy_pid="$(cat "$lock_dir/pid" 2>/dev/null || true)"
     if [[ "$legacy_pid" =~ ^[0-9]+$ ]]; then
-      if ! kill -0 "$legacy_pid" 2>/dev/null; then
+      if kit_lock_pid_is_dead "$legacy_pid"; then
         return 0
       fi
       legacy_command="$(ps -p "$legacy_pid" -o command= 2>/dev/null || true)"
@@ -49,7 +62,7 @@ kit_lock_reclaimable() {
 
   [ -n "$host" ] || host="$(kit_lock_host)" # legacy PID-only locks were created on this machine
   [ "$host" != unknown ] && [ "$host" = "$(kit_lock_host)" ] || return 1
-  if ! kill -0 "$pid" 2>/dev/null; then
+  if kit_lock_pid_is_dead "$pid"; then
     return 0
   fi
   [ -n "$process_start" ] || return 1

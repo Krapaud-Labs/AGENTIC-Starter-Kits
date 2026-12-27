@@ -3,26 +3,50 @@ set -euo pipefail
 
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 config="$(cd "$script_dir/.." && pwd)"
+source "$script_dir/resolve-project-root.sh"
+config="$(kit_resolve_config_root "$config")"
 mode="${1:---if-present}"
 case "$mode" in
   --if-present|--require-active|--pre-push) ;;
   *) echo "ECHEC OBLIGATIONS: mode invalide: $mode"; exit 2 ;;
 esac
 
+work_items_dir="$config/work-items"
+state="$config/RUNTIME-STATE.md"
+current_item="$(sed -n 's/^- current_work_item_id:[[:space:]]*//p' "$state" 2>/dev/null | head -1 || true)"
 active=""
-while IFS= read -r brief; do
-  if grep -Fq '| Statut | in-progress |' "$brief"; then
-    if [ -n "$active" ]; then
-      echo "ECHEC OBLIGATIONS: plusieurs work items actifs"
-      exit 1
-    fi
-    active="$(dirname "$brief")"
+if [ -n "$current_item" ] && [ "$current_item" != "none" ]; then
+  candidate="$work_items_dir/$current_item"
+  if [ -f "$candidate/brief.md" ]; then
+    active="$candidate"
   fi
-done < <(find "$config/work-items" -mindepth 2 -maxdepth 2 -type f -name brief.md 2>/dev/null | sort)
+fi
+
+goal_status="$(sed -n 's/^- goal_status:[[:space:]]*//p' "$state" 2>/dev/null | tail -1 || true)"
+if [ "$mode" = "--if-present" ] && [[ "$goal_status" =~ ^(cancelled|none|not-required)$ ]]; then
+  echo "Validation obligations ignorée: aucun Goal actif pour ce work item ($goal_status)"
+  exit 0
+fi
+
+if [ -z "$active" ]; then
+  active_items=()
+  while IFS= read -r brief; do
+    if grep -Fq '| Statut | in-progress |' "$brief"; then
+      active_items+=("$(dirname "$brief")")
+    fi
+  done < <(find "$work_items_dir" -mindepth 2 -maxdepth 2 -type f -name brief.md 2>/dev/null | sort)
+  if [ "${#active_items[@]}" -gt 1 ]; then
+    echo "ECHEC OBLIGATIONS: plusieurs work items actifs; current_work_item_id doit désigner exactement le work item courant" >&2
+    exit 1
+  fi
+  if [ "${#active_items[@]}" -eq 1 ]; then
+    active="${active_items[0]}"
+  fi
+fi
 
 if [ -z "$active" ]; then
   if [ "$mode" = "--require-active" ]; then
-    echo "ECHEC OBLIGATIONS: aucun work item actif"
+    echo "ECHEC OBLIGATIONS: aucun work item actif; current_work_item_id=${current_item:-absent}" >&2
     exit 1
   fi
   echo "Validation obligations ignorée: aucun work item actif"
@@ -30,7 +54,16 @@ if [ -z "$active" ]; then
 fi
 
 register="$active/obligations.tsv"
-[ -f "$register" ] || { echo "ECHEC OBLIGATIONS: registre absent: $register"; exit 1; }
+if [ ! -f "$register" ]; then
+  template="$config/templates/obligation-register.tsv"
+  if [ -f "$template" ] && [ -w "$active" ]; then
+    cp "$template" "$register" || { echo "ECHEC OBLIGATIONS: impossible de migrer le registre depuis le schéma canonique" >&2; exit 1; }
+    echo "OBLIGATIONS: registre legacy initialisé depuis le schéma canonique pour $(basename "$active")"
+  else
+    echo "ECHEC OBLIGATIONS: registre absent et modèle canonique indisponible: $register" >&2
+    exit 1
+  fi
+fi
 
 required="intake-gate design-gate scope-gate validation-gate documentation-gate integration-gate audit-gate delivery-gate"
 seen=" "

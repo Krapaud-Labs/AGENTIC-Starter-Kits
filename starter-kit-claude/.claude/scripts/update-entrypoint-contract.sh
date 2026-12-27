@@ -61,6 +61,11 @@ fi
 
 marker_count="$(grep -c '^<!-- ENTRYPOINT-CONTRACT:' "$entry_target" || true)"
 [ "$marker_count" = 1 ] || { echo "ENTRYPOINT: un marqueur de contrat unique est requis dans $entry_target" >&2; exit 1; }
+current_marker="$(sed -n 's/^<!-- ENTRYPOINT-CONTRACT: \(.*\) -->$/\1/p' "$entry_target")"
+if [ "$current_marker" = "$kit_version" ]; then
+  echo "ENTRYPOINT: contrat Claude déjà aligné sur $kit_version"
+  exit 0
+fi
 temporary="$(mktemp "${entry_target}.tmp.XXXXXX")"
 if ! awk -v version="$kit_version" '
   BEGIN { count = 0 }

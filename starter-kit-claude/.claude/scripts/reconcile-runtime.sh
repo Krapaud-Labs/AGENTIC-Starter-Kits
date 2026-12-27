@@ -8,6 +8,19 @@ else
   state="$config/RUNTIME-STATE.md"
 fi
 [ -f "$state" ] || { echo "RECONCILIATION: RUNTIME-STATE.md absent" >&2; exit 1; }
+local_execution="$(sed -n 's/^- execution_status: //p' "$state" | head -1)"
+local_goal="$(sed -n 's/^- goal_status: //p' "$state" | head -1)"
+cancel_authorization="$(sed -n 's/^- goal_cancellation_authorization: //p' "$state" | head -1)"
+if { [ "$local_execution" = cancelled ] || [ "$local_goal" = cancelled ]; } && [ "$cancel_authorization" = explicit-user-request ]; then
+  tmp="$state.reconcile.$$"
+  sed -e 's/^- execution_status: .*/- execution_status: cancelled/' \
+      -e 's/^- goal_status: .*/- goal_status: cancelled/' \
+      -e 's/^- session_status: .*/- session_status: completed/' \
+      -e 's/^- next_action: .*/- next_action: none/' "$state" > "$tmp"
+  mv "$tmp" "$state"
+  echo "RUNTIME RECONCILIÉ: annulation explicite conservée; Goal natif non réactivé"
+  exit 0
+fi
 native="$(sed -n 's/^- native_goal_status: //p' "$state" | head -1)"
 next="$(sed -n 's/^- next_action: //p' "$state" | head -1)"
 condition="$(sed -n 's/^- goal_blocked_condition: //p' "$state" | head -1)"
