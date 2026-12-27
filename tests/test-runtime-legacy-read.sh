@@ -11,7 +11,7 @@ for kit in codex claude; do
   project="$tmp/$kit"
   mkdir -p "$project/$hidden/scripts"
   git init -q "$project"
-  for script in guard-before-response.sh guard-repeated-blocker.sh verify-recovery-state.sh validate-obligations.sh; do
+  for script in guard-before-response.sh guard-repeated-blocker.sh verify-recovery-state.sh validate-obligations.sh resolve-project-root.sh; do
     cp "$source_dir/scripts/$script" "$project/$hidden/scripts/"
   done
   chmod +x "$project/$hidden/scripts/"*.sh

@@ -7,7 +7,7 @@ git -C "$tmp" init -q
 for kit in codex claude; do
   hidden=".${kit}"
   mkdir -p "$tmp/$hidden/scripts" "$tmp/$hidden/templates"
-  cp "$root/starter-kit-$kit/$hidden/scripts/bootstrap-runtime-state.sh" "$tmp/$hidden/scripts/"
+  cp "$root/starter-kit-$kit/$hidden/scripts/bootstrap-runtime-state.sh" "$root/starter-kit-$kit/$hidden/scripts/resolve-project-root.sh" "$tmp/$hidden/scripts/"
   cp "$root/starter-kit-$kit/$hidden/templates/RUNTIME-STATE.md" "$tmp/$hidden/templates/"
   chmod +x "$tmp/$hidden/scripts/bootstrap-runtime-state.sh"
   (cd "$tmp" && bash "$hidden/scripts/bootstrap-runtime-state.sh")
