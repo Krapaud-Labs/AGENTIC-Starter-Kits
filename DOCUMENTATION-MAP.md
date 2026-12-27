@@ -16,6 +16,7 @@ Cette carte indique quel document consulter selon la question. Les procédures c
 - [Architecture 2.x](docs/v2/ARCHITECTURE.md) : flux, rôles, runtime, limites et migration.
 - [Matrice de compatibilité](docs/COMPATIBILITY-RELEASE-MATRIX.md) : plateformes et contrôles associés.
 - [Scénarios de validation](docs/TEST-SCENARIO-MATRIX.md) : parcours automatisés, sandbox et intégrations conditionnelles.
+- [Audit reprise et clôture 2.1.23](docs/audit/RESUME-CLOTURE-2.1.23.md) : matrice des dix familles d'incidents, correctifs, preuves et limites.
 - [Preuves de connecteurs](docs/CONNECTOR-EVIDENCE-CONTRACT.md) : critères de preuve externe.
 - [Langfuse](docs/observability/LANGFUSE-INTEGRATION.md) : configuration et vérification de l'observabilité.
 

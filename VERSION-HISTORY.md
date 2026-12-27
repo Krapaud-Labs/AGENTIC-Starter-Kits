@@ -4,6 +4,7 @@ Chronologie des versions publiées et des versions préparées dans le dépôt. 
 
 | Version | Date | Évolution |
 |---|---|---|
+| 2.1.23 | 2026-12-27 | Rend les clôtures idempotentes avec preuve CI sur le SHA livré, garde les annulations hors des reprises actives et fiabilise les synchronisations shared versionnées pour Codex et Claude. |
 | 2.1.22 | 2026-12-20 | Corrige les lanceurs symboliques du kit partagé pour résoudre l’installation active, avec régression Codex/Claude. |
 | 2.1.21 | 2026-12-20 | Corrige la racine Git et le mode exécutable de l’auto-réparation runtime Codex/Claude, avec validation SessionStart. |
 | 2.1.20 | 2026-12-20 | Ajoute le secours Git borné pour vérifier et synchroniser le kit lorsque les transports HTTP échouent, avec tests Codex/Claude. |
