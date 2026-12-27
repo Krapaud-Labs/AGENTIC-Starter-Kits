@@ -246,6 +246,8 @@ if [ -t 0 ]; then
 fi
 info "Installation de la configuration $label..."
 shared_root="${AGENTIC_KIT_HOME:-${XDG_DATA_HOME:-$HOME/.local/share}/agentic-starter-kits/kits}"
+mkdir -p "$shared_root"
+shared_root="$(cd "$shared_root" && pwd -P)"
 kit_version="$(sed -n 's/^kit_version = "\(.*\)"/\1/p' "$repo_root/$source_dir/$hidden/KIT.toml")"
 shared_dir="$shared_root/$kit/$kit_version"
 mkdir -p "$shared_dir" "$shared_dir/$hidden" "$target/$hidden"

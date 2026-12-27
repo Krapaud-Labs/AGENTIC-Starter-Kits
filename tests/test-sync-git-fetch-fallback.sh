@@ -22,7 +22,7 @@ STUB
   printf 'kit_name = "%s"\nkit_version = "2.1.22"\nschema_version = 1\n' "$kit" > "$source_config/KIT.toml"
   printf '{}\n' > "$source_config/hooks.json"
   printf '# entry\n<!-- ENTRYPOINT-CONTRACT: 2.1.22 -->\n' > "$source_seed/starter-kit-$kit/$entry"
-  for file in update-entrypoint-contract.sh validate-entrypoint.sh validate-agentic-contract.sh verify-billing-mode.sh validate-documentation.sh session-start-gate.sh; do
+  for file in update-entrypoint-contract.sh validate-entrypoint.sh validate-agentic-contract.sh verify-billing-mode.sh validate-documentation.sh session-start-gate.sh hash-kit-contract.sh resolve-project-root.sh; do
     printf '#!/usr/bin/env bash\nexit 0\n' > "$source_config/scripts/$file"
     chmod +x "$source_config/scripts/$file"
   done
@@ -63,15 +63,15 @@ STUB
   config="$project/$hidden"
   mkdir -p "$config/scripts"
   source_config="$root/starter-kit-$kit/$hidden"
-  for file in check-kit-update.sh sync-workspace-kit.sh git-source-utils.sh lock-utils.sh python.sh tool-env.sh run-process-group-with-timeout.py; do
+  for file in check-kit-update.sh sync-workspace-kit.sh git-source-utils.sh lock-utils.sh python.sh tool-env.sh run-process-group-with-timeout.py hash-kit-contract.sh resolve-project-root.sh; do
     cp "$source_config/scripts/$file" "$config/scripts/"
   done
   chmod +x "$config/scripts/"*.sh
   cp "$source_config/KIT.toml" "$config/KIT.toml"
-  sed -i.bak 's/2\.1\.22/2.1.19/' "$config/KIT.toml"
+  sed -i.bak 's/^kit_version = .*/kit_version = "2.1.19"/' "$config/KIT.toml"
   rm -f "$config/KIT.toml.bak"
   printf '# entry\n<!-- ENTRYPOINT-CONTRACT: 2.1.19 -->\n' > "$project/$entry"
-  printf 'orchestrator = "%s"\nkit_version = "2.1.19"\nsource = "https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits"\nkit_mode = "shared"\n' "$kit" > "$project/.workspace.toml"
+  printf 'orchestrator = "%s"\nkit_version = "2.1.19"\nsource = "https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits"\nkit_mode = "vendor"\n' "$kit" > "$project/.workspace.toml"
   git init --quiet "$project"
 
   check_status=0
@@ -89,13 +89,13 @@ STUB
   archive_project="$tmp/$kit-archive-project"
   archive_config="$archive_project/$hidden"
   mkdir -p "$archive_config/scripts"
-  cp "$source_config"/scripts/{sync-workspace-kit.sh,git-source-utils.sh,lock-utils.sh,python.sh,tool-env.sh,run-process-group-with-timeout.py} "$archive_config/scripts/"
+  cp "$source_config"/scripts/{sync-workspace-kit.sh,git-source-utils.sh,lock-utils.sh,python.sh,tool-env.sh,run-process-group-with-timeout.py,hash-kit-contract.sh,resolve-project-root.sh} "$archive_config/scripts/"
   chmod +x "$archive_config/scripts/"*.sh
   cp "$source_config/KIT.toml" "$archive_config/KIT.toml"
-  sed -i.bak 's/2\.1\.22/2.1.19/' "$archive_config/KIT.toml"
+  sed -i.bak 's/^kit_version = .*/kit_version = "2.1.19"/' "$archive_config/KIT.toml"
   rm -f "$archive_config/KIT.toml.bak"
   printf '# entry\n<!-- ENTRYPOINT-CONTRACT: 2.1.19 -->\n' > "$archive_project/$entry"
-  printf 'orchestrator = "%s"\nkit_version = "2.1.19"\nsource = "https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits"\nkit_mode = "shared"\n' "$kit" > "$archive_project/.workspace.toml"
+  printf 'orchestrator = "%s"\nkit_version = "2.1.19"\nsource = "https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits"\nkit_mode = "vendor"\n' "$kit" > "$archive_project/.workspace.toml"
   git init --quiet "$archive_project"
   cat > "$tmp/bin/curl" <<'STUB'
 #!/usr/bin/env bash
