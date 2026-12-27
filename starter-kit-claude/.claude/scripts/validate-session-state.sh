@@ -35,7 +35,13 @@ if [ "$(value execution_status)" = "waiting-for-user" ]; then
   [ -n "$(value pending_request_question)" ] && [ -n "$(value pending_request_choices)" ] || { echo "SESSION: question persistée incomplète" >&2; exit 1; }
 fi
 execution="$(value execution_status)"
-case "$execution" in running|waiting-ci|waiting-for-user|needs-review|blocked|paused|complete) ;; *) echo "SESSION: execution_status invalide: $execution" >&2; exit 1 ;; esac
+case "$execution" in running|waiting-ci|waiting-for-user|needs-review|blocked|paused|complete|cancelled) ;; *) echo "SESSION: execution_status invalide: $execution" >&2; exit 1 ;; esac
+if [ "$execution" = "cancelled" ]; then
+  [ "$(value goal_status)" = cancelled ] || { echo "SESSION: annulation avec goal_status incohérent" >&2; exit 1; }
+  [ "$(value goal_cancellation_status)" = confirmed ] || { echo "SESSION: annulation sans statut confirmé" >&2; exit 1; }
+  [ "$(value goal_cancellation_authorization)" = explicit-user-request ] || { echo "SESSION: annulation sans demande utilisateur explicite" >&2; exit 1; }
+  [ -n "$(value goal_cancellation_evidence)" ] || { echo "SESSION: annulation sans motif enregistré" >&2; exit 1; }
+fi
 native_status="$(value native_goal_status)"
 native_id="$(value native_goal_id)"
 native_evidence="$(value native_goal_evidence)"

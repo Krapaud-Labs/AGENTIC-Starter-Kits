@@ -9,7 +9,7 @@ for kit in codex claude; do
   case_root="$temporary/$kit"
   mkdir -p "$case_root/project/$config_name/scripts" "$case_root/bin"
   project="$case_root/project"; config="$project/$config_name"
-  for file in session-start-gate.sh update-entrypoint-contract.sh check-kit-update.sh git-source-utils.sh lock-utils.sh; do cp "$source_config/scripts/$file" "$config/scripts/"; done
+  for file in session-start-gate.sh hash-kit-contract.sh update-entrypoint-contract.sh check-kit-update.sh git-source-utils.sh lock-utils.sh resolve-project-root.sh; do cp "$source_config/scripts/$file" "$config/scripts/"; done
   cp "$source_config/KIT.toml" "$config/KIT.toml"
   cp "$repo_root/starter-kit-$kit/$entry_name" "$project/$entry_name"
   printf 'source = "https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits"\nkit_mode = "shared"\n' > "$project/.workspace.toml"
@@ -52,7 +52,7 @@ STUB
 
   gh_root="$temporary/$kit-gh"; mkdir -p "$gh_root/project/$config_name/scripts"
   gh_project="$gh_root/project"; gh_config="$gh_project/$config_name"
-  for file in session-start-gate.sh update-entrypoint-contract.sh check-kit-update.sh git-source-utils.sh lock-utils.sh ensure-tools.sh validate-agentic-contract.sh; do cp "$config/scripts/$file" "$gh_config/scripts/"; done
+  for file in session-start-gate.sh hash-kit-contract.sh update-entrypoint-contract.sh check-kit-update.sh git-source-utils.sh lock-utils.sh resolve-project-root.sh ensure-tools.sh validate-agentic-contract.sh; do cp "$config/scripts/$file" "$gh_config/scripts/"; done
   cp "$config/KIT.toml" "$gh_config/KIT.toml"
   cp "$repo_root/starter-kit-$kit/$entry_name" "$gh_project/$entry_name"
   printf 'source = "https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits"\nkit_mode = "shared"\n' > "$gh_project/.workspace.toml"

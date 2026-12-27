@@ -2,6 +2,7 @@
 
 ## Identité
 
+- current_work_item_id: none
 - Projet : [[A_COMPLETER]]
 - Work item actif : [[A_COMPLETER]]
 - Dernière mise à jour : [[A_COMPLETER]]
@@ -35,6 +36,11 @@
 - native_goal_id: none
 - native_goal_evidence: [[A_COMPLETER]]
 - native_goal_blocked_condition: none
+- goal_cancellation_status: not-required
+- goal_cancellation_authorization: not-required
+- goal_cancellation_evidence: none
+- native_goal_cancel_status: not-required
+- native_goal_cancel_evidence: none
 - goal_delivery_status: not-required
 - goal_delegation_plan: [[A_COMPLETER]]
 - goal_agents_created: none

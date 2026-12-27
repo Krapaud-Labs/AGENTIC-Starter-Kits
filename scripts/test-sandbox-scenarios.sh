@@ -159,9 +159,10 @@ assert_contains "$source/scripts/guard-before-response.sh" 'demande utilisateur 
   fi
   scenario="$tmp/$kit"
   mkdir -p "$scenario/$hidden/scripts" "$scenario/agent-evidence"
+  git -C "$scenario" init -q
   cp "$source/RUNTIME-STATE.md" "$scenario/$hidden/"
   cp "$source/SPECIALIST-CONTRACTS.toml" "$scenario/$hidden/"
-  cp "$source/scripts/start-goal.sh" "$scenario/$hidden/scripts/"
+  cp "$source/scripts/start-goal.sh" "$source/scripts/resolve-project-root.sh" "$scenario/$hidden/scripts/"
   cp "$source/scripts/verify-specialist-plan.sh" "$scenario/$hidden/scripts/"
   printf 'thread=agent-frontend\nscope=lot-ui\ndeliverable=frontend report\nevidence=ui evidence\nreport=reports/frontend.md\n' > "$scenario/agent-evidence/frontend.assignment"
   printf 'thread=agent-qa\nscope=lot-tests\ndeliverable=qa report\nevidence=test evidence\nreport=reports/qa.md\n' > "$scenario/agent-evidence/qa.assignment"

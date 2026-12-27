@@ -9,6 +9,9 @@ cp "$state" "$input"
 if ! grep -Eq '^- native_goal_status:' "$input"; then
   printf '%s\n' '- native_goal_status: unavailable' >> "$input"
 fi
+if ! grep -Eq '^- current_work_item_id:' "$input"; then
+  printf '%s\n' '- current_work_item_id: none' >> "$input"
+fi
 if ! grep -Eq '^- goal_execution_mode:' "$input"; then
   printf '%s\n' '- goal_execution_mode: local-fallback' >> "$input"
 fi

@@ -1,6 +1,6 @@
 # Agentic Starter Kit pour Codex
 
-<!-- Version: 2.1.22 -->
+<!-- Version: 2.1.23 -->
 Le contrôle navigateur est diagnostiqué séparément du navigateur installé. Le kit réattache une session existante quand il le peut et sélectionne une solution de repli qui ne prétend pas contrôler Chrome utilisateur.
 
 La version 2.1.20 ajoute une vérification et une synchronisation par fetch Git borné si les routes raw, GitHub CLI ou archive sont indisponibles.
@@ -54,7 +54,9 @@ Joignez le cahier des charges, ou demandez explicitement sa reconstitution à pa
 
 ## Contrôle avant push
 
-Le contrôle valide le registre du work item en mode pré-push. Avant le push, seules les portes d’intégration (`integration-gate`) et de livraison (`delivery-gate`) peuvent rester `pending` : leurs preuves apparaissent après le push, la PR, la CI verte et la fusion. Toutes les portes locales doivent déjà être prouvées. La clôture relance le validateur en mode strict et exige alors toutes les preuves de livraison.
+Le contrôle valide le registre du work item en mode pré-push. Avant le push, seules les portes d'intégration (`integration-gate`) et de livraison (`delivery-gate`) peuvent rester `pending` : leurs preuves apparaissent après le push, la PR, la CI verte et la fusion. Toutes les portes locales doivent déjà être prouvées. La clôture relance le validateur et exige toutes les preuves de livraison, y compris si la carte a déjà été marquée terminée.
+
+Une annulation explicitement demandée est un état local terminal distinct de `complete`; elle ne prétend pas avoir livré le travail et ne réactive pas l'ancien Goal.
 
 ## Limites importantes
 

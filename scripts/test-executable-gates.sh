@@ -211,10 +211,22 @@ for kit in codex claude; do
   bash -n "$root/starter-kit-$kit/.$kit/scripts/ensure-native-goal.sh"
   [ -x "$root/starter-kit-$kit/.$kit/scripts/guard-repeated-blocker.sh" ] || { echo "ECHEC TEST: garde anti-boucle absente pour $kit"; exit 1; }
   bash -n "$root/starter-kit-$kit/.$kit/scripts/guard-repeated-blocker.sh"
-  NATIVE_GOAL_STATUS=active NATIVE_GOAL_ID=test-goal bash "$root/starter-kit-$kit/.$kit/scripts/ensure-native-goal.sh" >/dev/null
-  if NATIVE_GOAL_STATUS=blocked bash "$root/starter-kit-$kit/.$kit/scripts/ensure-native-goal.sh" >/dev/null 2>&1; then
+  native_fixture="$(mktemp -d)"
+  mkdir -p "$native_fixture/.$kit/scripts"
+  git -C "$native_fixture" init --quiet
+  cp "$root/starter-kit-$kit/.$kit/scripts/ensure-native-goal.sh" "$root/starter-kit-$kit/.$kit/scripts/resolve-project-root.sh" "$native_fixture/.$kit/scripts/"
+  cat > "$native_fixture/.$kit/RUNTIME-STATE.md" <<'EOF'
+- execution_status: blocked
+- goal_status: blocked
+- goal_execution_mode: native
+- native_goal_status: blocked
+- native_goal_id: fixture-goal
+- native_goal_pause_origin: unknown
+EOF
+  if (cd "$native_fixture" && NATIVE_GOAL_STATUS=blocked bash ".$kit/scripts/ensure-native-goal.sh") >/dev/null 2>&1; then
     echo "ECHEC TEST: Goal bloqué accepté comme actif pour $kit"; exit 1
   fi
+  rm -rf "$native_fixture"
   session_fixture="$(mktemp -d)"
   mkdir -p "$session_fixture/.$kit/scripts"
   cp "$root/starter-kit-$kit/.$kit/RUNTIME-STATE.md" "$session_fixture/.$kit/RUNTIME-STATE.md"
@@ -368,16 +380,20 @@ for kit in codex claude; do
   }
   test_root="$(mktemp -d)"
   trap 'rm -rf "$test_root"' EXIT
+  git -C "$test_root" init --quiet
   config="$test_root/$hidden"
   mkdir -p "$config/scripts" "$config/work-items/demo"
   cp "$source_config/scripts/guard-before-response.sh" "$config/scripts/"
   cp "$source_config/scripts/guard-repeated-blocker.sh" "$config/scripts/"
   cp "$source_config/scripts/checkpoint.sh" "$config/scripts/"
+  cp "$source_config/scripts/resolve-project-root.sh" "$config/scripts/"
   cp "$source_config/RUNTIME-STATE.md" "$config/"
   : > "$config/runtime-events.log"
   cp "$source_config/scripts/validate-obligations.sh" "$config/scripts/"
+  cp "$source_config/scripts/resolve-project-root.sh" "$config/scripts/"
   cp "$source_config/templates/obligation-register.tsv" "$config/work-items/demo/obligations.tsv"
   cp "$source_config/templates/work-item.md" "$config/work-items/demo/brief.md"
+  run_obligations() { (cd "$test_root" && bash "$config/scripts/validate-obligations.sh" "$@"); }
   git init --quiet "$test_root/project"
   git -C "$test_root/project" config user.email sandbox@example.invalid
   git -C "$test_root/project" config user.name sandbox
@@ -394,8 +410,9 @@ for kit in codex claude; do
   (cd "$test_root/project" && bash "$hidden/scripts/verify-before-work.sh") >/dev/null
   test ! -e "$test_root/project/.git/index.lock"
   perl -0pi -e 's/\| Statut \| proposed \|/| Statut | in-progress |/' "$config/work-items/demo/brief.md"
+  perl -0pi -e 's/^- goal_status: .*$/- goal_status: active/m; s/^- current_work_item_id: .*$/- current_work_item_id: demo/m' "$config/RUNTIME-STATE.md"
 
-  if bash "$config/scripts/validate-obligations.sh" --if-present >/dev/null 2>&1; then
+  if run_obligations --if-present >/dev/null 2>&1; then
     echo "ECHEC TEST: le registre pending aurait dû bloquer $kit"
     exit 1
   fi
@@ -407,7 +424,7 @@ for kit in codex claude; do
   grep -q "état non terminal" "$test_root/guard.err"
 
   chmod 600 "$config/RUNTIME-STATE.md"
-  bash "$config/scripts/checkpoint.sh" validation waiting "attente récupérable" >/dev/null
+  (cd "$test_root" && bash "$config/scripts/checkpoint.sh" validation waiting "attente récupérable") >/dev/null
   python3 - "$config/RUNTIME-STATE.md" <<'PY'
 import os, stat, sys
 if stat.S_IMODE(os.stat(sys.argv[1]).st_mode) != 0o600:
@@ -416,7 +433,7 @@ PY
   grep -q '^- execution_status: waiting-ci$' "$config/RUNTIME-STATE.md"
   checkpoint_marker="$test_root/checkpoint-injection-marker"
   checkpoint_payload="x/; system('touch $checkpoint_marker'); #"
-  bash "$config/scripts/checkpoint.sh" validation started "$checkpoint_payload" >/dev/null
+  (cd "$test_root" && bash "$config/scripts/checkpoint.sh" validation started "$checkpoint_payload") >/dev/null
   [ ! -e "$checkpoint_marker" ] || { echo "ECHEC TEST: message checkpoint interprété comme code Perl pour $kit"; exit 1; }
   grep -Fq "$checkpoint_payload" "$config/RUNTIME-STATE.md" || { echo "ECHEC TEST: texte checkpoint non conservé littéralement pour $kit"; exit 1; }
   if grep -q '^- execution_status: blocked$' "$config/RUNTIME-STATE.md"; then
@@ -427,14 +444,14 @@ PY
   for audit_key in audit_matrix_status specialist_audit_status negative_tests_status contradiction_audit_status independent_reaudit_status; do
     grep -q "^- $audit_key:" "$config/RUNTIME-STATE.md" || printf '%s\n' "- $audit_key: not-applicable" >> "$config/RUNTIME-STATE.md"
   done
-  perl -0pi -e 's/execution_status: .*/execution_status: complete/; s/next_action: .*/next_action: none/; s/open_checklist_items: .*/open_checklist_items: 0/; s/last_observable_evidence: .*/last_observable_evidence: test-evidence/; s/ci_status: .*/ci_status: success/; s/trello_sync_status: .*/trello_sync_status: disabled/; s/goal_agents_created: .*/goal_agents_created: agent-test/; s/goal_agent_evidence: .*/goal_agent_evidence: test-agent-evidence/; s/audit_matrix_status: .*/audit_matrix_status: verified/; s/specialist_audit_status: .*/specialist_audit_status: verified/; s/negative_tests_status: .*/negative_tests_status: verified/; s/contradiction_audit_status: .*/contradiction_audit_status: verified/; s/independent_reaudit_status: .*/independent_reaudit_status: verified/' "$config/RUNTIME-STATE.md"
+  perl -0pi -e 's/execution_status: .*/execution_status: complete/; s/goal_status: .*/goal_status: complete/; s/goal_delivery_status: .*/goal_delivery_status: verified/; s/integration_branch: .*/integration_branch: dev/; s/pushed_integration_commit: .*/pushed_integration_commit: fixture-sha/; s/integration_remote_evidence: .*/integration_remote_evidence: origin-dev-fixture-sha/; s/pull_request_status: .*/pull_request_status: verified/; s/next_action: .*/next_action: none/; s/open_checklist_items: .*/open_checklist_items: 0/; s/last_observable_evidence: .*/last_observable_evidence: test-evidence/; s/ci_status: .*/ci_status: success/; s/trello_sync_status: .*/trello_sync_status: disabled/; s/goal_agents_created: .*/goal_agents_created: agent-test/; s/goal_agent_evidence: .*/goal_agent_evidence: test-agent-evidence/; s/audit_matrix_status: .*/audit_matrix_status: verified/; s/specialist_audit_status: .*/specialist_audit_status: verified/; s/negative_tests_status: .*/negative_tests_status: verified/; s/contradiction_audit_status: .*/contradiction_audit_status: verified/; s/independent_reaudit_status: .*/independent_reaudit_status: verified/' "$config/RUNTIME-STATE.md"
   if (cd "$test_root" && bash "$config/scripts/guard-before-response.sh") >/dev/null 2>&1; then
     echo "ECHEC TEST: une obligation pending aurait dû bloquer complete $kit"
     exit 1
   fi
 
   perl -0pi -e 's/\tpending\tnot-collected\t/\tverified\ttest-evidence\t/g' "$config/work-items/demo/obligations.tsv"
-  bash "$config/scripts/validate-obligations.sh" --require-active >/dev/null
+  run_obligations --require-active >/dev/null
 
   set_obligation_status() {
     python3 - "$config/work-items/demo/obligations.tsv" "$1" "$2" "$3" <<'PY_STATUS'
@@ -457,31 +474,31 @@ PY_STATUS
   }
   set_obligation_status integration-gate pending not-collected
   set_obligation_status delivery-gate pending not-collected
-  bash "$config/scripts/validate-obligations.sh" --pre-push >/dev/null
-  if bash "$config/scripts/validate-obligations.sh" --require-active >/dev/null 2>&1; then
+  run_obligations --pre-push >/dev/null
+  if run_obligations --require-active >/dev/null 2>&1; then
     echo "ECHEC TEST: la validation stricte a accepté les portes post-push pending pour $kit"
     exit 1
   fi
   set_obligation_status validation-gate pending not-collected
-  if bash "$config/scripts/validate-obligations.sh" --pre-push >/dev/null 2>&1; then
+  if run_obligations --pre-push >/dev/null 2>&1; then
     echo "ECHEC TEST: --pre-push a accepté une porte locale pending pour $kit"
     exit 1
   fi
   set_obligation_status validation-gate verified test-evidence
   set_obligation_status integration-gate running test-evidence
-  if bash "$config/scripts/validate-obligations.sh" --pre-push >/dev/null 2>&1; then
+  if run_obligations --pre-push >/dev/null 2>&1; then
     echo "ECHEC TEST: --pre-push a accepté une integration-gate running pour $kit"
     exit 1
   fi
   set_obligation_status integration-gate pending not-collected
   set_obligation_status delivery-gate blocked test-evidence
-  if bash "$config/scripts/validate-obligations.sh" --pre-push >/dev/null 2>&1; then
+  if run_obligations --pre-push >/dev/null 2>&1; then
     echo "ECHEC TEST: --pre-push a accepté une delivery-gate blocked pour $kit"
     exit 1
   fi
   set_obligation_status integration-gate verified test-evidence
   set_obligation_status delivery-gate verified test-evidence
-  bash "$config/scripts/validate-obligations.sh" --require-active >/dev/null
+  run_obligations --require-active >/dev/null
   (cd "$test_root" && bash "$config/scripts/guard-before-response.sh") >/dev/null
 
   push_fixture="$test_root/external-project"
@@ -493,8 +510,10 @@ PY_STATUS
   git -C "$push_fixture" config commit.gpgsign false
   mkdir -p "$push_fixture/$hidden/scripts" "$push_fixture/.github/workflows"
   cp "$source_config/scripts/verify-before-push.sh" "$push_fixture/$hidden/scripts/"
+  cp "$source_config/scripts/resolve-project-root.sh" "$push_fixture/$hidden/scripts/"
   cp "$source_config/scripts/verify-consumer-index.sh" "$push_fixture/$hidden/scripts/"
   cp "$source_config/scripts/validate-obligations.sh" "$push_fixture/$hidden/scripts/"
+  cp "$source_config/scripts/resolve-project-root.sh" "$push_fixture/$hidden/scripts/"
   printf '%s\n' "$hidden/" > "$push_fixture/.gitignore"
   printf '%s\n' 'kit_mode = "external"' > "$push_fixture/.workspace.toml"
   printf '%s\n' 'name: Update workspace kit' > "$push_fixture/.github/workflows/update-workspace-kit.yml"
@@ -553,7 +572,7 @@ PY_FIXTURE
   (cd "$test_root" && bash "$config/scripts/guard-before-response.sh") >/dev/null
 
   perl -0pi -e 's/\tverified\ttest-evidence\t/\tverified\tnot-collected\t/' "$config/work-items/demo/obligations.tsv"
-  if bash "$config/scripts/validate-obligations.sh" --require-active >/dev/null 2>&1; then
+  if run_obligations --require-active >/dev/null 2>&1; then
     echo "ECHEC TEST: une preuve absente aurait dû bloquer $kit"
     exit 1
   fi
@@ -567,9 +586,10 @@ for kit in codex claude; do
   source_config="$root/starter-kit-$kit/$hidden"
   goal_root="$(mktemp -d)"
   mkdir -p "$goal_root/$hidden/scripts" "$goal_root/agent-evidence"
+  git -C "$goal_root" init -q
   cp "$source_config/RUNTIME-STATE.md" "$goal_root/$hidden/"
   cp "$source_config/SPECIALIST-CONTRACTS.toml" "$goal_root/$hidden/"
-  cp "$source_config/scripts/start-goal.sh" "$goal_root/$hidden/scripts/"
+  cp "$source_config/scripts/start-goal.sh" "$source_config/scripts/resolve-project-root.sh" "$goal_root/$hidden/scripts/"
   cp "$source_config/scripts/verify-specialist-plan.sh" "$goal_root/$hidden/scripts/"
   printf 'thread=agent-qa\nscope=tests\ndeliverable=qa report\nevidence=qa evidence\nreport=reports/qa.md\n' > "$goal_root/agent-evidence/qa.assignment"
   printf 'thread=agent-frontend\nscope=ui\ndeliverable=frontend report\nevidence=frontend evidence\nreport=reports/frontend.md\n' > "$goal_root/agent-evidence/frontend.assignment"
@@ -657,6 +677,7 @@ git -C "$push_fixture" config user.name test
 git -C "$push_fixture" config commit.gpgsign false
 mkdir -p "$push_fixture/.codex/scripts" "$push_fixture/.github/workflows"
 cp "$root/starter-kit-codex/.codex/scripts/verify-before-push.sh" "$push_fixture/.codex/scripts/"
+cp "$root/starter-kit-codex/.codex/scripts/resolve-project-root.sh" "$push_fixture/.codex/scripts/"
 cp "$root/starter-kit-codex/.codex/scripts/verify-consumer-index.sh" "$push_fixture/.codex/scripts/"
 printf '%s\n' '.codex/' > "$push_fixture/.gitignore"
 printf '%s\n' 'kit_mode = "external"' > "$push_fixture/.workspace.toml"

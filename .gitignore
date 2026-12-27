@@ -28,4 +28,11 @@ __pycache__/
 
 # Configuration du kit installée uniquement dans les projets consommateurs
 .codex/
+# Le dépôt source doit suivre les fichiers du kit Codex canonique.
+starter-kit-codex/.codex/**
+!starter-kit-codex/.codex/
+!starter-kit-codex/.codex/scripts/
+!starter-kit-codex/.codex/scripts/cancel-goal.sh
+!starter-kit-codex/.codex/scripts/hash-kit-contract.sh
+!starter-kit-codex/.codex/scripts/resolve-project-root.sh
 AGENTS.md

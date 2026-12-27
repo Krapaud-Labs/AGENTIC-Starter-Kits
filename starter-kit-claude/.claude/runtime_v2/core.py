@@ -117,9 +117,13 @@ class Runtime:
         with self._lock:
             if self._state.operation_id != operation_id:
                 raise InvalidTransition("operation is not the active run")
-            if self._state.status == RuntimeStatus.CANCELLED:
+            if self._state.status in {RuntimeStatus.CANCELLING, RuntimeStatus.CANCELLED}:
                 return self._state
-            return self._transition(RuntimeStatus.CANCELLING, operation_id=operation_id)
+            if self._state.status != RuntimeStatus.RUNNING:
+                raise InvalidTransition("only a running operation can be cancelled")
+            state = self._transition(RuntimeStatus.CANCELLING, operation_id=operation_id)
+            self._operations[operation_id] = state
+            return state
 
     def checkpoint(self, operation_id: str) -> None:
         with self._lock:
@@ -127,7 +131,8 @@ class Runtime:
                 RuntimeStatus.CANCELLING, RuntimeStatus.CANCELLED,
             }:
                 if self._state.status == RuntimeStatus.CANCELLING:
-                    self._transition(RuntimeStatus.CANCELLED, operation_id=operation_id)
+                    state = self._transition(RuntimeStatus.CANCELLED, operation_id=operation_id)
+                    self._operations[operation_id] = state
                 raise CancellationRequested(operation_id)
 
     def acquire(self, owner: str, token: str, ttl: float) -> None:

@@ -65,6 +65,24 @@ for kit in codex claude; do
   kit_lock_release "$lock" "$legacy_token"
   [ ! -e "$lock" ] || { echo "ÉCHEC: le verrou legacy n’a pas été récupéré ($kit)" >&2; exit 1; }
 
+  # A permission error is ambiguous, not proof that the owner process is dead.
+  mkdir "$lock"
+  {
+    printf 'pid=%s\n' 99999999
+    printf 'host=%s\n' "$(kit_lock_host)"
+    printf 'started_epoch=%s\n' "$(date +%s)"
+    printf 'process_start=%s\n' 'unknown-owner-start'
+    printf 'token=permission-test\n'
+  } > "$lock/owner"
+  kill() { printf 'kill: Operation not permitted\n' >&2; return 1; }
+  if kit_lock_reclaimable "$lock"; then
+    echo "ÉCHEC: permission refusée interprétée comme processus mort ($kit)" >&2
+    exit 1
+  fi
+  unset -f kill
+  [ -s "$lock/owner" ] || { echo "ÉCHEC: verrou ambigu supprimé ($kit)" >&2; exit 1; }
+  rm -rf "$lock"
+
   rm -rf "$test_root"
   trap - EXIT
 done

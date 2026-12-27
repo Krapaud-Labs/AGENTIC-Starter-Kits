@@ -19,13 +19,13 @@ for kit in codex claude; do
   [ "$kit" = codex ] && cp "$root/starter-kit-codex/AGENTS.md" "$project/AGENTS.md" || cp "$root/starter-kit-claude/CLAUDE.md" "$project/CLAUDE.md"
   rm -f "$project/$hidden/RUNTIME-STATE.md" "$project/$hidden/project-profile.toml" "$project/$hidden/PROJECT-BRIEF.md"
 
-  bash "$project/$hidden/scripts/init-project.sh" --updates off >/dev/null
+  (cd "$project" && bash "$hidden/scripts/init-project.sh" --updates off >/dev/null)
   if [ -d "$project/docs" ]; then
     before="$(find "$project/docs" -type f -print | sort | shasum -a 256 | awk '{print $1}')"
   else
     before=empty-docs-tree
   fi
-  bash "$project/$hidden/scripts/init-project.sh" --updates off >/dev/null
+  (cd "$project" && bash "$hidden/scripts/init-project.sh" --updates off >/dev/null)
   if [ -d "$project/docs" ]; then
     after="$(find "$project/docs" -type f -print | sort | shasum -a 256 | awk '{print $1}')"
   else
@@ -34,9 +34,9 @@ for kit in codex claude; do
   test "$before" = "$after"
   test "$(cat "$project/KEEP-ME.txt")" = "existing project data"
 
-  bash "$project/$hidden/scripts/bootstrap-runtime-state.sh" >/dev/null
-  bash "$project/$hidden/scripts/normalize-runtime-state.sh" "$project/$hidden/RUNTIME-STATE.md" >/dev/null
-  bash "$project/$hidden/scripts/validate-runtime-schema.sh" "$project/$hidden/RUNTIME-STATE.md" >/dev/null
+  (cd "$project" && bash "$hidden/scripts/bootstrap-runtime-state.sh" >/dev/null)
+  (cd "$project" && bash "$hidden/scripts/normalize-runtime-state.sh" "$project/$hidden/RUNTIME-STATE.md" >/dev/null)
+  (cd "$project" && bash "$hidden/scripts/validate-runtime-schema.sh" "$project/$hidden/RUNTIME-STATE.md" >/dev/null)
 
   perl -0pi -e 's/^- native_goal_status:.*$/- native_goal_status: unavailable/m; s/^- native_goal_id:.*$/- native_goal_id: active-goal-test/m; s/^- goal_status:.*$/- goal_status: active/m; s/^- next_action:.*$/- next_action: /m' "$project/$hidden/RUNTIME-STATE.md"
   bash "$project/$hidden/scripts/normalize-runtime-state.sh" "$project/$hidden/RUNTIME-STATE.md" >/dev/null

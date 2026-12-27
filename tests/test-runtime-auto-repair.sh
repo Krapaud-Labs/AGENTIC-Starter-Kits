@@ -8,7 +8,7 @@ for kit in codex claude; do
   test -x "$source/scripts/auto-repair-runtime.sh" || { echo "auto-repair-runtime.sh doit être exécutable pour $kit" >&2; exit 1; }
   tmp="$(mktemp -d)"
   mkdir -p "$tmp/$hidden/scripts" "$tmp/$hidden/templates"
-  cp "$source/scripts/auto-repair-runtime.sh" "$source/scripts/bootstrap-runtime-state.sh" "$source/scripts/normalize-runtime-state.sh" "$source/scripts/validate-runtime-schema.sh" "$tmp/$hidden/scripts/"
+  cp "$source/scripts/auto-repair-runtime.sh" "$source/scripts/bootstrap-runtime-state.sh" "$source/scripts/normalize-runtime-state.sh" "$source/scripts/validate-runtime-schema.sh" "$source/scripts/resolve-project-root.sh" "$tmp/$hidden/scripts/"
   cp "$source/templates/RUNTIME-STATE.md" "$tmp/$hidden/templates/"
   chmod +x "$tmp/$hidden/scripts"/*.sh
   git -C "$tmp" init -q

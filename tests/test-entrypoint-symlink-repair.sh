@@ -91,6 +91,18 @@ for kit in codex claude; do
   }
   [ ! -e "$same_target/$entry_name.bak" ] || { echo "FAIL: $kit left a backup artifact beside the shared entrypoint" >&2; exit 1; }
 
+  aligned_project="$tmp/$kit/project-already-aligned-readonly"
+  mkdir -p "$aligned_project/$hidden"
+  printf 'orchestrator = "%s"\nkit_mode = "shared"\nkit_home = "%s"\n' "$kit" "$kit_home" > "$aligned_project/.workspace.toml"
+  ln -s "$active/$entry_name" "$aligned_project/$entry_name"
+  chmod 444 "$active/$entry_name"
+  aligned_before="$(shasum -a 256 "$active/$entry_name" | awk '{print $1}')"
+  KIT_PROJECT_ROOT="$aligned_project" bash "$active/$hidden/scripts/update-entrypoint-contract.sh" >/dev/null
+  aligned_after="$(shasum -a 256 "$active/$entry_name" | awk '{print $1}')"
+  chmod 644 "$active/$entry_name"
+  [ "$aligned_before" = "$aligned_after" ] || { echo "FAIL: $kit rewrote an already-aligned readonly entrypoint" >&2; exit 1; }
+  [ "$(readlink "$aligned_project/$entry_name")" = "$active/$entry_name" ] || { echo "FAIL: $kit changed the already-aligned shared symlink" >&2; exit 1; }
+
   unmanaged_project="$tmp/$kit/project-with-external-link"
   unmanaged_target="$tmp/$kit/unmanaged/$entry_name"
   mkdir -p "$unmanaged_project/$hidden" "$(dirname -- "$unmanaged_target")"
