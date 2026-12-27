@@ -17,9 +17,8 @@ def canonical(key, value):
     v = norm(value)
     if key in {"execution_status", "goal_status", "native_goal_status"} and v in {"complete", "completed", "terminé", "termine", "terminée", "terminee", "achevé", "achevee", "livré", "livree"}: return "complete"
     if key == "session_status" and v in {"complete", "completed", "terminé", "termine", "terminée", "terminee"}: return "completed"
-    if key == "ci_status" and (v in {"success", "verified"} or ("tous les jobs" in v and any(x in v for x in ("réussi", "reussi", "réussite", "reussite", "verte", "vert")))): return "success"
-    if key == "goal_delivery_status" and (v in {"verified", "complete"} or ("fusion" in v and "ci" in v and any(x in v for x in ("réussi", "reussi", "réussite", "reussite", "verte", "vert")))): return "verified"
-    if key == "pull_request_status" and (v == "verified" or ("fusion" in v or "merged" in v) and any(x in v for x in ("#", "pr", "pull request"))): return "verified"
+    # Canonical enums are accepted; prose stays prose and cannot become proof.
+    if key == "ci_status" and v == "verified": return "success"
     if key == "required_action_status" and v in {"aucune", "aucun", "not required", "non requise", "non requis"}: return "none"
     if key == "next_action" and v in {"aucune", "aucun", "rien", "terminé", "termine"}: return "none"
     if key == "session_status" and v in {"idle", "completed", "not-required"}: return value
@@ -29,9 +28,64 @@ def done_value(k): return values.get(k, "") in {"none", "0", "aucune", "aucun", 
 proof = values.get("last_observable_evidence", "")
 commit = values.get("pushed_integration_commit", "")
 remote = values.get("integration_remote_evidence", "")
-terminal_proven = (values.get("execution_status") == "complete" and values.get("goal_status") == "complete" and values.get("native_goal_status") == "complete" and values.get("goal_delivery_status") == "verified" and values.get("pull_request_status") == "verified" and values.get("integration_branch") in {"dev", "develop"} and commit not in {"", "none"} and remote not in {"", "none"} and done_value("open_checklist_items") and values.get("ci_status") == "success" and done_value("pending_request_id") and done_value("pending_turn_id") and proof not in {"", "none"})
-if not terminal_proven:
-    print("TERMINAL: aucune canonicalisation terminale, preuves complètes non réunies")
+cancelled = values.get("execution_status") == "cancelled" and values.get("goal_status") == "cancelled"
+if cancelled:
+    required_cancel = {
+        "goal_cancellation_status": "confirmed",
+        "goal_cancellation_authorization": "explicit-user-request",
+        "native_goal_cancel_status": values.get("native_goal_cancel_status", ""),
+    }
+    missing_cancel = [f"{key}={expected}" for key, expected in required_cancel.items() if not expected or values.get(key) != expected]
+    for key in ("goal_cancellation_evidence", "native_goal_cancel_evidence"):
+        if values.get(key, "") in {"", "none"} or "A_COMPLETER" in values.get(key, ""):
+            missing_cancel.append(f"{key}=<preuve>")
+    if values.get("native_goal_cancel_status") not in {"cancelled", "paused", "unsupported", "not-attempted", "not-required"}:
+        missing_cancel.append("native_goal_cancel_status=<état explicite>")
+    if missing_cancel:
+        print("TERMINAL: annulation non finalisée; champs manquants: " + ", ".join(missing_cancel))
+        raise SystemExit(0)
+    values["next_action"] = "none"
+    values["session_status"] = "completed"
+    out=[]; seen=set()
+    for line in lines:
+        m=re.match(r"^- ([A-Za-z0-9_]+):\s*.*$", line)
+        if not m: out.append(line); continue
+        key=m.group(1)
+        if key in seen: continue
+        seen.add(key); out.append(f"- {key}: {values.get(key, m.group(0))}")
+    for key in ("next_action", "session_status"):
+        if key not in seen: out.append(f"- {key}: {values[key]}")
+    if out == lines:
+        print("TERMINAL: annulation déjà canonique")
+        raise SystemExit(0)
+    fd, tmp = tempfile.mkstemp(prefix=path.name+".cancel.", dir=path.parent)
+    with os.fdopen(fd,"w",encoding="utf-8") as f: f.write("\n".join(out)+"\n")
+    shutil.copystat(path,tmp); os.replace(tmp,path)
+    print("TERMINAL: annulation canonique enregistrée; aucun statut livré n’a été inventé")
+    raise SystemExit(0)
+required_values = {
+    "execution_status": "complete",
+    "goal_status": "complete",
+    "native_goal_status": "complete",
+    "goal_delivery_status": "verified",
+    "pull_request_status": "verified",
+    "ci_status": "success",
+}
+missing = [f"{key}={expected}" for key, expected in required_values.items() if values.get(key) != expected]
+if values.get("integration_branch") not in {"dev", "develop"}: missing.append("integration_branch=dev|develop")
+if commit in {"", "none"}: missing.append("pushed_integration_commit=<sha>")
+if remote in {"", "none"}: missing.append("integration_remote_evidence=<verified>")
+ci_sha = values.get("ci_verified_sha", "")
+if ci_sha in {"", "none"}: missing.append("ci_verified_sha=<pushed_integration_commit>")
+elif ci_sha != commit: missing.append("ci_verified_sha must equal pushed_integration_commit")
+if values.get("ci_evidence", "") in {"", "none"} or "A_COMPLETER" in values.get("ci_evidence", ""):
+    missing.append("ci_evidence=<checks verified for exact SHA>")
+if not done_value("open_checklist_items"): missing.append("open_checklist_items=0")
+if not done_value("pending_request_id"): missing.append("pending_request_id=none|resolved")
+if not done_value("pending_turn_id"): missing.append("pending_turn_id=none|resolved")
+if proof in {"", "none"} or "A_COMPLETER" in proof: missing.append("last_observable_evidence=<verified>")
+if missing:
+    print("TERMINAL: finalisation non appliquée; champs canoniques manquants: " + ", ".join(missing))
     raise SystemExit(0)
 values["next_action"] = "none"
 values["session_status"] = "completed"

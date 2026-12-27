@@ -8,6 +8,8 @@ fi
 
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 config="$(cd "$script_dir/.." && pwd)"
+source "$script_dir/resolve-project-root.sh"
+config="$(kit_resolve_config_root "$config")"
 [ -x "$script_dir/validate-goal-budget.sh" ] && "$script_dir/validate-goal-budget.sh"
 state="$config/RUNTIME-STATE.md"
 events="$config/runtime-events.log"
@@ -89,11 +91,13 @@ import sys
 
 path = pathlib.Path(sys.argv[1])
 text = path.read_text()
+work_item_match = re.search(r"(?m)^- current_work_item_id:\s*(.*)$", text)
 values = {
     "Dernière mise à jour": os.environ["GOAL_STARTED_AT"],
     "execution_session": os.environ["GOAL_SESSION_ID"],
     "execution_status": "running",
     "active_card": os.environ["GOAL_CARD"],
+    "current_work_item_id": os.environ.get("GOAL_WORK_ITEM_ID") or (work_item_match.group(1).strip() if work_item_match else "none"),
     "current_action": "Goal initialisé, lecture de l état et du work item",
     "next_action": "Relire RUNTIME-STATE.md et exécuter la première action du Goal",
     "last_observable_evidence": "Goal initialisé par start-goal.sh à " + os.environ["GOAL_STARTED_AT"],

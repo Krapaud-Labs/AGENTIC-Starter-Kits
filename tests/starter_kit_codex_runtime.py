@@ -11,3 +11,5 @@ sys.modules[_spec.name] = _module
 _spec.loader.exec_module(_module)
 Runtime = _module.Runtime
 RuntimeStatus = _module.RuntimeStatus
+
+InvalidTransition = _module.InvalidTransition

@@ -94,3 +94,7 @@ Si une session distante ou l'Agents API est utilisée, renseigner aussi les iden
 Traiter `required_action_type` avant toute reprise. Les valeurs attendues sont `none`, `function_call` ou `environment_connection`, avec un `required_action_status` résolu avant `complete`. Les événements webhook doivent être vérifiés cryptographiquement et dédupliqués par `webhook_event_id`.
 
 Une clôture exige `budget_status` non épuisé, `environment_shutdown_status` sûr ou non requis, et un manifeste d'artefacts associant chaque livrable à son tour et à son empreinte. Les secrets, clés d'environnement, signatures webhook et données sensibles ne doivent jamais apparaître dans les logs, preuves, commits ou prompts.
+
+### Annulation explicite
+
+Une demande explicite d’abandon clôt le Goal local avec goal_status=cancelled et execution_status=cancelled. Elle ne devient jamais une livraison réussie et ne demande ni CI ni PR. Le runtime conserve le motif et indique séparément si l’annulation du Goal natif a réellement été faite, n’est pas prise en charge ou n’a pas été tentée. Une nouvelle demande ne réactive pas l’ancien Goal. Les anciens work items et leurs preuves restent conservés.

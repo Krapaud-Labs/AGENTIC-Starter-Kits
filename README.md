@@ -2,9 +2,9 @@
 
 Kit partagé d'orchestration pour Codex et Claude Code. Il transforme une demande en processus de travail traçable, avec cahier des charges, conception, agents spécialisés, tests, GitFlow, contrôles de livraison et reprise autonome.
 
-Version actuelle **2.1.22**. Les points d'entrée Codex et Claude sont alignés sur cette version.
+Version actuelle **2.1.23**. Les points d'entrée Codex et Claude sont alignés sur cette version.
 
-[![Version](https://img.shields.io/badge/version-2.1.22-blue.svg)](VERSION)
+[![Version](https://img.shields.io/badge/version-2.1.23-blue.svg)](VERSION)
 
 La branche `dev` peut être alimentée automatiquement par les agents autorisés. La promotion vers `main` reste soumise à une demande humaine explicite.
 
@@ -22,6 +22,8 @@ La branche `dev` peut être alimentée automatiquement par les agents autorisés
 - Les tâches indépendantes continuent sans boucle globale ni demande artificielle de « continue ».
 - `blocked` est réservé à une dépendance externe réellement inaccessible ou à une décision humaine indispensable.
 - Une conclusion exige des preuves, un état runtime cohérent et une livraison vérifiée.
+- Une annulation explicite du Goal est terminale, distincte d'une livraison et ne réactive pas l'ancien Goal.
+- La clôture relit les obligations du work item courant même après son passage au statut terminé.
 - Avant push, le registre exige des preuves pour toutes les portes locales. Seules les portes d’intégration et de livraison peuvent rester `pending` jusqu’aux preuves du push, de la PR, de la CI verte et de la fusion. La clôture exige alors toutes les portes vérifiées.
 - Une vérification réseau indisponible ne bloque pas le démarrage : le kit installé est validé, le diagnostic est conservé et les tentatives sont espacées. Après `raw.githubusercontent.com` et GitHub CLI, un fetch Git borné peut vérifier la version et fournir les fichiers du commit `main`; le kit installé reste intact si les voies échouent.
 - Un échec du contrôle navigateur déclenche un diagnostic de la capacité exposée, de la session et de l'onglet. La réparation est bornée et le fallback respecte la preuve attendue.

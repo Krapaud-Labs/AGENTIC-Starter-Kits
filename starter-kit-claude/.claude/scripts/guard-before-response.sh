@@ -29,6 +29,19 @@ goal_status="$(value goal_status)"; goal_delivery="$(value goal_delivery_status)
 agents_created="$(value goal_agents_created)"; agent_evidence="$(value goal_agent_evidence)"
 turn_status="$(value last_turn_status)"; tool_failures="$(value tool_failures)"; session_status="$(value session_status)"; audit_required="$(value exhaustive_audit_required)"
 case "$status" in
+  cancelled)
+    [[ "$goal_status" == "cancelled" ]] || fail "annulation runtime incohérente"
+    [[ "$(value goal_cancellation_status)" == "confirmed" ]] || fail "annulation sans enregistrement canonique"
+    [[ "$(value goal_cancellation_authorization)" == "explicit-user-request" ]] || fail "annulation sans demande utilisateur explicite"
+    [[ -n "$(value goal_cancellation_evidence)" && "$(value goal_cancellation_evidence)" != *"A_COMPLETER"* ]] || fail "motif d’annulation absent"
+    [[ "$(value native_goal_cancel_status)" =~ ^(cancelled|paused|unsupported|not-attempted|not-required)$ ]] || fail "état de l’annulation native absent ou invalide"
+    [[ -n "$(value native_goal_cancel_evidence)" ]] || fail "preuve de l’état natif après annulation absente"
+    [[ "$next" == "none" && "$session_status" == "completed" ]] || fail "état runtime non terminal après annulation"
+    [[ "$pending_request" =~ ^(none|resolved|cancelled)$ && "$pending_turn" =~ ^(none|resolved|cancelled)$ ]] || fail "demande utilisateur encore ouverte après annulation"
+    [[ "$required" =~ ^(none|resolved|cancelled|not-required)$ ]] || fail "action requise encore ouverte après annulation"
+    echo "Garde réponse OK: Goal annulé, sans le présenter comme livré"
+    exit 0
+    ;;
   complete)
     audit_guard="$script_dir/validate-exhaustive-audit.sh"
     if [[ "$audit_required" =~ ^(yes|true|exhaustive)$ ]] && [ -x "$audit_guard" ]; then bash "$audit_guard" "$state" || fail "audit exhaustif requis mais non vérifié"; fi

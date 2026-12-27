@@ -2,11 +2,8 @@
 set -euo pipefail
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 config="$(cd "$script_dir/.." && pwd)"
-if root="$(git rev-parse --show-toplevel 2>/dev/null)"; then
-  :
-else
-  root="$(cd "$config/.." && pwd)"
-fi
+source "$script_dir/resolve-project-root.sh"
+root="$(kit_resolve_project_root "$config" || (cd "$config/.." && pwd))"
 project_config="$root/.codex"
 session_lock="$project_config/.session-start.lock"
 source "$script_dir/lock-utils.sh"
@@ -18,7 +15,7 @@ if [ -x "$script_dir/archive-project-brief.sh" ]; then
   bash "$script_dir/archive-project-brief.sh"
 fi
 if [ ! -s "$project_config/RUNTIME-STATE.md" ] && [ -x "$script_dir/bootstrap-runtime-state.sh" ]; then
-  bash "$script_dir/bootstrap-runtime-state.sh"
+  KIT_PROJECT_ROOT="$root" bash "$script_dir/bootstrap-runtime-state.sh"
 fi
 if [ ! -f "$script_dir/update-entrypoint-contract.sh" ]; then
   echo "KIT-SESSION: réparateur du point d'entrée absent" >&2
@@ -78,7 +75,7 @@ if [ "$status" -ne 0 ]; then
     else
       printf 'status=running\nattempted_at=%s\nstarted_at=%s\n' "$now_epoch" "$sync_started_at" > "$sync_attempt"
       : > "$sync_error"
-      if bash "$script_dir/python.sh" "$script_dir/run-process-group-with-timeout.py" "$sync_timeout_seconds" bash "$script_dir/sync-workspace-kit.sh" >> "$project_config/.kit-update-error" 2>&1; then
+      if bash "$script_dir/python.sh" "$script_dir/run-process-group-with-timeout.py" "$sync_timeout_seconds" KIT_PROJECT_ROOT="$root" bash "$script_dir/sync-workspace-kit.sh" >> "$project_config/.kit-update-error" 2>&1; then
         sync_status=0
       else
         sync_status=$?
@@ -113,20 +110,13 @@ if [ "$status" -ne 0 ]; then
   fi
 fi
 if [ -x "$script_dir/auto-repair-runtime.sh" ]; then
-  bash "$script_dir/auto-repair-runtime.sh" >/dev/null
+  KIT_PROJECT_ROOT="$root" bash "$script_dir/auto-repair-runtime.sh" >/dev/null
 fi
 bash "$script_dir/validate-agentic-contract.sh" >/dev/null
-cached_kit_mtime="$(sed -n 's/^kit_mtime=//p' "$project_config/.session-kit-validated" 2>/dev/null | head -1 || true)"
-cached_kit_hash="$(sed -n 's/^kit_sha256=//p' "$project_config/.session-kit-validated" 2>/dev/null | head -1 || true)"
-printf 'kit_version=%s\nvalidated_at=%s\nmode=%s\n' "$(sed -n 's/^kit_version = "\([^"]*\)"/\1/p' "$config/KIT.toml")" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$mode" > "$project_config/.session-kit-validated"
 manifest_hash="missing"
 [ -f "$root/.workspace.toml" ] && manifest_hash="$(shasum -a 256 "$root/.workspace.toml" | awk '{print $1}')"
 if stat -f %m "$config/KIT.toml" >/dev/null 2>&1; then kit_mtime="$(stat -f %m "$config/KIT.toml")"; else kit_mtime="$(stat -c %Y "$config/KIT.toml")"; fi
-if [ "$kit_mtime" = "$cached_kit_mtime" ] && [ -n "$cached_kit_hash" ]; then
-  kit_hash="$cached_kit_hash"
-else
-  kit_hash="$(find "$config" -type f ! -name 'RUNTIME-STATE.md' ! -name '*.log' ! -name '.session-kit-validated' | sort | while IFS= read -r file; do shasum -a 256 "$file"; done | shasum -a 256 | awk '{print $1}')"
-fi
+kit_hash="$(bash "$script_dir/hash-kit-contract.sh" "$config")"
 printf 'verification_mode=%s\nmanifest_sha256=%s\nkit_sha256=%s\n' "$verification_mode" "$manifest_hash" "$kit_hash" >> "$project_config/.session-kit-validated"
 printf 'kit_mtime=%s\n' "$kit_mtime" >> "$project_config/.session-kit-validated"
 if [ "$verification_mode" = "remote-updated" ]; then

@@ -1,3 +1,14 @@
+## 2.1.23 - 2026-12-27
+
+- Rend la finalisation des Goals annulés idempotente et distincte d'une livraison; les hooks ne réactivent pas un Goal explicitement annulé.
+- Conserve le diagnostic du garde dans les réponses Stop et ne supprime plus un verrou runtime ambigu.
+- Vérifie les obligations du work item courant jusqu'à la clôture, y compris quand son statut de carte est déjà terminé.
+- Résout séparément la racine du kit, du projet et du worktree pour le démarrage, les obligations et les contrôles de push.
+- Ajoute des scénarios Codex et Claude pour annulation, clôture, sélection du work item, reprise et verrous.
+- Refuse une clôture si la CI n’est pas reliée par une preuve au SHA réellement poussé; réconcilie l’annulation sans réactiver le Goal natif.
+- Résout le synchroniseur shared depuis son fichier cible et refuse une archive dont `VERSION` ou `KIT.toml` diffère de la version distante vérifiée.
+- Crée et vérifie le dossier réel de la release shared, conserve l’ancien chemin comme lien de compatibilité, sauvegarde les cibles préexistantes et garde les runtimes locaux dans le projet consommateur. Les chemins relatifs historiques sont résolus depuis le projet.
+
 ## 2.1.22 - 2026-12-20
 
 - Corrige la résolution du chemin physique des scripts de réparation lorsqu'ils sont invoqués via un lien symbolique depuis une installation shared Codex ou Claude.

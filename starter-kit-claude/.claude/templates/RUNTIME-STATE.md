@@ -4,6 +4,7 @@
 
 - Projet: [[A_COMPLETER]]
 - Work item actif: none
+- current_work_item_id: none
 - work_item_mode: quick-fix | feature | audit
 - exhaustive_audit_required: no
 - Dernière mise à jour: [[A_COMPLETER]]
@@ -19,6 +20,8 @@
 - open_checklist_items: 0
 - last_observable_evidence: bootstrap RUNTIME-STATE créé automatiquement
 - ci_status: not-applicable
+- ci_verified_sha: none
+- ci_evidence: none
 - trello_sync_status: disabled
 - attempt_count: 0
 - max_attempts: 2
@@ -44,6 +47,11 @@
 - native_goal_id: none
 - native_goal_evidence: Goal natif à créer par l'orchestrateur au démarrage
 - native_goal_blocked_condition: none
+- goal_cancellation_status: not-required
+- goal_cancellation_authorization: not-required
+- goal_cancellation_evidence: none
+- native_goal_cancel_status: not-required
+- native_goal_cancel_evidence: none
 - goal_delivery_status: not-required
 - goal_delegation_plan: [[A_COMPLETER]]
 - goal_agents_created: none

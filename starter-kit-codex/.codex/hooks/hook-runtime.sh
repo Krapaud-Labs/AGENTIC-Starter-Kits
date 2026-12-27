@@ -2,7 +2,12 @@
 set -euo pipefail
 
 hook_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-project_root="$(git -C "$hook_root/../.." rev-parse --show-toplevel 2>/dev/null || (cd "$hook_root/../.." && pwd))"
+if [ -r "$hook_root/../scripts/resolve-project-root.sh" ]; then
+  source "$hook_root/../scripts/resolve-project-root.sh"
+  project_root="$(kit_resolve_project_root "$hook_root/.." || (cd "$hook_root/../.." && pwd))"
+else
+  project_root="$(git rev-parse --show-toplevel 2>/dev/null || (cd "$hook_root/../.." && pwd))"
+fi
 event_log="$project_root/.codex/runtime-events.log"
 max_log_bytes=1048576
 

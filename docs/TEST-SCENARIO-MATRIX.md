@@ -2,6 +2,23 @@
 
 Cette matrice décrit les comportements attendus des kits Codex et Claude. Elle sépare les contrats vérifiables en CI, les essais dans un projet temporaire et les intégrations réelles. Elle ne prétend pas qu'un scénario a été exécuté : le rapport de CI et les artefacts associés en donnent la preuve.
 
+## Régressions de reprise et de clôture 2.1.23
+
+| Scénario | Résultat attendu | Niveau | Test |
+|---|---|---|---|
+| Goal annulé par demande explicite | État terminal `cancelled`, séparé de la livraison, sans réactivation au démarrage | Sandbox Codex/Claude | `tests/test-cancelled-goal-terminal.sh` |
+| Work item terminé avec obligation `pending` | Le garde refuse la clôture et garde visible la porte ouverte | Sandbox Codex/Claude | `tests/test-obligation-current-work-item.sh`, `scripts/test-executable-gates.sh` |
+| Plusieurs work items actifs avec pointeur valide | Seul l'item désigné par `current_work_item_id` est validé | Sandbox Codex/Claude | `tests/test-obligation-current-work-item.sh` |
+| Worktree différent du dépôt source du kit | Les scripts résolvent le projet où Git exécute le contrôle | Sandbox Git | `tests/test-worktree-root-routing.sh` |
+| Verrou runtime existant ou diagnostic de garde | Le hook Stop préserve le verrou et transmet la cause précise | Sandbox Codex/Claude | `tests/test-stop-preserves-runtime-lock.sh` |
+| Runtime historique à clés répétées | Le garde lit l'état canonique final sans traiter l'historique comme l'état courant | Sandbox Codex/Claude | `tests/test-runtime-legacy-read.sh` |
+| Initialisation répétée ou reprise locale | L'état est normalisé sans écraser les données du projet ni démarrer deux reprises concurrentes | Sandbox Codex/Claude | `tests/test-initialization-recovery-scenarios.sh`, `tests/test-runtime-auto-repair.sh` |
+| Kit déclaré à jour mais snapshot partagé incohérent | La synchronisation ne retourne pas succès sans version physique, cible de lien et dossier de release vérifiés | Sandbox Codex/Claude | `tests/test-sync-installed-snapshot.sh`, `tests/test-sync-shared-release-path.sh` |
+| Archive lue après une vérification distante | `VERSION` et `KIT.toml` embarqués correspondent à la version distante avant toute écriture | Sandbox Codex/Claude | `tests/test-sync-archive-version-match.sh` |
+| Mise à jour shared depuis une version plus ancienne | Le dossier versionné est réel, l’ancien chemin reste compatible, un chemin relatif est résolu et le runtime local reste intact | Sandbox Codex/Claude | `tests/test-sync-shared-release-path.sh` |
+| Script de synchronisation invoqué par lien projet | La racine calculée est celle du kit shared réel, pas le dossier de configuration consommateur | Sandbox Codex/Claude | `tests/test-sync-installed-snapshot.sh`, `tests/test-sync-shared-release-path.sh` |
+| Clôture avec CI non rattachée au commit livré | La finalisation refuse un SHA absent ou différent et exige une preuve CI explicite | Sandbox Codex/Claude | `tests/test-terminal-runtime-canonicalization.sh` |
+
 ## Comment lire la matrice
 
 - **CI** : vérification automatisée sans service externe.
@@ -29,7 +46,7 @@ Cette matrice décrit les comportements attendus des kits Codex et Claude. Elle 
 | Nouvelle version disponible | Sauvegarde sûre, mise à jour atomique et reprise du contexte local | Sandbox | Versions avant/après et diff du kit |
 | Réseau indisponible ou délai dépassé | Fallback local borné, diagnostic causal, aucun verrou permanent | CI + Sandbox | Code de sortie, journal et état du verrou |
 | Deux conversations démarrent ensemble | Sessions séparées; synchronisation protégée contre les collisions | Sandbox | Identifiants de session et résultat des verrous |
-| Runtime absent, incomplet ou contenant des clés dupliquées | Bootstrap/réconciliation récupérable sans boucle auto-bloquante ni perte du Goal | CI + Sandbox | État normalisé et tests de transition |
+| Runtime absent, incomplet ou contenant des clés dupliquées | Bootstrap/réconciliation récupérable sans boucle auto-bloquante ni perte du Goal; une annulation explicite n'est jamais réactivée | CI + Sandbox | État normalisé et `tests/test-cancelled-goal-terminal.sh` |
 | Garde de réponse sur un runtime historique à clés répétées | Lecture de la dernière valeur sans SIGPIPE; état terminal validé ou refus explicite avec diagnostic utile | CI + Sandbox | Tests Codex/Claude avec doublons et valeurs anciennes |
 | Réponse interactive reçue | Réponse conservée jusqu'à résolution; les messages intermédiaires ne l'effacent pas | CI + Sandbox | Identifiant de demande et état après reprise |
 

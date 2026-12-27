@@ -6,7 +6,20 @@ Ce document est la référence synthétique du comportement livré par les kits.
 
 | Élément | État | Preuve |
 |---|---|---|
-| Version actuelle | `2.1.22` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
+| Version actuelle | `2.1.23` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
+
+## Version 2.1.23
+
+- Le garde Stop transmet le diagnostic exact du garde de clôture et conserve tout verrou runtime dont le propriétaire n'est pas confirmé.
+- La clôture relit les obligations du work item courant après l'achèvement de sa carte. Une porte ouverte ou une preuve absente reste bloquante.
+- `current_work_item_id` désigne sans ambiguïté le work item repris, y compris quand plusieurs anciens items sont actifs. La création d'un item met à jour ce pointeur.
+- L'annulation explicitement demandée possède un état terminal local idempotent, distinct de `complete`; aucun statut natif non observé n'est affirmé.
+- La réconciliation conserve une annulation explicitement demandée et ne réactive pas un Goal natif encore indiqué `active`.
+- Une clôture exige `ci_verified_sha` égal au commit livré et une preuve CI non vide; une simple valeur `ci_status: success` ne suffit pas.
+- Le synchroniseur shared résout sa propre cible symbolique et vérifie que `VERSION` et `KIT.toml` dans l’archive correspondent à la version distante avant toute copie.
+- Une mise à jour shared active le dossier réel de release versionné, garde l’ancien chemin comme lien de compatibilité, sauvegarde une cible préexistante et laisse le runtime local dans le dépôt consommateur. Les anciens `kit_home` relatifs sont résolus depuis le projet.
+- Les scripts de garde, de démarrage et de push résolvent le worktree projet indépendamment de la racine d'installation shared.
+- Les scénarios de reprise, annulation, obligations terminées et verrous sont testés dans les kits Codex et Claude.
 
 ## Version 2.1.22
 
