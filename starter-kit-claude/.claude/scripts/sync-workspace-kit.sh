@@ -288,7 +288,7 @@ rm -f "$manifest.bak"
 printf 'validated\n' > "$backup_root/operation.phase"
 bash "$kit_root/scripts/deliver-workspace-update.sh" "$latest"
 printf 'committed\n' > "$backup_root/operation.phase"
+ensure_shared_release_alias
 KIT_PROJECT_ROOT="$project_root" bash "$kit_root/scripts/update-entrypoint-contract.sh"
 KIT_PROJECT_ROOT="$project_root" bash "$kit_root/scripts/validate-entrypoint.sh"
-ensure_shared_release_alias
 printf 'Kit Claude mis à jour : %s -> %s\nSauvegarde : %s\n' "$installed" "$latest" "$backup_root"

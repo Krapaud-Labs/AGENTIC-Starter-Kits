@@ -1,5 +1,5 @@
 # Point d'entrée Codex
-<!-- ENTRYPOINT-CONTRACT: 2.1.23 -->
+<!-- ENTRYPOINT-CONTRACT: 2.1.24 -->
 
 ## Contrat obligatoire de gestion du suivi
 
@@ -37,6 +37,8 @@ Après réception du cahier, demander quel suivi utiliser : `local`, `github` (I
 Après réception du cahier dans le chat, le formaliser dans `.codex/PROJECT-BRIEF.md`, marquer son statut `accepted`, puis lancer l'initialisation et le Skill `project-onboarding`. Pendant cette initialisation, exécuter `bash .codex/scripts/initialize-project-design.sh` et compléter les documents de conception nécessaires avant le premier développement produit. Pour une tâche ultérieure déjà couverte par ces décisions, ne relancer ni l'initialisation ni le dossier complet : réutiliser la conception et noter seulement le delta utile. Une nouvelle porte de conception complète ne s'applique que si le work item change une décision structurante ou demande explicitement une conception dédiée.
 
 ## Après acceptation du cahier
+
+Toute demande explicite de correction ou de modification autorise les éditions réversibles nécessaires dans son périmètre. Ne demande jamais l'avis de l'utilisateur fichier par fichier, après chaque changement ou avant l'étape suivante déjà couverte par la demande. Choisis les détails techniques réversibles, regroupe les changements cohérents, applique les contrôles et poursuis. Sollicite l'utilisateur seulement pour une décision réellement bloquante, une action irréversible ou critique, ou une action externe pour laquelle aucune autorisation n'a déjà été donnée. Les approbations imposées par l'interface native de Codex sont distinctes et ne doivent jamais être contournées.
 
 Lire et appliquer `.codex/policies/CORE-EXECUTION-CONTRACT.md` avant toute orchestration. Construire le registre des obligations, évaluer toutes les portes à chaque transition et interdire toute clôture tant qu une obligation applicable n est pas prouvée.
 

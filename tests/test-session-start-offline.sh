@@ -11,8 +11,14 @@ for kit in codex claude; do
   project="$case_root/project"; config="$project/$config_name"
   for file in session-start-gate.sh hash-kit-contract.sh update-entrypoint-contract.sh check-kit-update.sh git-source-utils.sh lock-utils.sh resolve-project-root.sh; do cp "$source_config/scripts/$file" "$config/scripts/"; done
   cp "$source_config/KIT.toml" "$config/KIT.toml"
-  cp "$repo_root/starter-kit-$kit/$entry_name" "$project/$entry_name"
-  printf 'source = "https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits"\nkit_mode = "shared"\n' > "$project/.workspace.toml"
+  local_version="$(sed -n 's/^kit_version = "\([^"]*\)"/\1/p' "$config/KIT.toml")"
+  shared_home="$case_root/shared-kits"
+  shared_root="$shared_home/$kit/$local_version"
+  mkdir -p "$shared_root/$config_name"
+  cp "$repo_root/starter-kit-$kit/$entry_name" "$shared_root/$entry_name"
+  cp "$config/KIT.toml" "$shared_root/$config_name/KIT.toml"
+  printf 'source = "https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits"\nkit_mode = "shared"\nkit_home = "%s"\n' "$shared_home" > "$project/.workspace.toml"
+  ln -s "$shared_root/$entry_name" "$project/$entry_name"
   git init --quiet "$project"
   cat > "$config/scripts/ensure-tools.sh" <<'STUB'
 #!/usr/bin/env bash
@@ -54,8 +60,13 @@ STUB
   gh_project="$gh_root/project"; gh_config="$gh_project/$config_name"
   for file in session-start-gate.sh hash-kit-contract.sh update-entrypoint-contract.sh check-kit-update.sh git-source-utils.sh lock-utils.sh resolve-project-root.sh ensure-tools.sh validate-agentic-contract.sh; do cp "$config/scripts/$file" "$gh_config/scripts/"; done
   cp "$config/KIT.toml" "$gh_config/KIT.toml"
-  cp "$repo_root/starter-kit-$kit/$entry_name" "$gh_project/$entry_name"
-  printf 'source = "https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits"\nkit_mode = "shared"\n' > "$gh_project/.workspace.toml"
+  gh_shared_home="$gh_root/shared-kits"
+  gh_shared_root="$gh_shared_home/$kit/$local_version"
+  mkdir -p "$gh_shared_root/$config_name"
+  cp "$repo_root/starter-kit-$kit/$entry_name" "$gh_shared_root/$entry_name"
+  cp "$gh_config/KIT.toml" "$gh_shared_root/$config_name/KIT.toml"
+  ln -s "$gh_shared_root/$entry_name" "$gh_project/$entry_name"
+  printf 'source = "https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits"\nkit_mode = "shared"\nkit_home = "%s"\n' "$gh_shared_home" > "$gh_project/.workspace.toml"
   git init --quiet "$gh_project"
   export KIT_TEST_PROJECT="$gh_project" KIT_TEST_CALLS="$gh_root/calls" KIT_TEST_GH_MODE=success
   (cd "$gh_project" && PATH="$case_root/bin:$PATH" bash "$gh_config/scripts/session-start-gate.sh") >"$gh_root/run.out" 2>"$gh_root/run.err"

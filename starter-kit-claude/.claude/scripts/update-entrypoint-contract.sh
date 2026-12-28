@@ -21,23 +21,40 @@ if [ -z "$project_root" ]; then
 fi
 project_root="${project_root:-$kit_root}"
 entry="$project_root/$entry_name"
-active_entry="$kit_root/$entry_name"
 manifest="$project_root/.workspace.toml"
 kit_version="$(sed -n 's/^kit_version = "\([^"]*\)"/\1/p' "$config/KIT.toml")"
 [ -n "$kit_version" ] || { echo "ENTRYPOINT: version KIT.toml absente" >&2; exit 1; }
+kit_mode="$(sed -n 's/^kit_mode = "\(.*\)"/\1/p' "$manifest" 2>/dev/null || true)"
+kit_home="$(sed -n 's/^kit_home = "\(.*\)"/\1/p' "$manifest" 2>/dev/null || true)"
+if [ "$kit_mode" = shared ]; then
+  kit_home="${kit_home:-${AGENTIC_KIT_HOME:-${XDG_DATA_HOME:-$HOME/.local/share}/agentic-starter-kits/kits}}"
+  case "$kit_home" in /*) ;; *) kit_home="$project_root/$kit_home" ;; esac
+  [ -d "$kit_home" ] || { echo "ENTRYPOINT: registre shared absent: $kit_home" >&2; exit 1; }
+  kit_home="$(cd -- "$kit_home" && pwd -P)"
+  shared_root="$kit_home/$kit_name/$kit_version"
+  if [ ! -f "$shared_root/.claude/KIT.toml" ] && [[ "$kit_root" == "$kit_home/$kit_name/"* ]] && [ -f "$kit_root/.claude/KIT.toml" ]; then
+    current_version="$(sed -n 's/^kit_version = "\(.*\)"/\1/p' "$kit_root/.claude/KIT.toml" 2>/dev/null || true)"
+    [ "$current_version" = "$kit_version" ] && shared_root="$kit_root"
+  fi
+  shared_version="$(sed -n 's/^kit_version = "\(.*\)"/\1/p' "$shared_root/.claude/KIT.toml" 2>/dev/null || true)"
+  [ "$shared_version" = "$kit_version" ] || { echo "ENTRYPOINT: release shared $kit_version absente ou incohérente dans $shared_root" >&2; exit 1; }
+  kit_root="$shared_root"
+  config="$shared_root/.claude"
+fi
+active_entry="$kit_root/$entry_name"
 [ -f "$active_entry" ] && [ ! -L "$active_entry" ] || { echo "ENTRYPOINT: point d'entrée actif absent ou symbolique: $active_entry" >&2; exit 1; }
 
 if [ -L "$entry" ]; then
   link_target="$(readlink "$entry")"
   case "$link_target" in /*) ;; *) link_target="$(dirname -- "$entry")/$link_target" ;; esac
-  kit_home="$(sed -n 's/^kit_home = "\(.*\)"/\1/p' "$manifest" 2>/dev/null || true)"
-  kit_home="${kit_home:-${AGENTIC_KIT_HOME:-${XDG_DATA_HOME:-$HOME/.local/share}/agentic-starter-kits/kits}}"
-  case "$kit_home" in /*) ;; *) kit_home="$project_root/$kit_home" ;; esac
-  if [ -d "$kit_home" ]; then kit_home="$(cd -- "$kit_home" && pwd -P)"; fi
   if [ -d "$(dirname -- "$link_target")" ]; then
     link_target="$(cd -- "$(dirname -- "$link_target")" && pwd -P)/$(basename -- "$link_target")"
   fi
   if [ "$link_target" != "$active_entry" ]; then
+    if [ "$kit_mode" != shared ]; then
+      echo "ENTRYPOINT: lien symbolique inattendu hors installation shared; lien préservé: $entry" >&2
+      exit 1
+    fi
     managed_prefix="$kit_home/$kit_name/"
     case "$link_target" in
       "$managed_prefix"*)
@@ -55,6 +72,14 @@ if [ -L "$entry" ]; then
     echo "ENTRYPOINT: lien shared actualisé vers le kit actif $kit_version" >&2
   fi
   entry_target="$active_entry"
+elif [ ! -e "$entry" ]; then
+  if [ "$kit_mode" != shared ]; then
+    echo "ENTRYPOINT: point d'entrée absent hors installation shared: $entry" >&2
+    exit 1
+  fi
+  ln -s "$active_entry" "$entry" || { echo "ENTRYPOINT: création du lien shared impossible: $entry" >&2; exit 1; }
+  entry_target="$active_entry"
+  echo "ENTRYPOINT: point d'entrée absent recréé vers le kit shared $kit_version" >&2
 else
   entry_target="$entry"
 fi
