@@ -20,9 +20,13 @@ for sync in \
   grep -Fq 'rsync -a --delete' "$sync"
 done
 
-if ! grep -Fq 'if [ ! -f "$project_root/AGENTS.md" ]; then' \
+if ! grep -Fq 'KIT_PROJECT_ROOT="$project_root" bash "$kit_root/scripts/update-entrypoint-contract.sh"' \
   "$root/starter-kit-codex/.codex/scripts/sync-workspace-kit.sh"; then
-  echo 'ÉCHEC: AGENTS.md consommateur pourrait être écrasé' >&2
+  echo 'ÉCHEC: la synchronisation ne répare pas le point d’entrée via son garde dédié' >&2
+  exit 1
+fi
+if grep -Fq 'cp "$source_kit/AGENTS.md" "$project_root/AGENTS.md"' "$root/starter-kit-codex/.codex/scripts/sync-workspace-kit.sh"; then
+  echo 'ÉCHEC: la synchronisation copie directement AGENTS.md au lieu de réparer le lien shared' >&2
   exit 1
 fi
 

@@ -4,6 +4,8 @@
 
 Toute demande adressée à l'utilisateur par n'importe quel agent doit être présentée avec l'interface interactive structurée de l'orchestrateur, et non comme un simple paragraphe dans le chat. Cela inclut les questions d'initialisation, décisions métier, choix d'outil, accès, blocages, validations, informations manquantes et demandes de reprise. Chaque demande possède un identifiant stable, une réponse obligatoire, deux ou trois choix explicites dont un choix recommandé lorsque c'est pertinent, un libellé et une option de réponse personnalisée.
 
+Cette interface est réservée aux décisions qui appartiennent réellement à l'utilisateur. Elle ne sert pas à demander son avis sur chaque fichier, chaque édition, un détail technique réversible, un résultat de lint ou l'étape suivante déjà couverte par sa demande. Le Coordinateur et les spécialistes effectuent eux-mêmes les contrôles techniques et les revues prévues. Le mot « validation » désigne ici une décision explicitement réservée au propriétaire du projet, et non une approbation manuelle de chaque changement.
+
 L'orchestrateur doit appeler son API d'interaction native lorsque celle-ci est disponible. L'interface doit empêcher la poursuite avant la réponse ou permettre une réponse personnalisée clairement associée à la demande. Aucun agent ne doit demander une décision dans un message libre, une phrase isolée ou une instruction qui oblige l'utilisateur à répondre « continue ». Le Coordinateur ne doit pas lancer l'onboarding, écrire les décisions, débloquer une porte ou clôturer un work item avant la réception de la réponse.
 
 ## Persistance et reprise

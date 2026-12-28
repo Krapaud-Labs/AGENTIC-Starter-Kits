@@ -2,11 +2,31 @@
 set -euo pipefail
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 kit_root="$(cd -- "$script_dir/../.." && pwd -P)"
-if [ -n "${KIT_PROJECT_ROOT:-}" ]; then root="$KIT_PROJECT_ROOT"; elif root="$(git -C "$PWD" rev-parse --show-toplevel 2>/dev/null)" && [ -f "$root/AGENTS.md" ]; then :; else root="$kit_root"; fi
+if [ -n "${KIT_PROJECT_ROOT:-}" ]; then
+  root="$KIT_PROJECT_ROOT"
+else
+  root="$kit_root"
+fi
 entry="$root/AGENTS.md"
 [ -f "$entry" ] || { echo "ENTRYPOINT: AGENTS.md absent" >&2; exit 1; }
 kit_version="$(sed -n 's/^kit_version = "\(.*\)"/\1/p' "$script_dir/../KIT.toml")"
 [ -n "$kit_version" ] || { echo "ENTRYPOINT: version KIT.toml absente" >&2; exit 1; }
+kit_mode="$(sed -n 's/^kit_mode = "\(.*\)"/\1/p' "$root/.workspace.toml" 2>/dev/null || true)"
+if [ "$kit_mode" = shared ]; then
+  kit_home="$(sed -n 's/^kit_home = "\(.*\)"/\1/p' "$root/.workspace.toml" 2>/dev/null || true)"
+  kit_home="${kit_home:-${AGENTIC_KIT_HOME:-${XDG_DATA_HOME:-$HOME/.local/share}/agentic-starter-kits/kits}}"
+  case "$kit_home" in /*) ;; *) kit_home="$root/$kit_home" ;; esac
+  [ -d "$kit_home" ] || { echo "ENTRYPOINT: registre shared absent: $kit_home" >&2; exit 1; }
+  kit_home="$(cd -- "$kit_home" && pwd -P)"
+  shared_root="$kit_home/codex/$kit_version"
+  if [ ! -f "$shared_root/.codex/KIT.toml" ] && [[ "$kit_root" == "$kit_home/codex/"* ]] && [ -f "$kit_root/.codex/KIT.toml" ]; then
+    current_version="$(sed -n 's/^kit_version = "\(.*\)"/\1/p' "$kit_root/.codex/KIT.toml" 2>/dev/null || true)"
+    [ "$current_version" = "$kit_version" ] && shared_root="$kit_root"
+  fi
+  shared_version="$(sed -n 's/^kit_version = "\(.*\)"/\1/p' "$shared_root/.codex/KIT.toml" 2>/dev/null || true)"
+  [ "$shared_version" = "$kit_version" ] || { echo "ENTRYPOINT: release shared $kit_version absente ou incohérente dans $shared_root" >&2; exit 1; }
+  kit_root="$shared_root"
+fi
 if [ -L "$entry" ]; then
   link_target="$(readlink "$entry")"
   case "$link_target" in /*) ;; *) link_target="$(dirname -- "$entry")/$link_target" ;; esac

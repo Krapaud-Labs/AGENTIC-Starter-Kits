@@ -56,6 +56,54 @@ for kit in codex claude; do
   }
   KIT_PROJECT_ROOT="$linked_script_project" bash "$active/$hidden/scripts/validate-entrypoint.sh" >/dev/null
 
+  copied_script_project="$tmp/$kit/project-with-copied-repair-scripts"
+  mkdir -p "$copied_script_project/$hidden/scripts"
+  printf 'orchestrator = "%s"\nkit_mode = "shared"\nkit_home = "%s"\n' "$kit" "$kit_home" > "$copied_script_project/.workspace.toml"
+  ln -s "$active/$hidden/KIT.toml" "$copied_script_project/$hidden/KIT.toml"
+  cp "$source_config/scripts/update-entrypoint-contract.sh" "$copied_script_project/$hidden/scripts/"
+  cp "$source_config/scripts/validate-entrypoint.sh" "$copied_script_project/$hidden/scripts/"
+  ln -s "$old/$entry_name" "$copied_script_project/$entry_name"
+  KIT_PROJECT_ROOT="$copied_script_project" bash "$copied_script_project/$hidden/scripts/update-entrypoint-contract.sh" >/dev/null
+  [ "$(readlink "$copied_script_project/$entry_name")" = "$active/$entry_name" ] || {
+    echo "FAIL: $kit copied repair script did not resolve the shared release from .workspace.toml" >&2; exit 1;
+  }
+  KIT_PROJECT_ROOT="$copied_script_project" bash "$copied_script_project/$hidden/scripts/validate-entrypoint.sh" >/dev/null
+
+  missing_entry_project="$tmp/$kit/project-with-missing-entrypoint"
+  mkdir -p "$missing_entry_project/$hidden/scripts"
+  printf 'orchestrator = "%s"\nkit_mode = "shared"\nkit_home = "%s"\n' "$kit" "$kit_home" > "$missing_entry_project/.workspace.toml"
+  ln -s "$active/$hidden/KIT.toml" "$missing_entry_project/$hidden/KIT.toml"
+  cp "$source_config/scripts/update-entrypoint-contract.sh" "$missing_entry_project/$hidden/scripts/"
+  cp "$source_config/scripts/validate-entrypoint.sh" "$missing_entry_project/$hidden/scripts/"
+  KIT_PROJECT_ROOT="$missing_entry_project" bash "$missing_entry_project/$hidden/scripts/update-entrypoint-contract.sh" >/dev/null
+  [ -L "$missing_entry_project/$entry_name" ] && [ "$(readlink "$missing_entry_project/$entry_name")" = "$active/$entry_name" ] || {
+    echo "FAIL: $kit did not recreate a missing shared entrypoint as the managed symlink" >&2; exit 1;
+  }
+  KIT_PROJECT_ROOT="$missing_entry_project" bash "$missing_entry_project/$hidden/scripts/validate-entrypoint.sh" >/dev/null
+
+  git_project_with_missing_entry="$tmp/$kit/git-project-with-missing-entrypoint"
+  mkdir -p "$git_project_with_missing_entry/$hidden/scripts"
+  cp "$source_config/scripts/validate-entrypoint.sh" "$git_project_with_missing_entry/$hidden/scripts/"
+  git -C "$git_project_with_missing_entry" init --quiet
+  if (cd "$git_project_with_missing_entry" && bash "$git_project_with_missing_entry/$hidden/scripts/validate-entrypoint.sh") >/dev/null 2>&1; then
+    echo "FAIL: $kit validator fell back to the kit root when the Git project entrypoint was missing" >&2
+    exit 1
+  fi
+
+  non_shared_project="$tmp/$kit/project-with-unexpected-nonshared-link"
+  non_shared_target="$tmp/$kit/nonshared-target/$entry_name"
+  mkdir -p "$non_shared_project/$hidden" "$(dirname -- "$non_shared_target")"
+  cp "$source_kit/$entry_name" "$non_shared_target"
+  ln -s "$non_shared_target" "$non_shared_project/$entry_name"
+  if KIT_PROJECT_ROOT="$non_shared_project" bash "$active/$hidden/scripts/update-entrypoint-contract.sh" >"$tmp/$kit-nonshared.out" 2>"$tmp/$kit-nonshared.err"; then
+    echo "FAIL: $kit repaired an unexpected symlink outside shared mode" >&2
+    exit 1
+  fi
+  grep -Fq 'lien symbolique inattendu hors installation shared; lien préservé' "$tmp/$kit-nonshared.err"
+  [ "$(readlink "$non_shared_project/$entry_name")" = "$non_shared_target" ] || {
+    echo "FAIL: $kit changed the non-shared symlink after rejecting it" >&2; exit 1;
+  }
+
   regular_project="$tmp/$kit/regular-project"
   mkdir -p "$regular_project/$hidden"
   cp "$source_kit/$entry_name" "$regular_project/$entry_name"

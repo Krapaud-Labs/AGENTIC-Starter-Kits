@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
+release_version="$(tr -d '[:space:]' < "$root/VERSION")"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 mkdir -p "$tmp/bin" "$tmp/tmp" "$tmp/archive/AGENTIC-Starter-Kits-main"
-printf '2.1.23\n' > "$tmp/archive/AGENTIC-Starter-Kits-main/VERSION"
+printf '%s\n' "$release_version" > "$tmp/archive/AGENTIC-Starter-Kits-main/VERSION"
 for kit in codex claude; do
   if [ "$kit" = codex ]; then hidden=.codex; entry=AGENTS.md; else hidden=.claude; entry=CLAUDE.md; fi
   cp -R "$root/starter-kit-$kit" "$tmp/archive/AGENTIC-Starter-Kits-main/starter-kit-$kit"
@@ -18,7 +19,7 @@ tar -czf "$tmp/release.tar.gz" -C "$tmp/archive" AGENTIC-Starter-Kits-main
 cat > "$tmp/bin/curl" <<'CURL'
 #!/usr/bin/env bash
 if [[ "$*" == *raw.githubusercontent.com/Krapaud-Labs/AGENTIC-Starter-Kits/main/VERSION* ]]; then
-  printf '2.1.23\n'
+  printf '%s\n' "$release_version"
   exit 0
 fi
 if [[ "$*" == *archive/refs/heads/main.tar.gz* ]]; then
@@ -28,13 +29,14 @@ fi
 exit 22
 CURL
 chmod +x "$tmp/bin/curl"
+export release_version
 for kit in codex claude; do
   if [ "$kit" = codex ]; then hidden=.codex; entry=AGENTS.md; else hidden=.claude; entry=CLAUDE.md; fi
   kit_home="$tmp/$kit/kits"
   kit_root="$kit_home/$kit/2.1.20"
   project="$tmp/$kit/project"
-  mkdir -p "$kit_home/$kit/2.1.23"
-  printf 'preserve existing release data\n' > "$kit_home/$kit/2.1.23/KEEP-ME"
+  mkdir -p "$kit_home/$kit/$release_version"
+  printf 'preserve existing release data\n' > "$kit_home/$kit/$release_version/KEEP-ME"
   mkdir -p "$kit_root/$hidden/scripts" "$project/$hidden/scripts"
   cp "$root/starter-kit-$kit/$hidden/scripts/sync-workspace-kit.sh" "$root/starter-kit-$kit/$hidden/scripts/lock-utils.sh" "$kit_root/$hidden/scripts/"
   cat > "$kit_root/$hidden/scripts/git-source-utils.sh" <<'GIT'
@@ -56,17 +58,17 @@ GIT
   printf '%s\n' '- execution_status: running' '- goal_status: active' > "$project/$hidden/RUNTIME-STATE.md"
   git -C "$project" init --quiet
   if ! (cd "$project" && PATH="$tmp/bin:$PATH" TMPDIR="$tmp/tmp" KIT_PROJECT_ROOT="$project" KIT_TEST_ARCHIVE="$tmp/release.tar.gz" bash "$project/$hidden/scripts/sync-workspace-kit.sh") >"$tmp/$kit.out" 2>"$tmp/$kit.err"; then cat "$tmp/$kit.out" "$tmp/$kit.err" >&2; exit 1; fi
-  release="$kit_home/$kit/2.1.23"
+  release="$kit_home/$kit/$release_version"
   if [ ! -d "$release" ] || [ -L "$release" ]; then cat "$tmp/$kit.out" "$tmp/$kit.err" >&2; exit 1; fi
   [ -L "$kit_root" ]
   [ "$(cd "$release" && pwd -P)" = "$(cd "$kit_root" && pwd -P)" ]
-  if ! grep -qx 'kit_version = "2.1.23"' "$kit_root/$hidden/KIT.toml"; then cat "$kit_root/$hidden/KIT.toml" >&2; exit 1; fi
+  if ! grep -qx "kit_version = \"$release_version\"" "$kit_root/$hidden/KIT.toml"; then cat "$kit_root/$hidden/KIT.toml" >&2; exit 1; fi
   grep -Fq 'KIT_SYNC_RELEASE: release' "$tmp/$kit.err"
-  [ -f "$kit_home/$kit/backups/release-2.1.23-"*/KEEP-ME ]
+  [ -f "$kit_home/$kit/backups/release-$release_version-"*/KEEP-ME ]
   grep -Fq 'Kit ' "$tmp/$kit.out"
   grep -qx -- '- execution_status: running' "$project/$hidden/RUNTIME-STATE.md"
   [ ! -e "$kit_root/$hidden/RUNTIME-STATE.md" ]
   if ! (cd "$project" && PATH="$tmp/bin:$PATH" TMPDIR="$tmp/tmp" KIT_PROJECT_ROOT="$project" KIT_TEST_ARCHIVE="$tmp/release.tar.gz" bash "$project/$hidden/scripts/sync-workspace-kit.sh") >"$tmp/$kit-second.out" 2>"$tmp/$kit-second.err"; then cat "$tmp/$kit-second.out" "$tmp/$kit-second.err" >&2; exit 1; fi
-  if ! grep -Fq 'déjà à jour et vérifié : 2.1.23' "$tmp/$kit-second.out"; then cat "$tmp/$kit-second.out" "$tmp/$kit-second.err" >&2; exit 1; fi
+  if ! grep -Fq "déjà à jour et vérifié : $release_version" "$tmp/$kit-second.out"; then cat "$tmp/$kit-second.out" "$tmp/$kit-second.err" >&2; exit 1; fi
 done
 echo 'PASS: Codex and Claude create and verify the versioned shared release path after updating an older installation.'
