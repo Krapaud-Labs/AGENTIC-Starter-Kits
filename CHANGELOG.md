@@ -1,3 +1,13 @@
+## Unreleased
+
+- Clarifie l'autorisation continue des éditions réversibles demandées et réserve les questions utilisateur aux décisions réellement humaines, sans prétendre contourner les permissions natives de Codex ou Claude Code.
+- Répare les points d'entrée shared absents et résout la release active depuis `.workspace.toml` même si le script de réparation a été copié dans le projet; le validateur suit la même résolution pour Codex et Claude.
+- Active la release versionnée avant de réparer et valider le point d'entrée pendant la synchronisation, tout en conservant le rollback transactionnel en cas d'échec.
+
+## 2.1.24 - 2026-12-28
+
+- Corrige le démarrage shared quand le script de réparation est copié dans le projet et que le point d'entrée est absent ou symbolique; résout la release depuis `.workspace.toml`, restaure uniquement les liens gérés et ajoute une régression Codex/Claude.
+
 ## 2.1.23 - 2026-12-27
 
 - Rend la finalisation des Goals annulés idempotente et distincte d'une livraison; les hooks ne réactivent pas un Goal explicitement annulé.

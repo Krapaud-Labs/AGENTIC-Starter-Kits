@@ -6,7 +6,13 @@ Ce document est la référence synthétique du comportement livré par les kits.
 
 | Élément | État | Preuve |
 |---|---|---|
-| Version actuelle | `2.1.23` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
+| Version actuelle | `2.1.24` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
+
+## Version 2.1.24
+
+- Le démarrage shared retrouve la release réellement installée depuis `.workspace.toml`, même quand le réparateur est copié sous `.codex` ou `.claude`.
+- Un point d'entrée shared absent est recréé; un lien géré vers une ancienne release est réaligné. Les liens externes au registre restent intacts et produisent un diagnostic.
+- Les tests isolés reproduisent ces cas pour Codex et Claude, y compris le démarrage depuis un projet dont le kit est partagé.
 
 ## Version 2.1.23
 
@@ -396,6 +402,8 @@ Le garde de démarrage limite la synchronisation à 30 secondes par défaut avec
 - `AGENTS.md` ou `CLAUDE.md` est installé et contrôlé par version.
 - Le contrat agentic vérifie les politiques, le runtime et les garde-fous exécutables.
 - `.gitignore` est préparé avant les autres mutations de l'installation.
+- Le démarrage résout la release active depuis `.workspace.toml`, même avec un script copié, et recrée un point d'entrée shared manquant avant la validation.
+- La synchronisation active la release versionnée avant la réparation du point d'entrée; un échec ultérieur déclenche le rollback déjà prévu.
 - Les outils sont recherchés dans plusieurs emplacements avant toute conclusion d'indisponibilité.
 - Les outils gratuits manquants peuvent être installés provisoirement pour les validations.
 - L'initialisation demande la revue des hooks avant tout travail produit.
@@ -411,6 +419,7 @@ Le garde de démarrage limite la synchronisation à 30 secondes par défaut avec
 - Le Coordinateur ne remplace pas un spécialiste disponible.
 - Les états `running`, `waiting-ci`, `blocked`, `needs-review` et `complete` sont contrôlés avant réponse.
 - Une clôture reste interdite tant que la prochaine action, les preuves, la checklist et la livraison ne sont pas vérifiées.
+- Une demande de modification autorise les éditions réversibles nécessaires dans son périmètre; l'utilisateur n'est pas sollicité à chaque fichier ou étape. Les questions interactives sont réservées aux décisions réellement humaines, et les approbations natives de la plateforme restent hors du contrôle du kit.
 
 ## Hooks de cycle de vie
 

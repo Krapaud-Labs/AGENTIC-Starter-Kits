@@ -272,9 +272,6 @@ if [ "$archive_version" != "$latest" ] || [ "$archive_kit_version" != "$latest" 
 fi
 rsync -a --delete --exclude 'backups/' --exclude 'PROJECT-BRIEF.md' --exclude 'project-profile.toml' --exclude 'project-inventory.md' --exclude 'RUNTIME-STATE.md' --exclude 'decisions/' --exclude 'work-items/' --exclude 'reports/' --exclude 'metrics/' --exclude 'evaluations/' "$source_kit/.codex/" "$kit_root/"
 printf 'applied\n' > "$backup_root/operation.phase"
-if [ ! -f "$project_root/AGENTS.md" ]; then
-  cp "$source_kit/AGENTS.md" "$project_root/AGENTS.md"
-fi
 [ -x "$kit_root/scripts/validate-entrypoint.sh" ] || chmod +x "$kit_root/scripts/validate-entrypoint.sh"
 for required_file in KIT.toml hooks.json scripts/git-source-utils.sh scripts/update-entrypoint-contract.sh scripts/validate-entrypoint.sh scripts/validate-agentic-contract.sh scripts/verify-billing-mode.sh scripts/validate-documentation.sh scripts/hash-kit-contract.sh; do
   [ -e "$kit_root/$required_file" ] || { echo "Fichier obligatoire absent après synchronisation: .codex/$required_file" >&2; exit 1; }
@@ -301,7 +298,7 @@ installed_kit="$(sed -n 's/^kit_version = \"\(.*\)\"/\1/p' "$kit_root/KIT.toml")
 printf 'validated\n' > "$backup_root/operation.phase"
 bash "$kit_root/scripts/deliver-workspace-update.sh" "$latest"
 printf 'committed\n' > "$backup_root/operation.phase"
+ensure_shared_release_alias
 KIT_PROJECT_ROOT="$project_root" bash "$kit_root/scripts/update-entrypoint-contract.sh"
 KIT_PROJECT_ROOT="$project_root" bash "$kit_root/scripts/validate-entrypoint.sh"
-ensure_shared_release_alias
 printf 'Kit Codex mis à jour : %s -> %s\nSauvegarde : %s\n' "$installed" "$latest" "$backup_root"

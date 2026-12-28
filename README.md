@@ -2,9 +2,9 @@
 
 Kit partagé d'orchestration pour Codex et Claude Code. Il transforme une demande en processus de travail traçable, avec cahier des charges, conception, agents spécialisés, tests, GitFlow, contrôles de livraison et reprise autonome.
 
-Version actuelle **2.1.23**. Les points d'entrée Codex et Claude sont alignés sur cette version.
+Version actuelle **2.1.24**. Les points d'entrée Codex et Claude sont alignés sur cette version.
 
-[![Version](https://img.shields.io/badge/version-2.1.23-blue.svg)](VERSION)
+[![Version](https://img.shields.io/badge/version-2.1.24-blue.svg)](VERSION)
 
 La branche `dev` peut être alimentée automatiquement par les agents autorisés. La promotion vers `main` reste soumise à une demande humaine explicite.
 
@@ -29,6 +29,7 @@ La branche `dev` peut être alimentée automatiquement par les agents autorisés
 - Un échec du contrôle navigateur déclenche un diagnostic de la capacité exposée, de la session et de l'onglet. La réparation est bornée et le fallback respecte la preuve attendue.
 - Les verrous de démarrage et de synchronisation sont libérés par leur propriétaire, récupérés s'ils sont périmés et conservés s'ils sont actifs ou ambigus; la synchronisation reste bornée et diagnostiquée.
 - Les scripts d’entrée symboliques résolvent leur cible dans le registre partagé avant de contrôler le point d'entrée du projet.
+- Au démarrage, le kit retrouve la release shared depuis `.workspace.toml`, y compris si un ancien projet contient encore une copie du script; un point d’entrée partagé absent est recréé avant les contrôles Git.
 - La CI exécute la suite complète des tests shell des deux kits, pas seulement une sélection fixe.
 
 Le détail des fonctionnalités et des tests est disponible dans [docs/IMPLEMENTED-FEATURES.md](docs/IMPLEMENTED-FEATURES.md).
@@ -113,6 +114,8 @@ Un navigateur vierge ne doit pas être créé lorsqu'une session existante est c
 Une demande comme « fais tout », « termine », « corrige » ou « livre » autorise les étapes réversibles nécessaires jusqu'à la livraison vers `dev` : correction, tests, documentation, branche, commit, push, PR, CI, fusion et synchronisation de `dev`.
 
 Une demande humaine reste nécessaire pour la promotion ou la fusion vers `main`, un secret ou un accès manquant, une dépense ou un service payant, une action destructive, une décision métier, juridique ou réglementaire non déductible, ou une action de production sensible non autorisée.
+
+Une demande de correction ou de modification vaut autorisation continue pour les éditions réversibles nécessaires dans le périmètre. Les agents ne demandent pas d'approbation à chaque fichier ou changement : ils choisissent les détails techniques réversibles, regroupent les modifications, effectuent leurs contrôles et poursuivent. Ils sollicitent l'utilisateur uniquement pour une décision réellement bloquante, une action irréversible ou critique, ou une action externe qui n'a pas déjà été autorisée. Les demandes d'approbation natives de Codex ou Claude Code restent soumises à l'interface de la plateforme et ne peuvent pas être supprimées par le kit.
 
 Le kit ne simule jamais une preuve et ne prétend pas garantir la sécurité de production à lui seul.
 

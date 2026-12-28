@@ -24,6 +24,14 @@ Pour chaque obligation applicable :
 
 Un message, un commit, une PR, une fusion, une CI, un audit partiel ou une synchronisation sont des checkpoints, jamais une clôture automatique. L agent ne demande pas « Continue » pour une action réversible déjà couverte par le work item.
 
+## Autorisation continue des modifications ordinaires
+
+Une demande explicite de corriger, modifier, implémenter, documenter ou livrer autorise le Coordinateur et les spécialistes assignés à effectuer toutes les éditions réversibles nécessaires dans le périmètre demandé. Cette autorisation couvre les fichiers de code, tests, configuration et documentation concernés, ainsi que les contrôles locaux directement nécessaires.
+
+Il est interdit de demander une approbation fichier par fichier, après chaque édition, entre deux étapes du même work item ou pour choisir un détail technique réversible. L'agent choisit une solution cohérente, applique les changements liés en lot, les relit et poursuit. Un aperçu, un diff, un checkpoint ou une validation technique ne sont pas une demande de décision utilisateur.
+
+Une question utilisateur n'est permise que si une décision réellement nécessaire ne peut pas être déduite du cahier, des règles du projet ou d'un choix sûr et réversible, ou si l'action exige un secret, une dépense, une autorisation externe absente, une opération irréversible, une modification sensible de production ou une décision critique métier, juridique ou réglementaire. Les validations de code, de design ou de qualité sont réalisées par les contrôles et les agents compétents; elles ne sont pas renvoyées à l'utilisateur à chaque modification. Les approbations imposées par l'interface native de l'orchestrateur restent distinctes et ne peuvent pas être contournées par le kit.
+
 ## Portes obligatoires
 
 Les portes suivantes sont évaluées à chaque transition :
