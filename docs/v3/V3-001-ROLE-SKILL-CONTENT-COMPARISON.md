@@ -1,4 +1,4 @@
-# V3-001 — Comparaison de contenu des rôles et skills
+# V3-001  :  Comparaison de contenu des rôles et skills
 
 ## Baseline et méthode
 
