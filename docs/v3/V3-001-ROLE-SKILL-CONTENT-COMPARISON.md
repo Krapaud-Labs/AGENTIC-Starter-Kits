@@ -37,7 +37,7 @@ La vérification sémantique doit extraire et comparer pour chaque rôle : missi
 ## Conclusion V3-001
 
 - Parité des identifiants : vérifiée pour agents et skills.
-- Contrat global des spécialistes : contenu identique.
+- Contrat global des spécialistes : valeurs TOML identiques hors commentaires; les deux fichiers ne sont pas identiques octet pour octet.
 - Skills : similarité textuelle mesurée, écarts spécifiques non encore qualifiés.
 - Définitions d’agents : correspondance sémantique champ par champ non terminée.
 - Parité de comportement natif : non prouvée.
