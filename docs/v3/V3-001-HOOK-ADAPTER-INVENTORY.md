@@ -1,4 +1,4 @@
-# V3-001 — Inventaire initial des adaptateurs de hooks
+# V3-001  :  Inventaire initial des adaptateurs de hooks
 
 ## Référence
 
