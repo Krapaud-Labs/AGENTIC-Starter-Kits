@@ -230,6 +230,23 @@ class Core:
             raise ContractError("INVALID_PLAN", "dependency refers to an unknown action")
         if any(action["action_id"] in action["depends_on"] for action in plan):
             raise ContractError("INVALID_PLAN", "an action cannot depend on itself")
+        graph = {action["action_id"]: action["depends_on"] for action in plan}
+        visiting = set()
+        visited = set()
+
+        def visit(action_id: str) -> None:
+            if action_id in visiting:
+                raise ContractError("INVALID_PLAN", "plan dependencies must be acyclic")
+            if action_id in visited:
+                return
+            visiting.add(action_id)
+            for dependency in graph[action_id]:
+                visit(dependency)
+            visiting.remove(action_id)
+            visited.add(action_id)
+
+        for action_id in graph:
+            visit(action_id)
         return self._mutate(row, request, "planned", plan)
 
     def _next(self, row: sqlite3.Row) -> dict[str, Any]:

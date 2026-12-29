@@ -1,0 +1,79 @@
+import tempfile
+import unittest
+from pathlib import Path
+from agentic_core import Core
+
+def req(command, payload, key, conversation="c1"):
+    return {"schema_version": 1, "request_id": "r-" + key,
+            "idempotency_key": key,
+            "scope": {"project_id": "p1", "conversation_id": conversation},
+            "command": command, "payload": payload}
+
+class CoreTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.db = str(Path(self.temp.name) / "state.sqlite")
+        self.core = Core(self.db)
+
+    def tearDown(self):
+        self.core.close()
+        self.temp.cleanup()
+
+    def start_plan(self, actions=None):
+        self.assertTrue(self.core.handle(req("start", {"work_item_id":"w1","objective":"test"}, "s"))["ok"])
+        return self.core.handle(req("plan", {"work_item_id":"w1","expected_revision":1,
+            "actions": actions or [{"action_id":"a1","title":"first"}]}, "p"))
+
+    def test_lifecycle_and_completion_gate(self):
+        planned=self.start_plan()
+        self.assertTrue(planned["ok"])
+        nxt=self.core.handle(req("next", {"work_item_id":"w1"}, "n"))
+        self.assertEqual(nxt["result"]["next_action"]["action_id"], "a1")
+        denied=self.core.handle(req("complete", {"work_item_id":"w1","expected_revision":2}, "c0"))
+        self.assertEqual(denied["error"]["code"], "OBLIGATIONS_OPEN")
+        verified=self.core.handle(req("verify", {"work_item_id":"w1","expected_revision":2,
+            "action_id":"a1","outcome":"pass","evidence_refs":["test:unit"]}, "v"))
+        self.assertTrue(verified["ok"])
+        done=self.core.handle(req("complete", {"work_item_id":"w1","expected_revision":3}, "c1"))
+        self.assertEqual(done["result"]["status"], "complete")
+
+    def test_idempotent_replay_and_conflicting_reuse(self):
+        same=req("start", {"work_item_id":"w1","objective":"same"}, "same")
+        first=self.core.handle(same)
+        self.assertEqual(self.core.handle(same), first)
+        other=self.core.handle(req("start", {"work_item_id":"w2","objective":"different"}, "same"))
+        self.assertEqual(other["error"]["code"], "IDEMPOTENCY_CONFLICT")
+        self.assertEqual(self.core.event_count("w1"), 1)
+
+    def test_scope_and_revision_are_enforced(self):
+        self.core.handle(req("start", {"work_item_id":"w1","objective":"test"}, "s"))
+        hidden=self.core.handle(req("resume", {"work_item_id":"w1"}, "read", "c2"))
+        self.assertEqual(hidden["error"]["code"], "SCOPE_MISMATCH")
+        stale=self.core.handle(req("plan", {"work_item_id":"w1","expected_revision":0,
+            "actions":[{"action_id":"a","title":"a"}]}, "stale"))
+        self.assertEqual(stale["error"]["code"], "STALE_REVISION")
+
+    def test_dependency_cycle_is_rejected_without_state_change(self):
+        self.core.handle(req("start", {"work_item_id":"w1","objective":"cycle"}, "s"))
+        actions=[{"action_id":"a","title":"A","depends_on":["b"]},
+                 {"action_id":"b","title":"B","depends_on":["a"]}]
+        result=self.core.handle(req("plan", {"work_item_id":"w1","expected_revision":1,"actions":actions}, "cycle"))
+        self.assertEqual(result["error"]["code"], "INVALID_PLAN")
+        view=self.core.handle(req("resume", {"work_item_id":"w1"}, "read"))
+        self.assertEqual(view["result"]["revision"], 1)
+
+    def test_database_survives_reopen(self):
+        self.start_plan()
+        self.core.close()
+        self.core=Core(self.db)
+        view=self.core.handle(req("resume", {"work_item_id":"w1"}, "resume"))
+        self.assertEqual(view["result"]["revision"], 2)
+
+    def test_invalid_version_and_command_are_explicit(self):
+        invalid=self.core.handle({"schema_version":7})
+        self.assertEqual(invalid["error"]["code"], "UNSUPPORTED_SCHEMA")
+        unknown=self.core.handle(req("destroy", {}, "unknown"))
+        self.assertEqual(unknown["error"]["code"], "UNKNOWN_COMMAND")
+
+if __name__ == "__main__":
+    unittest.main()
