@@ -14,7 +14,7 @@ Cette baseline mesure les contrats et scripts locaux existants du kit V2. Elle n
 | Bash | GNU Bash 3.2.57 Apple |
 | Python | 3.9.6 |
 | Fichiers suivis | 626 |
-| Octets des fichiers suivis | 2 001 569 (hors `.git`, caches et temporaires) |
+| Octets des fichiers suivis | 2 001 569, hors `.git`, caches et temporaires |
 
 ## Suites complètes
 
@@ -26,7 +26,7 @@ Commande :
 bash scripts/run-shell-contract-suite.sh
 ```
 
-Collecte chronométrée avec l'horloge monotone Python autour du processus enfant.
+Collecte chronométrée avec `time.perf_counter()` autour de `subprocess.run()`. Le code ci-dessous décrit explicitement la portée de chaque mesure.
 
 | Mesure | Résultat |
 |---|---:|
@@ -34,11 +34,13 @@ Collecte chronométrée avec l'horloge monotone Python autour du processus enfan
 | Échecs | 0 |
 | Code de sortie du runner | 0 |
 | Temps écoulé | 57,237 s |
-| CPU utilisateur des processus enfants | 13,970 s |
-| CPU système des processus enfants | 18,678 s |
-| Valeur `ru_maxrss` des enfants rapportée par macOS | 74 678 272 octets |
+| CPU utilisateur cumulé des enfants terminés | 13,970 s |
+| CPU système cumulé des enfants terminés | 18,678 s |
+| `ru_maxrss` fourni par macOS pour les enfants terminés | 74 678 272 octets |
 
-Sortie finale observée : `Contrats shell exécutés: 74; échecs: 0`.
+Collecteur : Python 3.9 `resource.getrusage(resource.RUSAGE_CHILDREN)` après la fin du runner. Les durées CPU sont les compteurs cumulés rapportés pour les processus enfants terminés. `ru_maxrss` est le maximum de mémoire résidente rapporté par l'OS pour cette portée, pas une somme du processus-arbre ni la consommation de toute l'extension ou du Mac. Les mesures CPU/RSS ne sont pas ventilées par scénario.
+
+Sortie finale du runner : `Contrats shell exécutés: 74; échecs: 0`.
 
 ### Tests Python
 
@@ -53,12 +55,12 @@ python3 -m unittest discover -s tests -p 'test_*.py'
 | Tests | 59 |
 | Résultat | OK |
 | Code de sortie | 0 |
-| Temps du runner unittest | 1,036 s |
-| Temps écoulé mesuré par Python | 1,118 s |
+| Temps du runner unittest observé dans cette exécution | 0,722 s |
+| Temps écoulé mesuré par Python | 0,751 s |
 
 ## Scénarios minimums rejoués
 
-Chaque commande a été exécutée dans le clone propre épinglé à la révision indiquée. Mesures d'horloge monotone du processus de test. Classe de preuve pour toutes les lignes : `LOCAL_FIXTURE`.
+Les neuf commandes ciblées ont été relancées individuellement sur le clone propre épinglé à la révision indiquée. Mesures d'horloge monotone autour du processus enfant. Classe de preuve pour chaque résultat : `LOCAL_FIXTURE`.
 
 | ID | Commande | Code | Temps écoulé |
 |---|---|---:|---:|
@@ -72,32 +74,41 @@ Chaque commande a été exécutée dans le clone propre épinglé à la révisio
 | B-03 | `bash tests/test-stop-preserves-runtime-lock.sh` | 0 | 0,134 s |
 | B-03 | `bash tests/test-hook-recovery-scenarios.sh` | 0 | 0,032 s |
 
-Résultat des commandes ciblées : 9/9 code 0. Le code de sortie prouve que les scripts se sont terminés sans erreur; les assertions précises et les limites sont décrites dans la correspondance V3-001. En particulier, B-03 ne démontre pas à lui seul que plusieurs appels Stop avec toutes les preuves complètes ne déclenchent aucune action superflue.
+Résultat : 9/9 codes 0. Le code de sortie prouve que les scripts se sont terminés sans erreur; les assertions précises et les limites sont décrites dans la correspondance V3-001. B-03 ne démontre pas à lui seul que plusieurs appels Stop avec toutes les preuves complètes ne déclenchent aucune action superflue.
 
-## Métriques indisponibles
+## Métriques absentes
 
 | Mesure | État | Motif |
 |---|---|---|
-| Version réelle du client Codex et du modèle | NOT MEASURED | Ce replay exécute les scripts du dépôt, pas une tâche pilotée par le client/modèle. |
-| Version réelle de Claude Code et du modèle | NOT MEASURED | Aucun client Claude n'est lancé dans ce replay. |
-| Tokens entrée/sortie | NOT MEASURED | Aucun compteur client/modèle du run n'est exposé par ces commandes. |
+| Client Codex et modèle réels | NOT MEASURED | Ce replay exécute les scripts du dépôt, pas une tâche pilotée par le client/modèle. |
+| Client Claude Code et modèle réels | NOT MEASURED | Aucun client Claude n'est lancé dans ce replay. |
+| Tokens d'entrée/sortie | NOT MEASURED | Aucun compteur client/modèle du run n'est exposé par ces commandes. |
 | Temps actif / attente d'un agent | NOT MEASURED | Les scripts locaux n'émettent pas ces événements. |
-| Interventions humaines | NOT MEASURED | Il n'y a pas de parcours natif utilisateur dans ces fixtures. |
-| Relances natives du client | NOT MEASURED | La mesure ne couvre que les processus de test visibles. |
-| Stockage et rétention GitHub Actions | NOT MEASURED | Aucun artefact CI correspondant à ce relevé n'a été lu. |
+| Appels d'outils et relances, y compris les processus de fixture | NOT MEASURED | Les suites comptent les contrats/tests, pas les appels d'outils ou leurs relances. |
+| Interventions humaines | NOT MEASURED | Aucun parcours natif utilisateur n'est exécuté. |
+| CPU/RSS propres à chaque scénario | NOT MEASURED | Les mesures de ressources disponibles concernent seulement la suite shell complète. |
+| Croissance du stockage local temporaire | NOT MEASURED | Aucune mesure avant/après des répertoires temporaires n'a été collectée. |
+| Stockage/rétention GitHub Actions | NOT MEASURED | Aucun artefact CI correspondant à ce relevé n'a été lu. |
 | Qualité comparative V2/V3 | NOT PROVEN | Aucun candidat V3 n'a encore exécuté les mêmes tâches et le même barème. |
 
-Les métriques manquantes ne valent pas zéro. Elles ne peuvent pas servir à annoncer une économie, une amélioration de qualité ou une comparaison des agents.
+Les valeurs absentes ne valent pas zéro. Elles ne servent pas à annoncer une économie, une amélioration de qualité ou une comparaison des agents.
 
-## Lecture des résultats
+## Artefacts et reproductibilité
 
-- Les suites donnent une référence locale reproductible de V2.1.24 pour ces commandes et cet environnement.
-- Les durées shell sont une mesure ponctuelle, pas un objectif de performance ni une distribution statistique. Les seuils doivent attendre des répétitions et un candidat V3.
-- Les scripts d'intégration qui utilisent des fixtures ou des stubs restent des preuves locales. Ils ne démontrent ni service distant disponible, ni interface native utilisée, ni déploiement.
-- La baseline de fichiers suivis décrit le checkout source et non l'espace disque total d'une installation shared.
+Les relevés structurés, sorties brutes conservées et scénarios sont versionnés dans `docs/v3/evidence/` :
 
-## Limites et suite
+- `V3-002-targeted-runs.json` : commandes, durée, code de sortie et sortie capturée pour chacun des neuf replays, plus le run Python mesuré.
+- `V3-002-shell-suite.log` : sortie brute d'une exécution complète de la suite shell, avec résumé 74/74.
+- `V3-002-python-suite.log` : sortie brute d'une exécution complète de la suite Python, avec résumé 59/59.
 
-La comparaison complète demeure dans V3-042. Elle devra reprendre les recettes B-01 à B-03, fixer le SHA du candidat V3, observer le client et le modèle réellement utilisés, appliquer le même barème de qualité, répéter les mesures et joindre les artefacts CI réels si disponibles.
+Le journal shell versionné est un run de validation séparé de la collecte de ressources; il confirme les mêmes 74 contrats et 0 échec. La collecte de ressources est consignée ci-dessus avec sa méthode et sa portée. Tous les artefacts identifient la baseline V2.1.24; ils ne constituent pas une preuve native Codex/Claude ou distante.
 
-Cette baseline ne définit volontairement aucun seuil arbitraire et ne revendique aucun gain avant cette comparaison.
+## Lecture et limites
+
+- Les suites donnent une référence locale reproductible pour ces commandes et cet environnement.
+- Les durées affichées sont des observations uniques, pas une distribution, un objectif ou une promesse.
+- Les tests stubés restent des preuves locales. Ils ne démontrent ni service distant disponible, ni interface native utilisée, ni déploiement.
+- Les octets de fichiers suivis décrivent le checkout source et non l'espace disque total d'une installation shared.
+- Le comportement d'idempotence de plusieurs appels Stop avec preuves complètes reste `NOT_PROVEN` dans ces scénarios.
+
+V3-042 devra appliquer le protocole à V2 et à un SHA V3, observer les clients/modèles réels, répéter les scénarios selon le plan fixé, contrôler l'équivalence de qualité et rattacher tout artefact CI à son run. Aucun gain chiffré n'est annoncé avant cette comparaison.
