@@ -12,12 +12,12 @@
 |---|---|---|---|
 | Définitions de rôles | 19 fichiers TOML | 19 fichiers Markdown | mêmes identifiants de rôle |
 | Skills | 15 fichiers SKILL.md | 15 fichiers SKILL.md | mêmes chemins relatifs |
-| Contrat global des spécialistes | `SPECIALIST-CONTRACTS.toml` | `SPECIALIST-CONTRACTS.toml` | contenu identique |
+| Contrat global des spécialistes | `SPECIALIST-CONTRACTS.toml` | `SPECIALIST-CONTRACTS.toml` | mêmes valeurs TOML hors commentaires |
 | Manifestes kit | `.codex/KIT.toml` | `.claude/KIT.toml` | version 2.1.24; orchestrateur distinct |
 | Hooks | configuration et scripts Codex | configuration et scripts Claude | surface à comparer événement par événement |
 | Politiques et scripts | arborescences dédiées | arborescences dédiées | parité comportementale non encore établie |
 
-Le diff des deux contrats globaux est vide. Les listes triées des identifiants d’agents et des chemins de skills n’ont montré aucun écart.
+Le diff des valeurs TOML, commentaires exclus, est vide. Les fichiers diffèrent dans leurs commentaires d’en-tête et ont des SHA de blob distincts. Les listes triées des identifiants d’agents et des chemins de skills n’ont montré aucun écart.
 
 ## Limites de preuve
 
