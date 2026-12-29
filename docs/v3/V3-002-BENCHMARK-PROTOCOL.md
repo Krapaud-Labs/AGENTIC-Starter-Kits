@@ -40,7 +40,7 @@ Pour chaque exécution, conserver :
 - métriques avec unité, méthode de collecte et limites;
 - résultat qualité indépendant du temps et du coût.
 
-Utiliser le même hôte, la même configuration et les mêmes entrées. Lors d'une comparaison, alterner l'ordre V2/V3 pour réduire le biais de cache et d'ordre. Conserver tous les essais, y compris les échecs et relances. Ne fixer des objectifs de performance qu'après observation de la variance de la baseline. Un résultat n'est comparable que si les critères de qualité et les protections attendues sont satisfaits dans les deux versions.
+Utiliser le même hôte, la même configuration et les mêmes entrées. Lors d'une comparaison V2/V3, effectuer cinq paires de runs par scénario comme plan initial, conserver tous les essais et échecs, et alterner l'ordre V2/V3 d'une paire à l'autre. Résumer les observations individuelles, médiane et min/max. Si cinq paires ne permettent pas de distinguer le bruit, augmenter le nombre de paires et consigner cette décision avant de relire les résultats étendus. Ne pas arrêter tôt après un résultat favorable. Ne fixer des objectifs de performance qu'après observation de la variance de la baseline. Un résultat n'est comparable que si les critères de qualité et les protections attendues sont satisfaits dans les deux versions.
 
 ## Scénarios minimums
 
@@ -58,7 +58,7 @@ Les tests ci-dessus démarrent leurs propres fixtures selon leur code. Pour un p
 | Mesure | Collecte acceptable | Limite |
 |---|---|---|
 | Temps écoulé | Horloge monotone autour de la commande complète, en secondes | Inclut le coût du runner; conserver toutes les répétitions. |
-| CPU et mémoire | Mesure du processus enfant sur hôte contrôlé, avec outil et unité indiqués | Ce n'est pas la consommation de l'extension entière, du service de modèle ou du Mac hors runner. |
+| CPU et mémoire | Nommer l'API/outil, ses processus inclus et l'unité; distinguer CPU cumulé et RSS maximal | Un maximum RSS de processus enfants n'est pas la somme de la mémoire du processus-arbre ni la consommation complète du Mac. |
 | Temps actif / attente | Événements horodatés du client ou runtime qui distinguent ces phases | Si les frontières d'activité ne sont pas exposées, inscrire `NOT_MEASURED`; ne pas les déduire du temps écoulé. |
 | Appels et relances | Événements de l'outil observés avec définition stable d'une relance | Le comptage du seul transcript visible peut omettre des appels internes. |
 | Interventions humaines | Décisions ou réponses réellement demandées pendant le scénario | Ne pas compter le silence ou une notification non livrée comme une réponse. |
@@ -66,7 +66,7 @@ Les tests ci-dessus démarrent leurs propres fixtures selon leur code. Pour un p
 | Stockage CI | Taille des artefacts du run GitHub Actions et rétention lues depuis le run concerné | Séparer artefacts uploadés, cache et espace local. L'absence de run donne `NOT_MEASURED`. |
 | Empreinte de dépôt | Somme des octets des fichiers suivis à la révision fixée | Exclure explicitement `.git`, caches et fichiers temporaires; ne pas la présenter comme empreinte d'installation. |
 
-Sur macOS, `/usr/bin/time -l` peut échouer après le test si la lecture de `sysctl` est refusée. Dans ce cas, ne traite pas son code final comme succès du test : relancer le runner seul ou utiliser un minuteur monotone autorisé, et préserver le code de sortie du runner.
+Sur macOS, `/usr/bin/time -l` peut échouer après le test si la lecture de `sysctl` est refusée. Dans ce cas, ne traite pas son code final comme succès du test : relancer le runner seul ou utiliser un minuteur monotone autorisé, et préserver le code de sortie du runner et celui du collecteur séparément.
 
 ## Barème de qualité
 
@@ -100,6 +100,7 @@ Chaque run doit pouvoir être repris depuis un tableau ou JSON comportant au min
   "elapsed_seconds": null,
   "exit_code": null,
   "assertions": [],
+  "tool_calls": "NOT_MEASURED",
   "retries": "NOT_MEASURED",
   "tokens": "NOT_MEASURED",
   "ci_artifact_bytes": "NOT_MEASURED",
