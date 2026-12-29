@@ -55,8 +55,8 @@ python3 -m unittest discover -s tests -p 'test_*.py'
 | Tests | 59 |
 | Résultat | OK |
 | Code de sortie | 0 |
-| Temps du runner unittest observé dans cette exécution | 0,722 s |
-| Temps écoulé mesuré par Python | 0,722 s |
+| Temps rapporté par unittest dans la sortie de cette exécution | 0,657 s |
+| Temps écoulé externe mesuré par Python | 0,722 s |
 
 ## Scénarios minimums rejoués
 
@@ -99,7 +99,7 @@ Les relevés structurés, sorties brutes conservées et scénarios sont versionn
 
 - `V3-002-targeted-runs.json` : commandes, durée, code de sortie et sortie capturée pour chacun des neuf replays, plus le run Python mesuré.
 - `V3-002-shell-suite.log` : sortie brute de la suite shell mesurée, avec résumé 74/74.\n- `V3-002-shell-measurement.json` : horodatage, environnement, durée, CPU, RSS, code de sortie et sortie brute du run mesuré.
-- `V3-002-python-suite.log` : sortie brute d'une exécution complète de la suite Python, avec résumé 59/59.
+- `V3-002-python-suite.log` : sortie brute du run Python mesuré, avec résumé 59/59.\n- `V3-002-python-measurement.json` : horodatage, environnement, durée externe, durée unittest, code et sortie du même run.
 
 Le journal shell versionné est un run de validation séparé de la collecte de ressources; il confirme les mêmes 74 contrats et 0 échec. La collecte de ressources est consignée ci-dessus avec sa méthode et sa portée. Tous les artefacts identifient la baseline V2.1.24; ils ne constituent pas une preuve native Codex/Claude ou distante.
 
