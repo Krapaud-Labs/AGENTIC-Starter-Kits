@@ -1,4 +1,4 @@
-# V3-001  :  Comparaison de contenu des rôles et skills
+# V3-001 : Comparaison de contenu des rôles et skills
 
 ## Baseline et méthode
 
@@ -83,6 +83,8 @@ Les 15 répertoires et fichiers existent dans les deux distributions. Les statut
 | security-audit | PARTIAL | Corps identique; frontmatter Claude ajouté. |
 | trello-planning | DIFFERENT | Frontmatter absent côté Codex; chemin du validateur adapté côté Claude. |
 | visual-design | PARTIAL | Corps identique; frontmatter Claude ajouté. |
+
+Les sources de chaque ligne sont les paires `starter-kit-codex/.codex/skills/<skill>/SKILL.md` et `starter-kit-claude/.claude/skills/<skill>/SKILL.md`, extraites de la baseline. Pour les deux collisions, les noms Claude sont explicitement à la ligne 2 de `starter-kit-claude/.claude/skills/documentation-audit/SKILL.md` et `starter-kit-claude/.claude/skills/documentation-authoring/SKILL.md`. Les différences de contenu ne prouvent pas à elles seules quel skill un moteur charge.
 
 Le contrôle de préflight Claude vérifie la présence d'un nom et d'une description, mais l'audit n'a pas trouvé de test d'unicité des noms internes. L'existence, la déclaration dans un rôle ou une instruction de chargement ne prouve pas qu'une extension a réellement chargé ou appliqué un skill.
 
