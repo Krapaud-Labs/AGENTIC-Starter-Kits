@@ -8,8 +8,8 @@ Formes d événements PreToolUse Codex/Claude: OK
 PASS: tests/test-hook-event-shapes.sh
 
 === tests/test-session-lock-recovery.sh ===
-KIT-TEST: verrou actif reste verrouillé après 0s (pid=31619, hôte=Mac.lan, chemin=/var/folders/15/46khrt5d0zx24g8g81vrht9r0000gn/T/tmp.jSq2C4jaoL/session-start.lock). L’état a été conservé; aucune suppression forcée.
-KIT-TEST: verrou actif reste verrouillé après 0s (pid=31619, hôte=Mac.lan, chemin=/var/folders/15/46khrt5d0zx24g8g81vrht9r0000gn/T/tmp.jBvZEna4Dr/session-start.lock). L’état a été conservé; aucune suppression forcée.
+KIT-TEST: verrou actif reste verrouillé après 0s (pid=21395, hôte=Mac.lan, chemin=/var/folders/15/46khrt5d0zx24g8g81vrht9r0000gn/T/tmp.I0Ay7X4i02/session-start.lock). L’état a été conservé; aucune suppression forcée.
+KIT-TEST: verrou actif reste verrouillé après 0s (pid=21395, hôte=Mac.lan, chemin=/var/folders/15/46khrt5d0zx24g8g81vrht9r0000gn/T/tmp.KpxalasodL/session-start.lock). L’état a été conservé; aucune suppression forcée.
 Verrous Codex/Claude: libération, récupération périmée et protection active OK
 PASS: tests/test-session-lock-recovery.sh
 
@@ -72,21 +72,21 @@ PASS: tests/test-autonomous-continuation-policy.sh
 
 === tests/test-idempotent-workspace-update-delivery.sh ===
 branch 'chore/kit-update-2.1.16' set up to track 'origin/dev'.
-From /var/folders/15/46khrt5d0zx24g8g81vrht9r0000gn/T/tmp.i6qJCYwJ30/reusable
+From /var/folders/15/46khrt5d0zx24g8g81vrht9r0000gn/T/tmp.pLSPYFg9lU/reusable
  * branch            dev        -> FETCH_HEAD
 Réutilisation de la branche locale de mise à jour chore/kit-update-2.1.16.
-To /var/folders/15/46khrt5d0zx24g8g81vrht9r0000gn/T/tmp.i6qJCYwJ30/reusable.git
+To /var/folders/15/46khrt5d0zx24g8g81vrht9r0000gn/T/tmp.pLSPYFg9lU/reusable.git
  * [new branch]      chore/kit-update-2.1.16 -> chore/kit-update-2.1.16
 Branche poussée sans PR automatique : authentification gh requise pour créer la PR.
 PR de mise à jour préparée sur chore/kit-update-2.1.16 vers dev.
 branch 'chore/kit-update-2.1.16' set up to track 'origin/dev'.
-From /var/folders/15/46khrt5d0zx24g8g81vrht9r0000gn/T/tmp.i6qJCYwJ30/occupied
+From /var/folders/15/46khrt5d0zx24g8g81vrht9r0000gn/T/tmp.pLSPYFg9lU/occupied
  * branch            dev        -> FETCH_HEAD
-La branche existante est occupée ou contient d'autres changements; branche isolée créée: chore/kit-update-2.1.16-recovery-79981aa.
-To /var/folders/15/46khrt5d0zx24g8g81vrht9r0000gn/T/tmp.i6qJCYwJ30/occupied.git
- * [new branch]      chore/kit-update-2.1.16-recovery-79981aa -> chore/kit-update-2.1.16-recovery-79981aa
+La branche existante est occupée ou contient d'autres changements; branche isolée créée: chore/kit-update-2.1.16-recovery-87af424.
+To /var/folders/15/46khrt5d0zx24g8g81vrht9r0000gn/T/tmp.pLSPYFg9lU/occupied.git
+ * [new branch]      chore/kit-update-2.1.16-recovery-87af424 -> chore/kit-update-2.1.16-recovery-87af424
 Branche poussée sans PR automatique : authentification gh requise pour créer la PR.
-PR de mise à jour préparée sur chore/kit-update-2.1.16-recovery-79981aa vers dev.
+PR de mise à jour préparée sur chore/kit-update-2.1.16-recovery-87af424 vers dev.
 Livraison de mise à jour réentrante Codex/Claude: OK
 PASS: tests/test-idempotent-workspace-update-delivery.sh
 
@@ -216,7 +216,7 @@ OK: politique d efficacité présente dans les deux kits
 PASS: tests/test-execution-efficiency-policy.sh
 
 === tests/test-langfuse-installation.sh ===
-LANGFUSE: configuration local appliquée dans /var/folders/15/46khrt5d0zx24g8g81vrht9r0000gn/T/tmp.Z6QuUJBZWZ/existing/.agentic/observability
+LANGFUSE: configuration local appliquée dans /var/folders/15/46khrt5d0zx24g8g81vrht9r0000gn/T/tmp.Za0lGCpRs6/existing/.agentic/observability
 LANGFUSE: intégration désactivée; les secrets locaux existants sont conservés.
 langfuse-installation: OK
 PASS: tests/test-langfuse-installation.sh
@@ -355,8 +355,8 @@ Point d'entrée Codex robuste et versionné
 Contrat agentic vérifié
 Mode abonnement/local vérifié : aucun credential externe connu détecté par son nom de variable
 Hooks Codex installés. Avant toute action projet, ouvrir /hooks, relire les hooks du projet et les approuver.
-Hook pre-push installé: /var/folders/15/46khrt5d0zx24g8g81vrht9r0000gn/T/tmp.KSsw7GtiaO/init-codex/.codex/hooks/pre-push
-Initialisation terminée: compléter /var/folders/15/46khrt5d0zx24g8g81vrht9r0000gn/T/tmp.KSsw7GtiaO/init-codex/.codex/project-profile.toml avec le Skill project-onboarding.
+Hook pre-push installé: /var/folders/15/46khrt5d0zx24g8g81vrht9r0000gn/T/tmp.NySQ7HmfuN/init-codex/.codex/hooks/pre-push
+Initialisation terminée: compléter /var/folders/15/46khrt5d0zx24g8g81vrht9r0000gn/T/tmp.NySQ7HmfuN/init-codex/.codex/project-profile.toml avec le Skill project-onboarding.
 Revue obligatoire: saisir /hooks dans Codex et approuver les hooks avant de commencer le développement.
 SCENARIO SANDBOX: lint dynamique reporté à la CI Python 3.11 pour claude
 Aucun workflow updater installé: visibilité ou approbation avec preuve de limite d’usage requise.
@@ -364,8 +364,8 @@ Point d'entrée Claude robuste et versionné
 Contrat agentic vérifié
 Mode abonnement/local vérifié : aucun credential externe connu détecté par son nom de variable
 Hooks Claude installés. Relire et approuver les hooks dans l'interface Claude Code avant toute action projet.
-Hook pre-push installé: /var/folders/15/46khrt5d0zx24g8g81vrht9r0000gn/T/tmp.KSsw7GtiaO/init-claude/.claude/hooks/pre-push
-Initialisation terminée: compléter /var/folders/15/46khrt5d0zx24g8g81vrht9r0000gn/T/tmp.KSsw7GtiaO/init-claude/.claude/project-profile.toml avec le Skill project-onboarding.
+Hook pre-push installé: /var/folders/15/46khrt5d0zx24g8g81vrht9r0000gn/T/tmp.NySQ7HmfuN/init-claude/.claude/hooks/pre-push
+Initialisation terminée: compléter /var/folders/15/46khrt5d0zx24g8g81vrht9r0000gn/T/tmp.NySQ7HmfuN/init-claude/.claude/project-profile.toml avec le Skill project-onboarding.
 Revue obligatoire: approuver les hooks avant de commencer le développement.
 Scénarios sandbox isolés OK
 PASS: scripts/test-sandbox-scenarios.sh
