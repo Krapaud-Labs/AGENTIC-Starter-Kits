@@ -1,4 +1,4 @@
-# V3-001 — Inventaire des surfaces transverses du dépôt V2
+# V3-001  :  Inventaire des surfaces transverses du dépôt V2
 
 Baseline : commit `5d18f9e94bfba0a95d2140b8319737af38f1f8d6`, arbre `a8b6a44961a73ba425e757fa7abe96aecadb2f71`.
 
