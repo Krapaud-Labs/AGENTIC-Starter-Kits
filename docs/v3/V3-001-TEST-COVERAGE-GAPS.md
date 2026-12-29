@@ -1,4 +1,4 @@
-# V3-001 — Limite vérifiée du test de parité agents
+# V3-001  :  Limite vérifiée du test de parité agents
 
 ## Source et exécution
 
