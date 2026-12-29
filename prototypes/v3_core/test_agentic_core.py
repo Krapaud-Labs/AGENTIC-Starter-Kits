@@ -53,6 +53,31 @@ class CoreTests(unittest.TestCase):
             "actions":[{"action_id":"a","title":"a"}]}, "stale"))
         self.assertEqual(stale["error"]["code"], "STALE_REVISION")
 
+    def test_worktree_scope_isolated_with_same_work_item_id(self):
+        tree_a={"project_id":"p1","conversation_id":"c1","worktree_id":"a"}
+        tree_b={"project_id":"p1","conversation_id":"c1","worktree_id":"b"}
+        # Worktree scope is part of the persisted identity.
+        first_req=req("start", {"work_item_id":"same","objective":"A"}, "tree-a")
+        first_req["scope"]=tree_a
+        self.assertTrue(self.core.handle(first_req)["ok"])
+        second_req=req("start", {"work_item_id":"same","objective":"B"}, "tree-b")
+        second_req["scope"]=tree_b
+        self.assertTrue(self.core.handle(second_req)["ok"])
+        hidden=req("resume", {"work_item_id":"same"}, "tree-a-read")
+        hidden["scope"]=tree_a
+        self.assertEqual(self.core.handle(hidden)["result"]["scope"]["worktree_id"], "a")
+        self.assertEqual(self.core.event_count("same"), 2)
+
+    def test_plan_rejects_duplicate_dependencies_and_unknown_action_fields(self):
+        self.core.handle(req("start", {"work_item_id":"w1","objective":"test"}, "s"))
+        duplicate=[{"action_id":"a","title":"A"},
+                   {"action_id":"b","title":"B","depends_on":["a","a"]}]
+        result=self.core.handle(req("plan", {"work_item_id":"w1","expected_revision":1,"actions":duplicate}, "dup"))
+        self.assertEqual(result["error"]["code"], "INVALID_PLAN")
+        extra=[{"action_id":"a","title":"A","unreviewed":True}]
+        result=self.core.handle(req("plan", {"work_item_id":"w1","expected_revision":1,"actions":extra}, "extra"))
+        self.assertEqual(result["error"]["code"], "INVALID_PLAN")
+
     def test_dependency_cycle_is_rejected_without_state_change(self):
         self.core.handle(req("start", {"work_item_id":"w1","objective":"cycle"}, "s"))
         actions=[{"action_id":"a","title":"A","depends_on":["b"]},

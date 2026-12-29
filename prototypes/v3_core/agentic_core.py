@@ -26,22 +26,29 @@ class Core:
         self.db.executescript(
             """
             CREATE TABLE IF NOT EXISTS work_items (
-                work_item_id TEXT PRIMARY KEY,
                 project_id TEXT NOT NULL,
                 conversation_id TEXT NOT NULL,
+                worktree_id TEXT NOT NULL,
+                work_item_id TEXT NOT NULL,
                 objective TEXT NOT NULL,
                 status TEXT NOT NULL CHECK(status IN ('active', 'complete')),
                 revision INTEGER NOT NULL,
                 plan_json TEXT NOT NULL,
-                updated_at TEXT NOT NULL
+                updated_at TEXT NOT NULL,
+                PRIMARY KEY(project_id, conversation_id, worktree_id, work_item_id)
             );
             CREATE TABLE IF NOT EXISTS events (
-                work_item_id TEXT NOT NULL REFERENCES work_items(work_item_id),
+                project_id TEXT NOT NULL,
+                conversation_id TEXT NOT NULL,
+                worktree_id TEXT NOT NULL,
+                work_item_id TEXT NOT NULL,
                 sequence INTEGER NOT NULL,
                 event_type TEXT NOT NULL,
                 request_id TEXT NOT NULL,
                 created_at TEXT NOT NULL,
-                PRIMARY KEY(work_item_id, sequence)
+                PRIMARY KEY(project_id, conversation_id, worktree_id, work_item_id, sequence),
+                FOREIGN KEY(project_id, conversation_id, worktree_id, work_item_id)
+                    REFERENCES work_items(project_id, conversation_id, worktree_id, work_item_id)
             );
             CREATE TABLE IF NOT EXISTS operations (
                 scope_key TEXT NOT NULL,
@@ -146,7 +153,7 @@ class Core:
     @staticmethod
     def _scope_key(scope: dict[str, Any]) -> str:
         return json.dumps(
-            [scope["project_id"], scope["conversation_id"]],
+            [scope["project_id"], scope["conversation_id"], scope.get("worktree_id") or ""],
             separators=(",", ":"),
         )
 
@@ -239,21 +246,18 @@ class Core:
         work_id = self._required_text(payload, "work_item_id")
         objective = self._required_text(payload, "objective")
         scope = request["scope"]
+        worktree_id = scope.get("worktree_id") or ""
         existing = self.db.execute(
-            "SELECT project_id, conversation_id FROM work_items WHERE work_item_id = ?",
-            (work_id,),
+            "SELECT 1 FROM work_items WHERE project_id = ? AND conversation_id = ? "
+            "AND worktree_id = ? AND work_item_id = ?",
+            (scope["project_id"], scope["conversation_id"], worktree_id, work_id),
         ).fetchone()
         if existing is not None:
-            if (existing["project_id"], existing["conversation_id"]) != (
-                scope["project_id"],
-                scope["conversation_id"],
-            ):
-                raise ContractError("SCOPE_MISMATCH", "work item belongs to another scope")
-            raise ContractError("WORK_ITEM_EXISTS", "work item already exists")
+            raise ContractError("WORK_ITEM_EXISTS", "work item already exists in this scope")
         now = self._now()
         self.db.execute(
-            "INSERT INTO work_items VALUES (?, ?, ?, ?, 'active', 0, '[]', ?)",
-            (work_id, scope["project_id"], scope["conversation_id"], objective, now),
+            "INSERT INTO work_items VALUES (?, ?, ?, ?, ?, 'active', 0, '[]', ?)",
+            (scope["project_id"], scope["conversation_id"], worktree_id, work_id, objective, now),
         )
         row = self._get_scoped_work(work_id, scope)
         return self._mutate(row, request, "started", [])
@@ -270,13 +274,17 @@ class Core:
         for action in actions:
             if not isinstance(action, dict):
                 raise ContractError("INVALID_PLAN", "each action must be an object")
+            if set(action) - {"action_id", "title", "depends_on"}:
+                raise ContractError("INVALID_PLAN", "action contains an unknown field")
             action_id = self._required_text(action, "action_id")
             title = self._required_text(action, "title")
             if action_id in seen:
                 raise ContractError("INVALID_PLAN", "action_id values must be unique")
             depends = action.get("depends_on", [])
-            if not isinstance(depends, list) or any(not isinstance(x, str) for x in depends):
+            if not isinstance(depends, list) or any(not isinstance(x, str) or not x for x in depends):
                 raise ContractError("INVALID_PLAN", "depends_on must be a string list")
+            if len(depends) != len(set(depends)):
+                raise ContractError("INVALID_PLAN", "depends_on entries must be unique")
             seen.add(action_id)
             plan.append(
                 {
@@ -367,12 +375,16 @@ class Core:
         new_revision = old_revision + 1
         changed = self.db.execute(
             "UPDATE work_items SET status = ?, plan_json = ?, revision = ?, updated_at = ? "
-            "WHERE work_item_id = ? AND revision = ?",
+            "WHERE project_id = ? AND conversation_id = ? AND worktree_id = ? "
+            "AND work_item_id = ? AND revision = ?",
             (
                 status or row["status"],
                 json.dumps(plan, sort_keys=True, separators=(",", ":")),
                 new_revision,
                 self._now(),
+                row["project_id"],
+                row["conversation_id"],
+                row["worktree_id"],
                 row["work_item_id"],
                 old_revision,
             ),
@@ -380,30 +392,42 @@ class Core:
         if changed != 1:
             raise ContractError("STALE_REVISION", "work item changed during the operation")
         self.db.execute(
-            "INSERT INTO events VALUES (?, ?, ?, ?, ?)",
-            (row["work_item_id"], new_revision, event_type, request["request_id"], self._now()),
+            "INSERT INTO events VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+            (
+                row["project_id"], row["conversation_id"], row["worktree_id"],
+                row["work_item_id"], new_revision, event_type,
+                request["request_id"], self._now(),
+            ),
         )
         updated = self._get_scoped_work(row["work_item_id"], request["scope"])
         return self._view(updated)
 
     def _get_scoped_work(self, work_id: str, scope: dict[str, Any]) -> sqlite3.Row:
+        worktree_id = scope.get("worktree_id") or ""
         row = self.db.execute(
-            "SELECT * FROM work_items WHERE work_item_id = ?",
+            "SELECT * FROM work_items WHERE project_id = ? AND conversation_id = ? "
+            "AND worktree_id = ? AND work_item_id = ?",
+            (scope["project_id"], scope["conversation_id"], worktree_id, work_id),
+        ).fetchone()
+        if row is not None:
+            return row
+        exists_elsewhere = self.db.execute(
+            "SELECT 1 FROM work_items WHERE work_item_id = ?",
             (work_id,),
         ).fetchone()
-        if row is None:
-            raise ContractError("WORK_ITEM_NOT_FOUND", "work item was not found")
-        if (row["project_id"], row["conversation_id"]) != (
-            scope["project_id"],
-            scope["conversation_id"],
-        ):
+        if exists_elsewhere is not None:
             raise ContractError("SCOPE_MISMATCH", "work item belongs to another scope")
-        return row
+        raise ContractError("WORK_ITEM_NOT_FOUND", "work item was not found")
 
     @staticmethod
     def _view(row: sqlite3.Row) -> dict[str, Any]:
         return {
             "work_item_id": row["work_item_id"],
+            "scope": {
+                "project_id": row["project_id"],
+                "conversation_id": row["conversation_id"],
+                "worktree_id": row["worktree_id"] or None,
+            },
             "status": row["status"],
             "revision": row["revision"],
             "actions": json.loads(row["plan_json"]),

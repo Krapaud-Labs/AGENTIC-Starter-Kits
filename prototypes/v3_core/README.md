@@ -13,3 +13,5 @@ The suite covers nominal lifecycle, completion gates, scope and revision checks,
 Evidence references are strings only. The prototype does not independently establish evidence existence, provenance, SHA, or freshness. It does not integrate with native Codex or Claude Code clients, GitHub, CI, or production services.
 
 The architecture choice remains provisional pending V3-004 native proof and measured multi-process and OS behavior.
+
+Un `worktree_id` fourni participe à l'isolation du work item et de la clé d'idempotence. Sans worktree, le scope correspond au couple projet/conversation. Les références vides, payloads inattendus et plans ambigus sont refusés.
