@@ -1,0 +1,62 @@
+# V3-001 — Inventaire V2 et incidents historiques
+
+- Référence examinée : commit `5d18f9e94bfba0a95d2140b8319737af38f1f8d6`
+- Arbre Git : `a8b6a44961a73ba425e757fa7abe96aecadb2f71`
+- Version déclarée : 2.1.24
+- État : inventaire initial en cours, ne vaut pas validation de migration.
+
+## Méthode et limites
+
+L’inventaire part de l’arbre Git de la release, des manifestes des distributions et de `docs/IMPLEMENTED-FEATURES.md`. La release locale est identifiée par son commit de promotion, car le tag `v2.1.24` n’est pas présent dans le clone local. Les capacités marquées « à examiner » demandent une lecture du code et des tests associés avant décision de transfert. Une description documentaire n’est pas une preuve d’exécution native.
+
+Le dépôt contient 626 fichiers suivis. Comptages de l’arbre : distribution Codex 234 entrées, Claude 233, 38 définitions d’agents, 30 skills, 117 fichiers de politiques, 176 scripts dans les distributions et 85 fichiers de tests. Ces comptages sont des repères, pas des critères de couverture.
+
+## Matrice de capacités
+
+| ID | Capacité V2 | Codex | Claude Code | Sources V2 | Preuve initiale | Limites / décision V3 |
+|---|---|---|---|---|---|---|
+| CAP-001 | Installation partagée et manifestes de version | présente | présente | `.codex/KIT.toml`, `.claude/KIT.toml`, `install.sh`, `docs/INSTALLATION.md` | manifestes déclarent 2.1.24 | auditer idempotence, intégrité, rollback et parité avant transfert |
+| CAP-002 | Point d’entrée et chargement des consignes | `AGENTS.md` | `CLAUDE.md` | racines de distributions, hooks SessionStart | fonctionnalité 2.1.22/2.1.24 décrite dans IMPLEMENTED-FEATURES | disponibilité et comportement dépendent des extensions natives |
+| CAP-003 | Hooks de cycle de vie | `hooks.json` | `.claude/hooks.json` | hooks SessionStart, PreToolUse, PermissionRequest, PostToolUse, SubagentStart/Stop, Stop | contrats et tests de formes d’événements présents | tester événement réel par moteur, distinction simulation/natif |
+| CAP-004 | Runtime persistant, Goal et reprise | `.codex/RUNTIME-STATE.md` | `.claude/RUNTIME-STATE.md` | templates, runtime_v2, scripts reconcile/bootstrap/resume | tests runtime, legacy, recovery et terminal | séparer état natif observé du fallback local |
+| CAP-005 | Work items, checklist et registre d’obligations | modèle commun adapté | modèle commun adapté | templates work-item, obligations TSV, validateurs | tests current-work-item et obligations | migration des schémas anciens et sélection non ambiguë à prouver |
+| CAP-006 | Orchestration et budget de délégation | adaptateur/scripts Codex | adaptateur/scripts Claude | `agentic_orchestration.py`, contrats spécialistes, tests | tests d’orchestration disponibles | contrat Python ne prouve pas création native effective |
+| CAP-007 | Agents spécialisés | 19 définitions recensées | 19 définitions recensées | répertoires agents, prompts et contrats | parité déclarée par tests d’agents | vérifier chaque rôle, capacités natives et rapports |
+| CAP-008 | Skills de tâche | 15 fichiers SKILL recensés | 15 fichiers SKILL recensés | `skills/*/SKILL.md` | fichiers présents | vérifier activation, compatibilité et usage réel par moteur |
+| CAP-009 | Synchronisation du kit partagé | implémentée | implémentée | `sync-workspace-kit.sh`, `update-starter-kit.sh`, registre shared | tests transaction, fallback, diagnostics | mesurer scénarios de source distante, lien et version physique |
+| CAP-010 | Contrôle d’outils et registre central | manifeste dédié | manifeste dédié | tool-manifest, ensure-tools, registry scripts | tests central registry et bootstrap | disponibilité varie selon OS, PATH et permissions |
+| CAP-011 | GitFlow et vérification avant push | hooks/scripts | hooks/scripts | verify-before-push, validate-card-gitflow, policies | tests GitFlow et branches intégrées | tester hooks installés et état réel du remote |
+| CAP-012 | GitHub Projects / Trello | politiques et validateurs | politiques et validateurs | workflow policy, scripts, skills | tests de politiques/sandbox | intégrations natives/distantes non prouvées par simulation |
+| CAP-013 | Preuve externe et fraîcheur des builds | scripts de validation | scripts de validation | build freshness, external evidence, visual proof | tests correspondants présents | lier preuve au commit/build/URL réellement observés |
+| CAP-014 | Questions interactives et attente | adaptateur Codex | adaptateur Claude | scripts request/resolve-user-input, hooks | tests pending-question et questionnaire | rendu UI persistant dépend de l’extension |
+| CAP-015 | Annulation et transitions terminales | runtime/hooks | runtime/hooks | cancel-goal, finalizer, guards | tests cancelled-goal et terminal | ne pas confondre annulation, pause et livraison |
+| CAP-016 | Sécurité, permissions et rapports | politiques/scripts | politiques/scripts | SECURITY, PermissionRequest, report_security | tests de sécurité et rapports | limite de détection des scripts arbitraires à documenter |
+| CAP-017 | Langfuse facultatif | intégration locale/VPS documentée | intégration locale/VPS documentée | scripts setup/configure, policies, docs | tests d’installation existent | aucun service externe ne doit être présumé opérationnel |
+| CAP-018 | Documentation, version et release | documentation partagée | documentation partagée | README, docs, changelog, version history, workflows | validateurs de cohérence présents | vérifier exemples exécutables et parité effective |
+| CAP-019 | Observabilité et efficacité | audits/scripts | audits/scripts | context tokens, chaos observability, cost tracker | tests de métriques/contrats | distinguer métriques observées de compteurs indisponibles |
+
+## Dix familles d’incidents à reproduire
+
+| ID | Famille | Sources V2 à confronter | Scénario de régression requis | État initial |
+|---|---|---|---|---|
+| INC-01 | Clôture et boucles Stop | runtime finalizer, guard-before-response, hooks Stop, tests terminal | livrer avec preuves puis appeler Stop plusieurs fois; succès idempotent, preuves absentes restent bloquantes avec champs nommés | à reproduire |
+| INC-02 | Divergence Goal/runtime/work item | runtime_v2, reconcile/normalize, obligations, tests recovery/legacy | compaction, Goal retiré après completion, ancien item actif, runtime legacy dupliqué, reprise après interruption | à reproduire |
+| INC-03 | Synchronisation shared faussement à jour | sync, release resolver, manifestes, tests transaction/version | version déclarée correcte avec release absente, lien cassé/ancien, contenu périmé, fallback réseau borné et rollback | à reproduire |
+| INC-04 | Entrypoint symbolique et réparation | update-entrypoint-contract, validate-entrypoint, tests symlink | script copié ou lié, entrée manquante, lien managed et lien extérieur, macOS/BSD et Linux | partiellement documenté, comportement à rejouer |
+| INC-05 | Verrous et scans coûteux | lock-utils, session-start-gate, verify-before-push, tests cache/lock | historique volumineux, verrou vivant/illisible/vide, concurrence; ne jamais supprimer propriétaire incertain | à reproduire |
+| INC-06 | Spécialistes et blocage d’accès | contrats agents, hooks subagent, tests delegation/report | outil absent, agent réel absent, rapport non transmis dans événement, fallback autorisé et revue indépendante | à reproduire |
+| INC-07 | Schémas d’obligations incohérents | templates TSV, validate-obligations, tests work item | registre absent, statut/champ inconnu, historique ancien et plusieurs items | à reproduire |
+| INC-08 | Isolation worktree/projet | root resolver, bind-session, worktree tests | deux worktrees simultanés avec runtime et branches différents; preuve liée au bon root/SHA | à reproduire |
+| INC-09 | Restrictions d’environnement et outil indisponible | tool registry, preflight, policies, tests sync/sandbox | permission refusée, DNS indisponible, binaire absent, socket refusé; fallback borné et statut NOT PROVEN | à reproduire |
+| INC-10 | Annulation et changement de demande | cancel-goal, session isolation, interactive input, tests | annuler, nouvelle demande indépendante, question en attente, reprise d’un ancien item; aucun Goal annulé réactivé | à reproduire |
+
+## Décisions de migration
+
+Aucune capacité n’est encore marquée « transférée ». Pour chaque ligne, la porte MIG-002 doit ajouter la preuve comportementale V2, les écarts et risques vérifiés, la décision (reprendre/améliorer/remplacer/déprécier), le test V3 et une comparaison avant/après. Les dix scénarios d’incident sont des plans de reproduction, pas des résultats PASS.
+
+## Suite de l’inventaire
+
+1. Lire les définitions de rôles, les politiques et skills des deux distributions en comparant leur contenu, pas seulement leur présence.
+2. Relier chaque script et test à une ou plusieurs capacités et aux critères CAT-001 à CAT-144.
+3. Exécuter les scénarios reproductibles en sandbox V2 et consigner résultats, environnement et limites.
+4. Faire une revue indépendante de couverture avant de présenter l’inventaire comme exhaustif.
