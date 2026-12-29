@@ -1,0 +1,72 @@
+# V3-004 : preuve d’intégration native Codex et Claude Code
+
+- **État :** preuve partielle. L’authentification Claude.ai n’a pas été réalisée. V3-004 reste ouverte.
+- **Issue :** [V3-004 #1067](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1067).
+- **Branche :** `v3-004-native-integration-poc`, créée depuis `dev) après fusion de V3-003.
+- **Date d’observation :** 29 décembre 2026.
+- **Portée :** intégrations natives dans VS Code, sans clé API payante et sans contournement des permissions.
+
+## Résumé
+
+Cette passe confirme un usage natif de Codex avec Goal et sous-agents dans la session de travail. Elle confirme aussi que l’extension officielle Claude Code s’installe et démarre dans VS Code. Elle ne confirme pas une exécution Claude authentifiée : l’extension attend une connexion. Le flux d’abonnement présenté par l’extension demande une autorisation OAuth étendue, incluant la création de clé d’organisation et des accès MCP/plugins. L’autorisation n’a pas été accordée et la page externe n’a pas été ouverte.
+
+**Conclusion :** parité d’installation partiellement prouvée, parité d’exécution non établie. La décision d’architecture de V3-003 reste provisoire.
+
+## Matrice des preuves
+
+| Capacité | Codex | Claude Code | Résultat |
+|---|---|---|---|
+| Extension VS Code détectée | Le panneau Codex est présent dans VS Code. | L’extension Marketplace `anthropic.claude-code` v2.1.358 a été installée et son panneau Sessions s’est ouvert. | Installation et activation de l’interface observées. |
+| Démarrer/reprendre un travail natif | La session Codex en cours expose et utilise le Goal natif; le Goal V3 actif a été lu. Une création de Goal a été observée dans le fil. | Non testé. L’extension affiche l’écran de connexion avant toute session. | Codex observé dans cette session; Claude non vérifié. |
+| État de session / Goal | L’outil natif de lecture Goal a retourné le Goal actif. | Non testé. | Non équivalent tant que l’authentification Claude n’est pas effectuée. |
+| Délégation de spécialistes | Deux spécialistes natifs ont été réellement lancés pour les vérifications Codex et Claude; leurs résultats ont été reçus séparément. | Non testé. | Le système de sous-agents observé est celui du fil Codex; aucune délégation Claude n’est revendiquée. |
+| Événements et rapports | Les retours distincts des spécialistes Codex/Claude ont été récupérés dans le fil. | Non testé. | Les événements d’extension Claude ne sont pas prouvés. |
+| Abonnement existant, sans API payante | Le fil Codex utilise la session existante. Aucune clé API n’a été créée. | L’option « Claude.ai subscription » est disponible, mais aucune connexion n’a été autorisée. | Pas de preuve d’usage d’un abonnement Claude. |
+| Permissions | Les permissions natives de la session ont été conservées. | Aucun consentement OAuth n’a été donné. | Aucun accès supplémentaire accordé. |
+
+### Limite d’interprétation
+
+La présence de l’extension, son ouverture et son écran de connexion ne prouvent ni l’authentification, ni l’accès au modèle, ni l’exécution d’une tâche, ni la délégation. De même, la disponibilité des outils Goal et sous-agents dans ce fil ne prouve pas que chaque installation Codex présente exactement les mêmes capacités ou permissions.
+
+## Procédure et résultats observés
+
+1. Vérification initiale des extensions via `code --list-extensions` : `openai.chatgpt` et `openai.codex-audio` apparaissaient; Claude Code n’était pas listé.
+2. Installation depuis le Marketplace officiel : `code --install-extension anthropic.claude-code` a confirmé `anthropic.claude-code v2.1.358` installé.
+3. Le CLI a aussi signalé un refus EPERM en créant un répertoire de logs VS Code. L’installation s’est néanmoins terminée avec succès et la commande a listé l’extension. Ce refus de logs ne prouve pas l’échec du composant.
+4. Le panneau Claude Code « Sessions » s’est chargé. Il affichait « No sessions yet ».
+5. Le démarrage d’une session a proposé « Claude.ai subscription », « Anthropic Console » et « Bedrock, Foundry, or Vertex ».
+6. Après sélection de « Claude.ai subscription », VS Code a demandé l’ouverture d’une page d’autorisation externe. Le contenu visible de la requête indiquait notamment les scopes `org:create_api_key`, `user:inference`, `user:mcp_servers`, `user:plugins` et `org:desktop_config`.
+7. L’ouverture a été annulée. Aucun identifiant n’a été saisi, aucun code n’a été reçu ou collé et aucune autorisation n’a été accordée. Aucun appel de modèle Claude n’a été effectué.
+
+## Reproduction du test authentifié restant
+
+Une preuve complète nécessite une session Claude Code autorisée par le propriétaire dans VS Code. Le test doit être fait dans un workspace de test isolé et vérifier au minimum :
+
+1. démarrage de l’extension et authentification par abonnement Claude.ai;
+2. création puis reprise d’une session après redémarrage de VS Code;
+3. réception d’une réponse simple et traçage de l’identité de session sans exposer de secret;
+4. comportement d’une tâche de test bornée et vérification des changements dans le workspace temporaire;
+5. permissions natives, refus d’un accès hors périmètre et absence de clé API créée;
+6. délégation et événements uniquement si cette capacité est effectivement disponible dans l’extension;
+7. nettoyage du workspace temporaire et compte rendu des versions.
+
+Les scopes OAuth doivent être revus dans l’interface avant consentement. Cette passe n’a pas accordé les scopes, et le document ne les traite pas comme acceptés.
+
+## Sources officielles
+
+- [Claude Code : présentation et démarrage dans VS Code](https://code.claude.com/docs/en/overview)
+- [Claude Code pour VS Code sur le Marketplace officiel](https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code)
+- [Extension Codex dans l’IDE, documentation OpenAI](https://openai.com/index/introducing-upgrades-to-codex/)
+
+Les sources officielles décrivent les produits. Elles ne remplacent pas les observations d’exécution consignées dans ce rapport.
+
+## Statut de V3-004
+
+- Installation Claude Code : **PASS**.
+- Activation du panneau Sessions : **PASS**.
+- Codex natif dans la session actuelle : **OBSERVÉ**, portée limitée au fil et à l’environnement présents.
+- Claude Code authentifié et exécutant une tâche : **NON VÉRIFIÉ**.
+- Parité des Goals, sessions, délégations et événements : **NON PROUVÉE**.
+- Choix final d’architecture : **EN ATTENTE** des preuves authentifiées ou d’une décision de cadrage compatible avec le cahier.
+
+Aucune clé API, dépense, modification d’un projet consommateur ou autorisation OAuth n’a été effectuée.
