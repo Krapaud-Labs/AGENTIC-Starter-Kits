@@ -1,4 +1,4 @@
-# V3-001 — Preuve initiale de parité Codex / Claude
+# V3-001  :  Preuve initiale de parité Codex / Claude
 
 ## Baseline
 
