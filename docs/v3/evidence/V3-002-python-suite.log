@@ -4,6 +4,6 @@ usage: /private/tmp/v3-002-baseline-20261229/starter-kit-claude/.claude/scripts/
 BUILD-FRESHNESS: build interdit depuis main; checkout attendu: dev
 .....................................................
 ----------------------------------------------------------------------
-Ran 59 tests in 0.722s
+Ran 59 tests in 0.657s
 
 OK
