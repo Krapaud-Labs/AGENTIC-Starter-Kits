@@ -1,4 +1,4 @@
-# V3-001 — Matrice structurelle des 19 agents
+# V3-001  :  Matrice structurelle des 19 agents
 
 Baseline : SHA `5d18f9e94bfba0a95d2140b8319737af38f1f8d6`. Extraction TOML Codex et frontmatter Markdown Claude avec noms de fichiers `name.md`, puis fallback `name.replace('-', '_').md`.
 
