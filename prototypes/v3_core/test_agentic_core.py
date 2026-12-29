@@ -77,11 +77,16 @@ class CoreTests(unittest.TestCase):
         self.assertTrue(accepted["ok"], accepted)
         self.core.handle(req("start", {"work_item_id":"w2","objective":"bounds"}, "s2"))
         roots2=[{"action_id":"r"+str(i),"title":"R"+str(i)} for i in range(255)]
-        join2={"action_id":"join","title":"Join","depends_on":["r"+str(i) for i in range(255)]+["unknown"]}
+        # Every reference resolves to a unique action in the plan. The final
+        # self-reference is semantically invalid, but the size guard must fire
+        # first and report the 255-entry contract limit.
+        join2={"action_id":"join","title":"Join",
+               "depends_on":["r"+str(i) for i in range(255)]+["join"]}
         rejected=self.core.handle(req("plan", {"work_item_id":"w2","expected_revision":1,
             "actions":roots2+[join2]}, "too-many-deps"))
         self.assertEqual(rejected["error"]["code"], "INVALID_PLAN")
-        self.assertIn("255", rejected["error"]["message"])
+        self.assertEqual(rejected["error"]["message"],
+                         "depends_on must contain up to 255 valid action IDs")
 
     def test_evidence_reference_boundary_256_valid_257_invalid(self):
         self.core.handle(req("start", {"work_item_id":"w1","objective":"evidence bounds"}, "s"))
