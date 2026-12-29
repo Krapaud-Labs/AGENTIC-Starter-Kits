@@ -2,11 +2,11 @@
 
 ## Baseline d’exécution
 
-- Révision du checkout testé : `5d18f9e94bfba0a95d2140b8319737af38f1f8d6`
-- Suite shell : `bash scripts/run-shell-contract-suite.sh`
-- Résultat complet observé : 75 tests exécutés, 0 échec, code de sortie 0.
-- Suite Python : `python3 -m unittest discover -s tests -p 'test_*.py'`
-- Résultat complet observé : 59 tests réussis, code de sortie 0.
+- Révision testée : `5d18f9e94bfba0a95d2140b8319737af38f1f8d6`.
+- Les suites ont été relancées depuis un clone Git temporaire propre, détaché à ce SHA. Les deux fichiers non suivis déjà présents dans le checkout de travail n’ont donc pas été inclus.
+- Shell : `bash scripts/run-shell-contract-suite.sh` — 74 contrats exécutés, 0 échec, code 0.
+- Python : `python3 -m unittest discover -s tests -p 'test_*.py'` — 59 tests, code 0.
+- Ces commandes prouvent les suites locales existantes à cette révision. Elles ne prouvent pas les intégrations natives externes.
 - Ces résultats couvrent les tests locaux existants. Ils ne démontrent pas un appel natif à Codex, Claude Code, GitHub Projects, Trello ou au navigateur.
 
 ## Carte de couverture initiale
