@@ -8,6 +8,8 @@ Requires Python 3.9+ and its standard library:
 
     python3 -m unittest -v test_agentic_core.py
 
-The tests cover the local command lifecycle, obligation gate, idempotency, scope and revision checks, cycle rejection, and SQLite persistence. Evidence references are strings only: the prototype does not independently establish provenance or freshness. It does not integrate with native Codex or Claude Code clients, GitHub, CI, or production services.
+The suite covers nominal lifecycle, completion gates, scope and revision checks, cycle rejection, idempotency for successful and business-refused operations, storage contention diagnostics, and SQLite persistence. A business result is stable for the same idempotency key and request; after state changes, a new attempt uses a new key. A temporary lock contention before a transaction starts can be retried with the same request.
+
+Evidence references are strings only. The prototype does not independently establish evidence existence, provenance, SHA, or freshness. It does not integrate with native Codex or Claude Code clients, GitHub, CI, or production services.
 
 The architecture choice remains provisional pending V3-004 native proof and measured multi-process and OS behavior.

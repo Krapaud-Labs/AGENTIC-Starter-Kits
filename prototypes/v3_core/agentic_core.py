@@ -63,7 +63,11 @@ class Core:
             return self._execute(request)
         except ContractError as exc:
             return self._error(request_id, exc.code, str(exc))
-        except sqlite3.Error:
+        except sqlite3.OperationalError as exc:
+            if "locked" in str(exc).lower() or "busy" in str(exc).lower():
+                return self._error(request_id, "STORE_BUSY", "Local state is busy; retry the same request with the same idempotency key")
+            return self._error(request_id, "STORE_ERROR", "Local state transaction failed")
+        except sqlite3.DatabaseError:
             return self._error(request_id, "STORE_ERROR", "Local state transaction failed")
         except (KeyError, TypeError, ValueError):
             return self._error(request_id, "INVALID_REQUEST", "Request fields are invalid")
@@ -74,19 +78,61 @@ class Core:
             raise ContractError("INVALID_REQUEST", "Request must be an object")
         if request.get("schema_version") != 1:
             raise ContractError("UNSUPPORTED_SCHEMA", "schema_version must equal 1")
+        envelope_fields = {"schema_version", "request_id", "idempotency_key", "scope", "command", "payload"}
+        if set(request) != envelope_fields:
+            raise ContractError("INVALID_REQUEST", "request fields do not match the v1 envelope")
         for field in ("request_id", "idempotency_key"):
-            if not isinstance(request.get(field), str) or not request[field].strip():
-                raise ContractError("INVALID_REQUEST", field + " is required")
+            value = request.get(field)
+            if not isinstance(value, str) or not value.strip() or len(value) > 128:
+                raise ContractError("INVALID_REQUEST", field + " must contain 1 to 128 characters")
         scope = request.get("scope")
-        if not isinstance(scope, dict):
-            raise ContractError("INVALID_SCOPE", "scope must be an object")
+        if not isinstance(scope, dict) or set(scope) - {"project_id", "conversation_id", "worktree_id"}:
+            raise ContractError("INVALID_SCOPE", "scope fields do not match the v1 contract")
         for field in ("project_id", "conversation_id"):
             if not isinstance(scope.get(field), str) or not scope[field].strip():
                 raise ContractError("INVALID_SCOPE", field + " is required")
-        if request.get("command") not in {"start", "resume", "plan", "next", "verify", "complete"}:
+        if "worktree_id" in scope and scope["worktree_id"] is not None and not isinstance(scope["worktree_id"], str):
+            raise ContractError("INVALID_SCOPE", "worktree_id must be a string or null")
+        command = request.get("command")
+        if command not in {"start", "resume", "plan", "next", "verify", "complete"}:
             raise ContractError("UNKNOWN_COMMAND", "command is not supported")
-        if not isinstance(request.get("payload"), dict):
+        payload = request.get("payload")
+        if not isinstance(payload, dict):
             raise ContractError("INVALID_REQUEST", "payload must be an object")
+        shapes = {
+            "start": ({"work_item_id", "objective"}, {"work_item_id", "objective"}),
+            "resume": ({"work_item_id"}, {"work_item_id"}),
+            "plan": ({"work_item_id", "expected_revision", "actions"}, {"work_item_id", "expected_revision", "actions"}),
+            "next": ({"work_item_id"}, {"work_item_id"}),
+            "verify": ({"work_item_id", "expected_revision", "action_id", "outcome", "evidence_refs"},
+                       {"work_item_id", "expected_revision", "action_id", "outcome", "evidence_refs"}),
+            "complete": ({"work_item_id", "expected_revision"}, {"work_item_id", "expected_revision"}),
+        }
+        required, allowed = shapes[command]
+        if not required.issubset(payload) or set(payload) - allowed:
+            raise ContractError("INVALID_REQUEST", "payload fields do not match the command contract")
+        for field in ("work_item_id",):
+            if not isinstance(payload[field], str) or not payload[field].strip():
+                raise ContractError("INVALID_REQUEST", field + " is required")
+        if "expected_revision" in payload and (
+            not isinstance(payload["expected_revision"], int)
+            or isinstance(payload["expected_revision"], bool)
+            or payload["expected_revision"] < 1
+        ):
+            raise ContractError("INVALID_REQUEST", "expected_revision must be a positive integer")
+        if command == "start" and (
+            not isinstance(payload["objective"], str)
+            or not payload["objective"].strip()
+            or len(payload["objective"]) > 4096
+        ):
+            raise ContractError("INVALID_REQUEST", "objective must contain 1 to 4096 characters")
+        if command == "verify" and payload["outcome"] not in {"pass", "fail"}:
+            raise ContractError("INVALID_REQUEST", "outcome must be pass or fail")
+        if command == "verify" and (
+            not isinstance(payload["evidence_refs"], list)
+            or any(not isinstance(ref, str) or not ref for ref in payload["evidence_refs"])
+        ):
+            raise ContractError("INVALID_REQUEST", "evidence_refs must be a string list")
 
     @staticmethod
     def _error(request_id: Any, code: str, message: str) -> dict[str, Any]:
@@ -135,21 +181,36 @@ class Core:
                 self.db.execute("COMMIT")
                 return json.loads(prior["response_json"])
 
-            if command == "start":
-                result = self._start(request)
-            else:
-                work_id = self._required_text(payload, "work_item_id")
-                row = self._get_scoped_work(work_id, scope)
-                if command == "resume":
-                    result = self._view(row)
-                elif command == "plan":
-                    result = self._plan(request, row)
-                elif command == "next":
-                    result = self._next(row)
-                elif command == "verify":
-                    result = self._verify(request, row)
+            try:
+                if command == "start":
+                    result = self._start(request)
                 else:
-                    result = self._complete(request, row)
+                    work_id = self._required_text(payload, "work_item_id")
+                    row = self._get_scoped_work(work_id, scope)
+                    if command == "resume":
+                        result = self._view(row)
+                    elif command == "plan":
+                        result = self._plan(request, row)
+                    elif command == "next":
+                        result = self._next(row)
+                    elif command == "verify":
+                        result = self._verify(request, row)
+                    else:
+                        result = self._complete(request, row)
+            except ContractError as exc:
+                response = self._error(request["request_id"], exc.code, str(exc))
+                self.db.execute(
+                    "INSERT INTO operations(scope_key, idempotency_key, request_hash, response_json) "
+                    "VALUES (?, ?, ?, ?)",
+                    (
+                        scope_key,
+                        request["idempotency_key"],
+                        request_hash,
+                        json.dumps(response, sort_keys=True, separators=(",", ":")),
+                    ),
+                )
+                self.db.execute("COMMIT")
+                return response
 
             response = {
                 "schema_version": 1,
@@ -351,7 +412,7 @@ class Core:
     @staticmethod
     def _check_revision(request: dict[str, Any], row: sqlite3.Row) -> None:
         expected = request["payload"].get("expected_revision")
-        if not isinstance(expected, int) or expected != row["revision"]:
+        if not isinstance(expected, int) or isinstance(expected, bool) or expected != row["revision"]:
             raise ContractError("STALE_REVISION", "expected_revision does not match current state")
 
     @staticmethod

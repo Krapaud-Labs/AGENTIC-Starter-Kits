@@ -67,3 +67,11 @@ Le prototype devra réussir des tests isolés pour :
 - export/lecture observables sans appel réseau.
 
 Ces tests prouvent le contrat local du prototype uniquement. Ils ne prouvent pas encore l'intégration native, le comportement multi-OS ni le transfert d'une fonctionnalité V2.
+
+## Résultats ajoutés au prototype isolé
+
+La suite `prototypes/v3_core/test_agentic_core.py` vérifie le cycle nominal, le refus de complétion anticipée, la persistance après réouverture, les conflits de clé, l'isolation de scope, les révisions obsolètes, les plans cycliques et les erreurs de stockage occupé.
+
+Les commandes et payloads sont vérifiés par la même forme stricte que le schéma v1. Le résultat métier d'une requête valide est enregistré pour une clé donnée, qu'il s'agisse d'un succès ou d'un refus métier. Réutiliser la clé rejoue le résultat initial; une nouvelle tentative après changement d'état requiert une nouvelle clé. Une erreur de contention avant l'ouverture de transaction renvoie `STORE_BUSY` et permet de réessayer la même requête.
+
+La vérification `verify` exige une référence de preuve non vide, mais ce prototype ne contrôle ni son existence, ni sa provenance, ni son SHA, ni sa fraîcheur. Cela ne constitue donc pas une preuve suffisante pour une livraison réelle. Cette validation appartient au registre de preuves à concevoir et tester dans les cartes dépendantes.

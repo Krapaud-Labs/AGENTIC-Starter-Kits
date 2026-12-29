@@ -49,7 +49,7 @@ class CoreTests(unittest.TestCase):
         self.core.handle(req("start", {"work_item_id":"w1","objective":"test"}, "s"))
         hidden=self.core.handle(req("resume", {"work_item_id":"w1"}, "read", "c2"))
         self.assertEqual(hidden["error"]["code"], "SCOPE_MISMATCH")
-        stale=self.core.handle(req("plan", {"work_item_id":"w1","expected_revision":0,
+        stale=self.core.handle(req("plan", {"work_item_id":"w1","expected_revision":2,
             "actions":[{"action_id":"a","title":"a"}]}, "stale"))
         self.assertEqual(stale["error"]["code"], "STALE_REVISION")
 
@@ -68,6 +68,37 @@ class CoreTests(unittest.TestCase):
         self.core=Core(self.db)
         view=self.core.handle(req("resume", {"work_item_id":"w1"}, "resume"))
         self.assertEqual(view["result"]["revision"], 2)
+
+    def test_business_failure_is_replayed_until_new_key_is_used(self):
+        self.start_plan()
+        attempt=req("complete", {"work_item_id":"w1","expected_revision":2}, "early")
+        first=self.core.handle(attempt)
+        self.assertEqual(first["error"]["code"], "OBLIGATIONS_OPEN")
+        self.core.handle(req("verify", {"work_item_id":"w1","expected_revision":2,
+            "action_id":"a1","outcome":"pass","evidence_refs":["test:proof"]}, "v"))
+        replay=self.core.handle(attempt)
+        self.assertEqual(replay, first)
+        done=self.core.handle(req("complete", {"work_item_id":"w1","expected_revision":3}, "new-complete"))
+        self.assertTrue(done["ok"])
+
+    def test_busy_database_returns_recoverable_error(self):
+        import sqlite3
+        self.core.db.execute("PRAGMA busy_timeout = 5")
+        blocker=sqlite3.connect(self.db, timeout=0.01, isolation_level=None)
+        blocker.execute("BEGIN IMMEDIATE")
+        try:
+            result=self.core.handle(req("start", {"work_item_id":"w1","objective":"busy"}, "busy"))
+            self.assertEqual(result["error"]["code"], "STORE_BUSY")
+        finally:
+            blocker.execute("ROLLBACK")
+            blocker.close()
+        retried=self.core.handle(req("start", {"work_item_id":"w1","objective":"busy"}, "busy"))
+        self.assertTrue(retried["ok"], retried)
+
+    def test_command_payload_rejects_unknown_fields(self):
+        invalid=req("resume", {"work_item_id":"w1", "extra":"not allowed"}, "extra")
+        result=self.core.handle(invalid)
+        self.assertEqual(result["error"]["code"], "INVALID_REQUEST")
 
     def test_invalid_version_and_command_are_explicit(self):
         invalid=self.core.handle({"schema_version":7})
