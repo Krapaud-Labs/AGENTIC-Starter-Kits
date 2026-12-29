@@ -4,7 +4,7 @@ Baseline : SHA `5d18f9e94bfba0a95d2140b8319737af38f1f8d6`.
 
 ## Profils de modèles déclarés
 
-Chaque kit possède cinq profils nommés `orchestration`, `coding`, `audit`, `critical` et `routine`, avec modèle, effort de raisonnement, fallback et finalité. Les manifestes définissent 18 valeurs `role_defaults` pour 19 agents recensés; `image-generation` n’a pas d’entrée dans ce tableau. Des overrides de risque low/elevated/critical sont définis. Cette absence est une lacune de configuration déclarée, pas la preuve qu’aucun fallback runtime n’existe.
+Chaque kit possède cinq profils nommés `orchestration`, `coding`, `audit`, `critical` et `routine`, avec modèle, effort de raisonnement, fallback et finalité. Chaque manifeste définit 18 valeurs `role_defaults` pour 19 agents recensés. `image-generation` n’a pas d’entrée dans les deux tableaux, Codex et Claude. Des overrides de risque low/elevated/critical sont définis. Cette lacune commune de configuration ne prouve pas qu’aucun fallback runtime n’existe.
 
 | Profil | Codex | Claude Code | Correspondance |
 |---|---|---|---|
