@@ -1,4 +1,4 @@
-# V3-001 — Revue ciblée de scripts racine à effet ou risque élevé
+# V3-001  :  Revue ciblée de scripts racine à effet ou risque élevé
 
 Baseline : SHA `5d18f9e94bfba0a95d2140b8319737af38f1f8d6`. Lecture statique des sources et des références de tests.
 
