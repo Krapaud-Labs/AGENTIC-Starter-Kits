@@ -1,4 +1,4 @@
-# V3-001 — Inventaire des modèles et outils configurés
+# V3-001  :  Inventaire des modèles et outils configurés
 
 Baseline : SHA `5d18f9e94bfba0a95d2140b8319737af38f1f8d6`.
 
