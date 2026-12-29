@@ -68,6 +68,36 @@ class CoreTests(unittest.TestCase):
         self.assertEqual(self.core.handle(hidden)["result"]["scope"]["worktree_id"], "a")
         self.assertEqual(self.core.event_count("same"), 2)
 
+    def test_dependency_list_boundary_255_valid_256_invalid(self):
+        self.core.handle(req("start", {"work_item_id":"w1","objective":"bounds"}, "s"))
+        roots=[{"action_id":"r"+str(i),"title":"R"+str(i)} for i in range(255)]
+        join={"action_id":"join","title":"Join","depends_on":["r"+str(i) for i in range(255)]}
+        accepted=self.core.handle(req("plan", {"work_item_id":"w1","expected_revision":1,
+            "actions":roots+[join]}, "max-deps"))
+        self.assertTrue(accepted["ok"], accepted)
+        self.core.handle(req("start", {"work_item_id":"w2","objective":"bounds"}, "s2"))
+        roots2=[{"action_id":"r"+str(i),"title":"R"+str(i)} for i in range(255)]
+        join2={"action_id":"join","title":"Join","depends_on":["r"+str(i) for i in range(255)]+["unknown"]}
+        rejected=self.core.handle(req("plan", {"work_item_id":"w2","expected_revision":1,
+            "actions":roots2+[join2]}, "too-many-deps"))
+        self.assertEqual(rejected["error"]["code"], "INVALID_PLAN")
+
+    def test_evidence_reference_boundary_256_valid_257_invalid(self):
+        self.core.handle(req("start", {"work_item_id":"w1","objective":"evidence bounds"}, "s"))
+        self.core.handle(req("plan", {"work_item_id":"w1","expected_revision":1,
+            "actions":[{"action_id":"a","title":"A"}]}, "p"))
+        refs=["proof:"+str(i) for i in range(256)]
+        accepted=self.core.handle(req("verify", {"work_item_id":"w1","expected_revision":2,
+            "action_id":"a","outcome":"pass","evidence_refs":refs}, "max-evidence"))
+        self.assertTrue(accepted["ok"], accepted)
+        self.core.handle(req("start", {"work_item_id":"w2","objective":"evidence bounds"}, "s2"))
+        self.core.handle(req("plan", {"work_item_id":"w2","expected_revision":1,
+            "actions":[{"action_id":"a","title":"A"}]}, "p2"))
+        refs.append("proof:256")
+        rejected=self.core.handle(req("verify", {"work_item_id":"w2","expected_revision":2,
+            "action_id":"a","outcome":"pass","evidence_refs":refs}, "too-many-evidence"))
+        self.assertEqual(rejected["error"]["code"], "INVALID_REQUEST")
+
     def test_plan_size_and_verify_action_id_are_bounded(self):
         self.core.handle(req("start", {"work_item_id":"w1","objective":"test"}, "s"))
         many=[{"action_id":"root","title":"Root"}]

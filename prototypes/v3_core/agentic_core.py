@@ -289,7 +289,7 @@ class Core:
             if action_id in seen:
                 raise ContractError("INVALID_PLAN", "action_id values must be unique")
             depends = action.get("depends_on", [])
-            if not isinstance(depends, list) or len(depends) > 256 or any(
+            if not isinstance(depends, list) or len(depends) > 255 or any(
                 not isinstance(x, str) or not x.strip() or len(x) > 128 for x in depends
             ):
                 raise ContractError("INVALID_PLAN", "depends_on must contain up to 256 valid action IDs")

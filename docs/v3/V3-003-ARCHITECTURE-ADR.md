@@ -87,3 +87,6 @@ Le JSON Schema décrit les contraintes locales des champs. Les invariants inter-
 
 
 Dans le contrat de scope, `worktree_id` absent et `null` ont la même identité persistante; une chaîne vide est invalide. Les tests de frontières et une course à deux connexions avec la même requête/clé vérifient que l'opération ne crée qu'un événement.
+
+
+Avec 256 actions maximum et aucune dépendance à soi-même, une action peut avoir au maximum 255 dépendances distinctes. Les références d'évidence sont limitées à 256 par vérification. La suite couvre les valeurs au maximum et juste au-delà.

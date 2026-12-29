@@ -19,3 +19,5 @@ Un `worktree_id` fourni participe à l'isolation du work item et de la clé d'id
 The JSON Schema files are syntax-checked with Python's JSON parser in this environment. A full third-party JSON Schema validator is not installed here, so semantic schema validation is not claimed as executed.
 
 An omitted `worktree_id` and explicit null are equivalent; an empty string is invalid. The same-request, same-key concurrent test exercises two SQLite connections and expects one committed event.
+
+The plan is limited to 256 actions and 255 unique dependencies per action; a verification accepts at most 256 evidence references. Tests cover each upper boundary and the first rejected value above it.

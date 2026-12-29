@@ -203,7 +203,7 @@
             "maxLength": 128,
             "pattern": "\\S"
           },
-          "maxItems": 256,
+          "maxItems": 255,
           "uniqueItems": true
         }
       }
