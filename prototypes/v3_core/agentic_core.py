@@ -143,9 +143,10 @@ class Core:
 
     @staticmethod
     def _error(request_id: Any, code: str, message: str) -> dict[str, Any]:
+        safe_request_id = request_id if isinstance(request_id, str) and request_id.strip() else "unknown"
         return {
             "schema_version": 1,
-            "request_id": request_id if isinstance(request_id, str) else "",
+            "request_id": safe_request_id,
             "ok": False,
             "error": {"code": code, "message": message},
         }

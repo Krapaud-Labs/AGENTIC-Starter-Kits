@@ -141,6 +141,7 @@ class CoreTests(unittest.TestCase):
     def test_invalid_version_and_command_are_explicit(self):
         invalid=self.core.handle({"schema_version":7})
         self.assertEqual(invalid["error"]["code"], "UNSUPPORTED_SCHEMA")
+        self.assertTrue(invalid["request_id"])
         unknown=self.core.handle(req("destroy", {}, "unknown"))
         self.assertEqual(unknown["error"]["code"], "UNKNOWN_COMMAND")
 
