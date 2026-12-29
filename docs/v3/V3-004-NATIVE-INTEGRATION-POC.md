@@ -52,6 +52,10 @@ Une preuve complète nécessite une session Claude Code autorisée par le propri
 
 Les scopes OAuth doivent être revus dans l’interface avant consentement. Cette passe n’a pas accordé les scopes, et le document ne les traite pas comme acceptés.
 
+## Provenance et limite d’audit
+
+Les sorties de commande et l’état de l’interface ont été observés pendant cette passe, mais aucun screenshot, export de log ni artefact signé n’a été conservé dans le dépôt. Le commit rend le compte rendu et sa méthode consultables; il ne permet pas à un reviewer distant de reproduire l’état local de VS Code. L’installation est corroborée par la sortie du Marketplace CLI consignée ci-dessus, tandis que l’écran de connexion reste une observation manuelle non exportée.
+
 ## Sources officielles
 
 - [Claude Code dans VS Code : installation, abonnement et démarrage](https://code.claude.com/docs/en/vs-code)
