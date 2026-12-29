@@ -17,7 +17,8 @@ Ces exemples ne suffisent pas à établir les écarts des 19 agents. L’absence
 
 ## Décision de preuve
 
-- Identité `ux-research` : correspondance confirmée, aucune anomalie de capacité démontrée.
-- Échantillons frontend et UX : adaptation de représentation détectée; équivalence des règles non automatisée.
-- Verdict global sur les 19 rôles : non établi.
-- Prochaine action : tableau champ par champ pour tous les rôles, avec citations de lignes et classification « équivalent », « adaptation moteur », « divergence » ou « non prouvé ».
+Cet audit d’échantillons est complété par la revue sémantique des 19 rôles dans `V3-001-ROLE-SKILL-CONTENT-COMPARISON.md`. Les observations frontend et UX restent des exemples de différences de représentation, pas une preuve d’équivalence globale.
+
+- Identité `ux-research` : correspondance confirmée; le nom du fichier Claude utilise un underscore.
+- Champs structurés Codex et prose Claude : leur équivalence doit être évaluée rôle par rôle et ne se déduit pas de leur forme.
+- Le comportement des extensions et la sélection effective des modèles restent non prouvés.
