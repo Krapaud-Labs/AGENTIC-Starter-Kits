@@ -76,8 +76,8 @@ class Core:
     def _validate_envelope(request: Any) -> None:
         if not isinstance(request, dict):
             raise ContractError("INVALID_REQUEST", "Request must be an object")
-        if request.get("schema_version") != 1:
-            raise ContractError("UNSUPPORTED_SCHEMA", "schema_version must equal 1")
+        if not isinstance(request.get("schema_version"), int) or isinstance(request.get("schema_version"), bool) or request.get("schema_version") != 1:
+            raise ContractError("UNSUPPORTED_SCHEMA", "schema_version must equal integer 1")
         envelope_fields = {"schema_version", "request_id", "idempotency_key", "scope", "command", "payload"}
         if set(request) != envelope_fields:
             raise ContractError("INVALID_REQUEST", "request fields do not match the v1 envelope")

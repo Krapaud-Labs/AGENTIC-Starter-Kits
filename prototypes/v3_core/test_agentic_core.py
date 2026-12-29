@@ -95,6 +95,19 @@ class CoreTests(unittest.TestCase):
         retried=self.core.handle(req("start", {"work_item_id":"w1","objective":"busy"}, "busy"))
         self.assertTrue(retried["ok"], retried)
 
+    def test_boolean_schema_version_is_not_integer_one(self):
+        invalid=req("resume", {"work_item_id":"w1"}, "bool-version")
+        invalid["schema_version"]=True
+        result=self.core.handle(invalid)
+        self.assertEqual(result["error"]["code"], "UNSUPPORTED_SCHEMA")
+
+    def test_boolean_revision_is_rejected(self):
+        self.core.handle(req("start", {"work_item_id":"w1","objective":"test"}, "s"))
+        invalid=req("plan", {"work_item_id":"w1","expected_revision":True,
+            "actions":[{"action_id":"a","title":"A"}]}, "bool-revision")
+        result=self.core.handle(invalid)
+        self.assertEqual(result["error"]["code"], "INVALID_REQUEST")
+
     def test_command_payload_rejects_unknown_fields(self):
         invalid=req("resume", {"work_item_id":"w1", "extra":"not allowed"}, "extra")
         result=self.core.handle(invalid)
