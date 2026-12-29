@@ -16,7 +16,7 @@ Cette passe confirme un usage natif de Codex avec Goal et sous-agents dans la se
 
 | Capacité | Codex | Claude Code | Résultat |
 |---|---|---|---|
-| Extension VS Code détectée | Le panneau Codex est présent dans VS Code. | L’extension Marketplace `anthropic.claude-code` v2.1.358 a été installée et son panneau Sessions s’est ouvert. | Installation et activation de l’interface observées. |
+| Extension VS Code détectée | Le panneau Codex est présent dans VS Code. | L’extension Marketplace `anthropic.claude-code` v2.1.358 a été installée et son panneau Sessions s’est ouvert. | Extension installée et panneau Sessions affiché; aucune session authentifiée. |
 | Démarrer/reprendre un travail natif | Le fil Codex courant expose le Goal natif; l’outil natif a confirmé le Goal V3 actif. | Non testé. L’extension affiche l’écran de connexion avant toute session. | Codex observé dans ce fil; Claude non vérifié. |
 | État de session / Goal | L’outil natif de lecture Goal a retourné le Goal actif. | Non testé. | Non équivalent tant que l’authentification Claude n’est pas effectuée. |
 | Délégation de spécialistes | Deux spécialistes natifs ont été réellement lancés pour les vérifications Codex et Claude; leurs résultats ont été reçus séparément. | Non testé. | Le système de sous-agents observé est celui du fil Codex; aucune délégation Claude n’est revendiquée. |
@@ -34,7 +34,7 @@ La présence de l’extension, son ouverture et son écran de connexion ne prouv
 2. Installation depuis le Marketplace officiel : `code --install-extension anthropic.claude-code` a confirmé `anthropic.claude-code v2.1.358` installé.
 3. Le CLI a aussi signalé un refus EPERM en créant un répertoire de logs VS Code. L’installation s’est néanmoins terminée avec succès et la commande a listé l’extension. Ce refus de logs ne prouve pas l’échec du composant.
 4. Le panneau Claude Code « Sessions » s’est chargé. Il affichait « No sessions yet ».
-5. Le démarrage d’une session a proposé « Claude.ai subscription », « Anthropic Console » et « Bedrock, Foundry, or Vertex ».
+5. L’action New Session a ouvert l’écran de connexion, qui proposait « Claude.ai subscription », « Anthropic Console » et « Bedrock, Foundry, or Vertex ».
 6. Après sélection de « Claude.ai subscription », VS Code a demandé l’ouverture d’une page d’autorisation externe. Le contenu visible de la requête indiquait notamment les scopes `org:create_api_key`, `user:inference`, `user:mcp_servers`, `user:plugins` et `org:desktop_config`.
 7. L’ouverture a été annulée. Aucun identifiant n’a été saisi, aucun code n’a été reçu ou collé et aucune autorisation n’a été accordée. Aucun appel de modèle Claude n’a été effectué.
 
@@ -54,11 +54,11 @@ Les scopes OAuth doivent être revus dans l’interface avant consentement. Cett
 
 ## Sources officielles
 
-- [Claude Code : présentation et démarrage dans VS Code](https://code.claude.com/docs/en/overview)
+- [Claude Code dans VS Code : installation, abonnement et démarrage](https://code.claude.com/docs/en/vs-code)
 - [Claude Code pour VS Code sur le Marketplace officiel](https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code)
 - [Extension Codex dans l’IDE, documentation OpenAI](https://openai.com/index/introducing-upgrades-to-codex/)
 
-Les sources officielles décrivent les produits. Elles ne remplacent pas les observations d’exécution consignées dans ce rapport.
+Les pages officielles ont été ouvertes et relues pendant cette passe. Elles confirment les prérequis, l’option d’abonnement, le flux de connexion et les fonctions publiées, mais elles ne remplacent pas une observation d’exécution authentifiée.
 
 ## Statut de V3-004
 
