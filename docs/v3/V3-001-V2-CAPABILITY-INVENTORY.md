@@ -50,6 +50,57 @@ Le dépôt contient 626 fichiers suivis. Comptages de l’arbre : distribution C
 | INC-09 | Restrictions d’environnement et outil indisponible | tool registry, preflight, policies, tests sync/sandbox | permission refusée, DNS indisponible, binaire absent, socket refusé; fallback borné et statut NOT PROVEN | à reproduire |
 | INC-10 | Annulation et changement de demande | cancel-goal, session isolation, interactive input, tests | annuler, nouvelle demande indépendante, question en attente, reprise d’un ancien item; aucun Goal annulé réactivé | à reproduire |
 
+## Couverture du catalogue CAT par les cartes du backlog
+
+Source : bodies GitHub relus sur les issues #1065–#1106 le 2026-12-29. Cette table indexe le découpage déjà présent; elle ne recrée ni ne modifie les cartes.
+
+| Carte | Issue | Identifiants CAT déclarés |
+|---|---:|---|
+| V3-001 | #1065 | — |
+| V3-002 | #1066 | — |
+| V3-003 | #1068 | — |
+| V3-004 | #1067 | — |
+| V3-005 | #1071 | CAT-138 |
+| V3-006 | #1070 | CAT-001, CAT-002, CAT-003, CAT-004 |
+| V3-007 | #1069 | CAT-005, CAT-006, CAT-007, CAT-008 |
+| V3-008 | #1072 | CAT-009, CAT-010, CAT-011, CAT-012 |
+| V3-009 | #1074 | CAT-013, CAT-014, CAT-015, CAT-016 |
+| V3-010 | #1073 | CAT-017, CAT-018, CAT-019, CAT-020 |
+| V3-011 | #1076 | CAT-021, CAT-022, CAT-023, CAT-024 |
+| V3-012 | #1077 | CAT-025, CAT-026, CAT-027, CAT-028 |
+| V3-013 | #1075 | CAT-029, CAT-030, CAT-031, CAT-032 |
+| V3-014 | #1080 | CAT-033, CAT-034, CAT-035, CAT-036 |
+| V3-015 | #1078 | CAT-037, CAT-038, CAT-039, CAT-040 |
+| V3-016 | #1079 | CAT-041, CAT-042, CAT-043, CAT-044 |
+| V3-017 | #1082 | CAT-045, CAT-046, CAT-047, CAT-048 |
+| V3-018 | #1081 | CAT-049, CAT-050, CAT-051, CAT-052 |
+| V3-019 | #1083 | CAT-053, CAT-054, CAT-055, CAT-056 |
+| V3-020 | #1085 | CAT-057, CAT-058, CAT-059, CAT-060 |
+| V3-021 | #1086 | CAT-061, CAT-062, CAT-063, CAT-064 |
+| V3-022 | #1084 | CAT-065, CAT-066, CAT-067, CAT-068 |
+| V3-023 | #1089 | CAT-069, CAT-070, CAT-071, CAT-072 |
+| V3-024 | #1088 | CAT-073, CAT-074, CAT-075, CAT-076 |
+| V3-025 | #1087 | CAT-077, CAT-078, CAT-079, CAT-080 |
+| V3-026 | #1090 | CAT-081, CAT-082, CAT-083, CAT-084 |
+| V3-027 | #1092 | CAT-085, CAT-086, CAT-087, CAT-088 |
+| V3-028 | #1091 | CAT-089, CAT-090, CAT-091, CAT-092 |
+| V3-029 | #1093 | CAT-093, CAT-094, CAT-095, CAT-096 |
+| V3-030 | #1094 | CAT-097, CAT-098, CAT-099, CAT-100 |
+| V3-031 | #1095 | CAT-101, CAT-102, CAT-103, CAT-104 |
+| V3-032 | #1097 | CAT-105, CAT-106, CAT-107, CAT-108 |
+| V3-033 | #1098 | CAT-109, CAT-110, CAT-111, CAT-112 |
+| V3-034 | #1096 | CAT-113, CAT-114, CAT-115, CAT-116 |
+| V3-035 | #1100 | CAT-117, CAT-118, CAT-119, CAT-120 |
+| V3-036 | #1101 | CAT-121, CAT-122, CAT-123, CAT-124 |
+| V3-037 | #1099 | CAT-125, CAT-126, CAT-127, CAT-128 |
+| V3-038 | #1102 | CAT-129, CAT-130, CAT-131, CAT-132 |
+| V3-039 | #1103 | CAT-133, CAT-134, CAT-135, CAT-136 |
+| V3-040 | #1104 | CAT-137, CAT-138, CAT-139, CAT-140 |
+| V3-041 | #1106 | CAT-141, CAT-142, CAT-143, CAT-144 |
+| V3-042 | #1105 | — |
+
+Contrôle de couverture : 144 identifiants CAT distincts détectés sur les 144 attendus; manquants : aucun. Chevauchements : CAT-138 (2 cartes). Les cartes fondation V3-001 à V3-004 et la validation finale V3-042 n’ont pas de CAT directement assigné dans leur body; elles couvrent le socle et la livraison. Le contenu exact des critères reste dans chaque issue.
+
 ## Décisions de migration
 
 Aucune capacité n’est encore marquée « transférée ». Pour chaque ligne, la porte MIG-002 doit ajouter la preuve comportementale V2, les écarts et risques vérifiés, la décision (reprendre/améliorer/remplacer/déprécier), le test V3 et une comparaison avant/après. Les dix scénarios d’incident sont des plans de reproduction, pas des résultats PASS.
