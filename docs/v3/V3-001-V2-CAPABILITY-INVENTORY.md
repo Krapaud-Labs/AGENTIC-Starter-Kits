@@ -129,6 +129,32 @@ Source : bodies GitHub relus sur les issues #1065–#1106 le 2026-12-29. Cette t
 
 Contrôle de couverture : 144 identifiants CAT distincts détectés sur les 144 attendus; manquants : aucun. Chevauchements : CAT-138 (2 cartes). Les cartes fondation V3-001 à V3-004 et la validation finale V3-042 n’ont pas de CAT directement assigné dans leur body; elles couvrent le socle et la livraison. Le contenu exact des critères reste dans chaque issue.
 
+## Trace initiale CAP vers le backlog V3
+
+Ce croisement relie chaque capacité recensée aux lots existants et à leurs CAT, d’après les titres et critères actuels des 42 issues. Il s’agit d’une orientation d’inventaire : la validation de chaque correspondance au niveau des critères et des implémentations reste à faire dans les cartes concernées.
+
+| CAP | Issues de couverture et CAT | Orientation de migration à auditer |
+|---|---|---|
+| CAP-001 | V3-036 #1101 (CAT-121 à CAT-124), V3-037 #1099 (CAT-125 à CAT-128) | Préserver l’installation shared unique; renforcer l’intégrité physique, l’idempotence et le rollback avant transfert. |
+| CAP-002 | V3-004 #1067 (fondation native, sans CAT), V3-006 #1070 (CAT-001 à CAT-004), V3-036 #1101 (CAT-121 à CAT-124) | Garder les entrées propres à chaque moteur; valider les liens et ne pas réécrire une entrée déjà conforme. |
+| CAP-003 | V3-004 #1067 (fondation native, sans CAT), V3-006 #1070 (CAT-001 à CAT-004), V3-024 #1088 (CAT-073 à CAT-076) | Préserver des adaptateurs séparés; prouver les événements natifs disponibles et distinguer leurs fixtures. |
+| CAP-004 | V3-008 #1072 (CAT-009 à CAT-012), V3-009 #1074 (CAT-013 à CAT-016), V3-012 #1077 (CAT-025 à CAT-028) | Préserver séparément Goal natif, runtime local et work item; rendre la récupération canonique et idempotente. |
+| CAP-005 | V3-008 #1072 (CAT-009 à CAT-012), V3-020 #1085 (CAT-057 à CAT-060), V3-021 #1086 (CAT-061 à CAT-064), V3-040 #1104 (CAT-137 à CAT-140) | Garder un schéma versionné et une seule tâche courante vérifiable; migrer les registres sans effacer l’historique. |
+| CAP-006 | V3-010 #1073 (CAT-017 à CAT-020), V3-011 #1076 (CAT-021 à CAT-024), V3-034 #1096 (CAT-113 à CAT-116) | Préserver l’orchestration spécialisée; ne compter que les délégations observées et éviter les agents concurrents sur les mêmes fichiers. |
+| CAP-007 | V3-010 #1073 (CAT-017 à CAT-020), V3-011 #1076 (CAT-021 à CAT-024), V3-038 #1102 (CAT-129 à CAT-132) | Garder les rôles distincts; normaliser leur contrat inter-moteur après comparaison sémantique et tests. |
+| CAP-008 | V3-004 #1067 (fondation native, sans CAT), V3-011 #1076 (CAT-021 à CAT-024), V3-038 #1102 (CAT-129 à CAT-132) | Conserver les intentions de skills; corriger les identifiants en collision et démontrer l’invocation au lieu de déduire l’activation de la présence. |
+| CAP-009 | V3-005 #1071 (CAT-138), V3-036 #1101 (CAT-121 à CAT-124), V3-037 #1099 (CAT-125 à CAT-128) | Préserver la synchronisation transactionnelle; contrôler release physique, manifeste, liens, empreintes et rollback. |
+| CAP-010 | V3-006 #1070 (CAT-001 à CAT-004), V3-032 #1097 (CAT-105 à CAT-108), V3-036 #1101 (CAT-121 à CAT-124) | Garder le registre central; séparer outil installé, service actif, permission et intégration réellement disponible. |
+| CAP-011 | V3-022 #1084 (CAT-065 à CAT-068), V3-023 #1089 (CAT-069 à CAT-072), V3-042 #1105 (validation finale, sans CAT) | Préserver le GitFlow et les protections CI; l’autorisation de promotion vers main reste distincte. |
+| CAP-012 | V3-020 #1085 (CAT-057 à CAT-060), V3-021 #1086 (CAT-061 à CAT-064) | Conserver les adaptateurs de suivi; rendre chaque mutation idempotente et vérifier l’état distant après écriture. |
+| CAP-013 | V3-022 #1084 (CAT-065 à CAT-068), V3-024 #1088 (CAT-073 à CAT-076), V3-026 #1090 (CAT-081 à CAT-084) | Conserver la provenance des preuves; lier source, SHA, build servi, route, viewport et capture fraîche. |
+| CAP-014 | V3-012 #1077 (CAT-025 à CAT-028), V3-013 #1075 (CAT-029 à CAT-032) | Garder une identité de question stable et une réponse persistante; prévoir un fallback texte sans approbation implicite. |
+| CAP-015 | V3-009 #1074 (CAT-013 à CAT-016), V3-012 #1077 (CAT-025 à CAT-028) | Préserver l’annulation comme état terminal distinct de la livraison, sans réactivation silencieuse. |
+| CAP-016 | V3-030 #1094 (CAT-097 à CAT-100), V3-031 #1095 (CAT-101 à CAT-104), V3-032 #1097 (CAT-105 à CAT-108) | Maintenir permissions minimales et anonymisation; ne pas relâcher les garde-fous pour compenser une limite d’outil. |
+| CAP-017 | V3-035 #1100 (CAT-117 à CAT-120) | Garder l’observabilité facultative et sans service payant imposé; distinguer configuration et ingestion réelle. |
+| CAP-018 | V3-040 #1104 (CAT-137 à CAT-140), V3-041 #1106 (CAT-141 à CAT-144), V3-042 #1105 (validation finale, sans CAT) | Préserver une référence documentaire canonique; valider les exemples, versions et preuves de release. |
+| CAP-019 | V3-015 #1078 (CAT-037 à CAT-040), V3-034 #1096 (CAT-113 à CAT-116), V3-035 #1100 (CAT-117 à CAT-120) | Garder les mesures vérifiables et réduire les répétitions; ne pas fabriquer de compteurs ou de coûts indisponibles. |
+
 ## Décisions de migration
 
 Aucune capacité n’est encore marquée « transférée ». Pour chaque ligne, la porte MIG-002 doit ajouter la preuve comportementale V2, les écarts et risques vérifiés, la décision (reprendre/améliorer/remplacer/déprécier), le test V3 et une comparaison avant/après. Les dix scénarios d’incident sont des plans de reproduction, pas des résultats PASS.
