@@ -25,12 +25,10 @@ La parité des noms et du contrat partagé ne prouve pas la parité des rôles :
 
 Aucun test d’intégration natif Codex ou Claude Code n’a été exécuté dans cette vérification. Les adaptations propres à chaque plateforme doivent être distinguées des écarts accidentels.
 
-## Suite nécessaire pour clôturer cette partie
+## État de la comparaison statique
 
-1. Comparer les 19 rôles champ par champ : responsabilités, exclusions, outils, modèle, effort, prérequis, sorties et critères de fin.
-2. Comparer les 15 skills par contenu et références de fichiers.
-3. Relier chaque hook et script à sa capacité, sa politique et ses tests.
-4. Exécuter les contrôles de parité pertinents, inspecter leur code et documenter les faux positifs ou angles morts.
-5. Compléter la matrice principale avant toute décision de transfert V3.
+La comparaison sémantique des 19 rôles et des 15 skills est maintenant consignée dans `V3-001-ROLE-SKILL-CONTENT-COMPARISON.md`. Elle identifie des écarts de structure et de détail, dont une divergence importante dans la définition SEO et un nom interne de skill Claude dupliqué. Le présent fichier reste le constat structurel initial, pas le verdict de parité complète.
 
-Statut : preuve structurelle initiale vérifiée; audit sémantique et comportemental incomplet.
+Restent à relier au niveau de chaque adaptateur : hooks, scripts, politiques, modèles et critères d’arrêt, puis à vérifier les assertions de leurs tests. L’activation des agents/skills, la sélection effective des modèles et l’ordre réel des événements dans les extensions restent `NOT PROVEN`. Les valeurs des modèles et niveaux d’effort sont propres à chaque moteur et ne sont pas déclarées équivalentes.
+
+Statut : inventaire structurel vérifié; comparaison statique des rôles et skills documentée; comportement natif et parité complète des adaptateurs non établis.
