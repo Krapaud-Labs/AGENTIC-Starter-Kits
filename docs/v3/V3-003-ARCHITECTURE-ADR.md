@@ -84,3 +84,6 @@ Le contrat applique aussi des bornes d'entrée (identifiants, objectif, taille d
 
 
 Le JSON Schema décrit les contraintes locales des champs. Les invariants inter-éléments du plan (identifiants d'action uniques, dépendances existantes, absence de cycles) sont des règles sémantiques appliquées par le moteur et ne sont pas exprimées intégralement par ce JSON Schema.
+
+
+Dans le contrat de scope, `worktree_id` absent et `null` ont la même identité persistante; une chaîne vide est invalide. Les tests de frontières et une course à deux connexions avec la même requête/clé vérifient que l'opération ne crée qu'un événement.

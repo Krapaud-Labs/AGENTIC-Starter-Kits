@@ -161,6 +161,59 @@ class CoreTests(unittest.TestCase):
             "action_id":"a","outcome":"pass","evidence_refs":[" "]}, "v"))
         self.assertEqual(result["error"]["code"], "INVALID_REQUEST")
 
+    def test_scope_and_identifiers_match_schema_boundaries(self):
+        scope={"project_id":"p"*256,"conversation_id":"c"*256,"worktree_id":"w"*256}
+        valid=req("start", {"work_item_id":"i"*128,"objective":"x"*4096}, "k"*128)
+        valid["request_id"]="r"*128
+        valid["scope"]=scope
+        self.assertTrue(self.core.handle(valid)["ok"])
+        too_long=req("start", {"work_item_id":"i"*129,"objective":"valid"}, "long-id")
+        self.assertEqual(self.core.handle(too_long)["error"]["code"], "INVALID_REQUEST")
+        long_worktree=req("resume", {"work_item_id":"i"*128}, "long-tree")
+        long_worktree["scope"]={"project_id":"p1","conversation_id":"c1","worktree_id":"w"*257}
+        self.assertEqual(self.core.handle(long_worktree)["error"]["code"], "INVALID_SCOPE")
+
+    def test_omitted_and_null_worktree_share_persisted_identity(self):
+        omitted=req("start", {"work_item_id":"same","objective":"one"}, "omit")
+        self.assertTrue(self.core.handle(omitted)["ok"])
+        explicit_null=req("start", {"work_item_id":"same","objective":"two"}, "null")
+        explicit_null["scope"]["worktree_id"]=None
+        result=self.core.handle(explicit_null)
+        self.assertEqual(result["error"]["code"], "WORK_ITEM_EXISTS")
+
+    def test_action_and_evidence_length_boundaries(self):
+        actions=[{"action_id":"a"*128,"title":"t"*512}]
+        started=self.core.handle(req("start", {"work_item_id":"w1","objective":"test"}, "s"))
+        self.assertTrue(started["ok"])
+        plan=self.core.handle(req("plan", {"work_item_id":"w1","expected_revision":1,"actions":actions}, "p"))
+        self.assertTrue(plan["ok"])
+        invalid=req("verify", {"work_item_id":"w1","expected_revision":2,
+            "action_id":"a"*129,"outcome":"pass","evidence_refs":["proof"]}, "too-long-action")
+        self.assertEqual(self.core.handle(invalid)["error"]["code"], "INVALID_REQUEST")
+        invalid=req("verify", {"work_item_id":"w1","expected_revision":2,
+            "action_id":"a"*128,"outcome":"pass","evidence_refs":["e"*1025]}, "too-long-ref")
+        self.assertEqual(self.core.handle(invalid)["error"]["code"], "INVALID_REQUEST")
+
+    def test_concurrent_same_key_replays_one_committed_operation(self):
+        import threading
+        from concurrent.futures import ThreadPoolExecutor
+        barrier=threading.Barrier(2)
+        request=req("start", {"work_item_id":"w1","objective":"race"}, "race")
+
+        def worker():
+            core=Core(self.db)
+            try:
+                barrier.wait()
+                return core.handle(request)
+            finally:
+                core.close()
+
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            results=list(pool.map(lambda unused: worker(), range(2)))
+        self.assertEqual(results[0], results[1])
+        self.assertTrue(results[0]["ok"])
+        self.assertEqual(self.core.event_count("w1"), 1)
+
     def test_boolean_revision_is_rejected(self):
         self.core.handle(req("start", {"work_item_id":"w1","objective":"test"}, "s"))
         invalid=req("plan", {"work_item_id":"w1","expected_revision":True,

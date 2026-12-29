@@ -59,7 +59,8 @@
               "maxLength": 256,
               "pattern": "\\S"
             }
-          ]
+          ],
+          "description": "Optional isolated worktree identifier. Omitted and null are equivalent; empty strings are invalid."
         }
       }
     },

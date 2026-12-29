@@ -17,3 +17,5 @@ The architecture choice remains provisional pending V3-004 native proof and meas
 Un `worktree_id` fourni participe à l'isolation du work item et de la clé d'idempotence. Sans worktree, le scope correspond au couple projet/conversation. Les références vides, payloads inattendus et plans ambigus sont refusés.
 
 The JSON Schema files are syntax-checked with Python's JSON parser in this environment. A full third-party JSON Schema validator is not installed here, so semantic schema validation is not claimed as executed.
+
+An omitted `worktree_id` and explicit null are equivalent; an empty string is invalid. The same-request, same-key concurrent test exercises two SQLite connections and expects one committed event.

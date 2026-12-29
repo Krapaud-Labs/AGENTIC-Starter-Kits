@@ -137,6 +137,8 @@ class Core:
             or len(payload["objective"]) > 4096
         ):
             raise ContractError("INVALID_REQUEST", "objective must contain 1 to 4096 characters")
+        if command == "verify":
+            Core._required_text(payload, "action_id")
         if command == "verify" and payload["outcome"] not in {"pass", "fail"}:
             raise ContractError("INVALID_REQUEST", "outcome must be pass or fail")
         if command == "verify" and (
