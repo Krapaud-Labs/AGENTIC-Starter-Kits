@@ -36,31 +36,31 @@ La vérification sémantique doit extraire et comparer pour chaque rôle : missi
 
 ## Audit sémantique des 19 agents
 
-Une revue spécialisée statique a comparé les 19 paires de définitions, le contrat global, les index et les déclarations de skills. Elle établit des différences de représentation et de contenu, pas le comportement effectif des deux moteurs.
+Une revue spécialisée a comparé les 19 paires de définitions à la baseline. Les références ci-dessous pointent vers les lignes réellement examinées. « Adaptation » signifie que l’intention est présente mais encodée différemment, notamment en prose Claude plutôt qu’en champs Codex structurés.
 
-| Rôle | Constat comparatif |
-|---|---|
-| accessibilite | Intention commune. Codex structure entrées, livrables et refus; Claude les exprime plus brièvement en prose. Équivalence complète non démontrée. |
-| auditeur | Indépendance et preuves présentes dans les deux. Codex formalise les sorties et refus; Claude ajoute des consignes en prose. |
-| backend | Périmètre commun. Les artefacts et interdictions sont structurés dans Codex et davantage rédigés en prose dans Claude. |
-| concepteur | Intention de conception commune. Les portes sont structurées dans Codex; Claude décrit davantage le déroulé. |
-| conformite | Applicabilité et preuve présentes des deux côtés; différence de structure, parité détaillée non démontrée. |
-| coordinateur | Rôle commun. La définition Claude est sensiblement plus longue et comporte des directives opérationnelles additionnelles; le contrat Codex expose plusieurs contraintes comme champs structurés. |
-| cybersecurite | Périmètre commun. Codex structure escalade, sorties et refus; Claude les formule en prose. |
-| data | Périmètre commun. Codex détaille migrations, intégrité et refus sous forme structurée; Claude est plus bref. |
-| devops | Périmètre commun. Codex rend les sorties et restrictions explicites en champs; Claude utilise surtout la prose. |
-| documentation | Périmètre commun. Les livrables et refus sont structurés dans Codex et moins détaillés dans le fichier Claude. |
-| frontend | Claude ajoute des instructions détaillées sur la composition, la structure, les preuves Playwright et la cadence des audits. Codex expose une partie des exigences sous forme de champs structurés, sans texte équivalent pour chaque consigne. |
-| image-generation | Intention commune de qualité et provenance. Claude ajoute des vérifications explicites de rendu, zoom, mode sombre et mobile; Codex exige notamment variantes responsive et preuves visuelles. |
-| juriste | Précautions et sources présentes des deux côtés. Codex exige explicitement juridiction et sources officielles datées; Claude formule ces attentes en prose. |
-| performance | Périmètre commun; Claude ne reprend pas explicitement la limitation Codex qui restreint les analyses rapides au chemin concerné. |
-| produit | Périmètre commun; Claude ne reprend pas explicitement la limitation Codex des analyses rapides au périmètre de la carte. |
-| qa | Forte proximité sur audit ciblé versus complet et Playwright pour les preuves visuelles. Codex référence en plus la politique de preuve visuelle dans les lectures requises. |
-| release | Forte proximité sur livraison et GitFlow; les restrictions sont plus structurées côté Codex. |
-| seo | Divergence importante au niveau des définitions de rôle : Claude détaille des audits séparés SEO/GEO/E-E-A-T, l'état initial, la recherche et la transmission au frontend. Codex définit sorties, interdictions et politiques, mais ne décrit pas dans ce fichier un workflow aussi détaillé. Cela ne prouve pas que le reste du kit ne couvre pas ces besoins. |
-| ux-research | Intention commune; Claude ne reprend pas explicitement la limitation Codex qui circonscrit la recherche rapide au parcours concerné. |
+| Rôle | Preuve Codex | Preuve Claude | Classement et constat |
+|---|---|---|---|
+| accessibilite | `agents/accessibilite.toml:10-12` | `agents/accessibilite.md:8-10` | ADAPTATION. Cadence et livrables présents dans les deux; modèle Codex `gpt-5.6-terra`, Claude `sonnet`. |
+| auditeur | `agents/auditeur.toml:10-13` | `agents/auditeur.md:9-11` | ADAPTATION. Sorties et déclencheurs structurés dans Codex, exprimés en prose dans Claude; Claude ajoute des consignes visuelles. |
+| backend | `agents/backend.toml:9-12` | `agents/backend.md:7-9` | ADAPTATION. Portée, cas négatifs et migrations se recoupent; les champs `execution_rule`, `must_produce` et `forbidden` Codex n’ont pas d’équivalents structurés dans Claude. |
+| concepteur | `agents/concepteur.toml:9-11` | `agents/concepteur.md:7-9` | ADAPTATION. Mission proche, livrables et limites formulés différemment; modèle Codex `gpt-5.6-sol`, Claude `opus`. |
+| conformite | `agents/conformite.toml:9-12` | `agents/conformite.md:8-10` | ADAPTATION. Même limitation de périmètre, sorties formalisées différemment. |
+| coordinateur | `agents/coordinateur.toml:7-12` | `agents/coordinateur.md:8-22` | DIVERGENCE. Claude ajoute des règles opérationnelles de continuité et d’état runtime; Codex rend plus de contraintes directement structurées. Modèles `gpt-5.6-sol` et `opus`; Claude ne déclare pas de liste `skills` en frontmatter. |
+| cybersecurite | `agents/cybersecurite.toml:9-13` | `agents/cybersecurite.md:7-9` | ADAPTATION. Blocage critique présent des deux côtés; `can_block_critical_risk` est un champ structuré uniquement dans Codex. |
+| data | `agents/data.toml:9-12` | `agents/data.md:8-10` | ADAPTATION. Le contrôle ciblé et les livrables propres aux données sont plus explicites dans Codex. |
+| devops | `agents/devops.toml:9-12` | `agents/devops.md:8-10` | EQUIVALENT-INTENT. Même portée d’outillage/livraison, règle structurée dans Codex et écrite en prose dans Claude. |
+| documentation | `agents/documentation.toml:9-12` | `agents/documentation.md:8-10` | DIVERGENCE. Claude ne reprend pas explicitement la cadence Codex qui limite une correction aux documents concernés et conditionne la consolidation globale. |
+| frontend | `agents/frontend.toml:9-13` | `agents/frontend.md:8-20` | ADAPTATION. La cadence d’audit est présente dans les deux, structurée dans Codex et détaillée en prose dans Claude; Claude ajoute des contrôles visuels et médias. |
+| image-generation | `agents/image-generation.toml:7-11` | `agents/image-generation.md:13-19` | ADAPTATION. Provenance et variantes présentes; Claude ajoute les vérifications zoom, mode sombre et mobile. |
+| juriste | `agents/juriste.toml:9-12` | `agents/juriste.md:8-10` | EQUIVALENT-INTENT. Juridiction, dates et prudence présentes des deux côtés; modèle propre à chaque moteur. |
+| performance | `agents/performance.toml:9-12` | `agents/performance.md:8-10` | DIVERGENCE. Claude ne précise pas la règle Codex de mesure ciblée ni le déclencheur d’audit global. |
+| produit | `agents/produit.toml:9-12` | `agents/produit.md:8-10` | DIVERGENCE. Claude ne précise pas le cadrage à la carte ni le déclencheur d’audit global présent dans Codex. |
+| qa | `agents/qa.toml:9-12` | `agents/qa.md:8-12` | ADAPTATION. Cadence ciblée et Playwright présents des deux côtés; politique de preuve visuelle explicitement requise dans les lectures Codex. |
+| release | `agents/release.toml:9-12` | `agents/release.md:8-10` | EQUIVALENT-INTENT. Portée GitFlow/livraison similaire, structure différente. |
+| seo | `agents/seo.toml:6-11` | `agents/seo.md:5,8-12` | DIVERGENCE importante. Claude détaille SEO/GEO/E-E-A-T, baseline, recherche et handoff frontend; ce workflow n’est pas décrit avec le même détail dans le rôle Codex. Skills différentes : `quality-audit` et `web-research`. |
+| ux-research | `agents/ux_research.toml:9-12` | `agents/ux_research.md:8-10` | DIVERGENCE. Claude ne précise pas le ciblage du parcours ni le déclencheur d’audit global Codex. |
 
-Les modèles, efforts et profils sont des réglages propres aux plateformes. Ils ne sont pas déclarés équivalents et cette comparaison ne vérifie pas leur disponibilité, leur sélection ni leur application par les extensions. Le rôle `image-generation` existe dans les deux kits, mais il manque toujours à `role_defaults` de la configuration Codex relevée pendant l'inventaire.
+Les chemins ci-dessus sont relatifs à `starter-kit-codex/.codex/` pour les fichiers TOML et à `starter-kit-claude/.claude/` pour les fichiers Markdown. Les modèles et efforts sont propres aux moteurs; cette comparaison ne prouve ni disponibilité, ni sélection effective, ni coût. La revue porte sur les définitions et ne prouve pas l’application des instructions par les extensions.
 
 ## Audit des 15 skills
 
