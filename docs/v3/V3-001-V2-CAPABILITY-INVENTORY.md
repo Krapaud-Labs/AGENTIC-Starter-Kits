@@ -80,47 +80,49 @@ Cette correspondance complète les dix familles d’incidents ci-dessous. Elle n
 
 ## Couverture du catalogue CAT par les cartes du backlog
 
-Source : bodies GitHub relus sur les issues #1065–#1106 le 2026-12-29. Cette table indexe le découpage déjà présent; elle ne recrée ni ne modifie les cartes.
+Les identifiants V3 et CAT ci-dessous ont été relus directement dans les bodies des 42 issues existantes. Chaque numéro d’issue est lié à sa source distante afin de permettre une relecture. Les lignes sans CAT sont les deux cartes de fondation et la carte de validation finale.
+
+Source : bodies GitHub relus sur les issues [#1065](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1065)–#1106 le 2026-12-29. Cette table indexe le découpage déjà présent; elle ne recrée ni ne modifie les cartes.
 
 | Carte | Issue | Identifiants CAT déclarés |
 |---|---:|---|
-| V3-001 | #1065 |  :  |
-| V3-002 | #1066 |  :  |
-| V3-003 | #1068 |  :  |
-| V3-004 | #1067 |  :  |
-| V3-005 | #1071 | CAT-138 |
-| V3-006 | #1070 | CAT-001, CAT-002, CAT-003, CAT-004 |
-| V3-007 | #1069 | CAT-005, CAT-006, CAT-007, CAT-008 |
-| V3-008 | #1072 | CAT-009, CAT-010, CAT-011, CAT-012 |
-| V3-009 | #1074 | CAT-013, CAT-014, CAT-015, CAT-016 |
-| V3-010 | #1073 | CAT-017, CAT-018, CAT-019, CAT-020 |
-| V3-011 | #1076 | CAT-021, CAT-022, CAT-023, CAT-024 |
-| V3-012 | #1077 | CAT-025, CAT-026, CAT-027, CAT-028 |
-| V3-013 | #1075 | CAT-029, CAT-030, CAT-031, CAT-032 |
-| V3-014 | #1080 | CAT-033, CAT-034, CAT-035, CAT-036 |
-| V3-015 | #1078 | CAT-037, CAT-038, CAT-039, CAT-040 |
-| V3-016 | #1079 | CAT-041, CAT-042, CAT-043, CAT-044 |
-| V3-017 | #1082 | CAT-045, CAT-046, CAT-047, CAT-048 |
-| V3-018 | #1081 | CAT-049, CAT-050, CAT-051, CAT-052 |
-| V3-019 | #1083 | CAT-053, CAT-054, CAT-055, CAT-056 |
-| V3-020 | #1085 | CAT-057, CAT-058, CAT-059, CAT-060 |
-| V3-021 | #1086 | CAT-061, CAT-062, CAT-063, CAT-064 |
-| V3-022 | #1084 | CAT-065, CAT-066, CAT-067, CAT-068 |
-| V3-023 | #1089 | CAT-069, CAT-070, CAT-071, CAT-072 |
-| V3-024 | #1088 | CAT-073, CAT-074, CAT-075, CAT-076 |
-| V3-025 | #1087 | CAT-077, CAT-078, CAT-079, CAT-080 |
-| V3-026 | #1090 | CAT-081, CAT-082, CAT-083, CAT-084 |
-| V3-027 | #1092 | CAT-085, CAT-086, CAT-087, CAT-088 |
-| V3-028 | #1091 | CAT-089, CAT-090, CAT-091, CAT-092 |
-| V3-029 | #1093 | CAT-093, CAT-094, CAT-095, CAT-096 |
-| V3-030 | #1094 | CAT-097, CAT-098, CAT-099, CAT-100 |
-| V3-031 | #1095 | CAT-101, CAT-102, CAT-103, CAT-104 |
-| V3-032 | #1097 | CAT-105, CAT-106, CAT-107, CAT-108 |
-| V3-033 | #1098 | CAT-109, CAT-110, CAT-111, CAT-112 |
-| V3-034 | #1096 | CAT-113, CAT-114, CAT-115, CAT-116 |
+| V3-001 | [#1065](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1065) |  :  |
+| V3-002 | [#1066](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1066) |  :  |
+| V3-003 | [#1068](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1068) |  :  |
+| V3-004 | [#1067](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1067) |  :  |
+| V3-005 | [#1071](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1071) | CAT-138 |
+| V3-006 | [#1070](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1070) | CAT-001, CAT-002, CAT-003, CAT-004 |
+| V3-007 | [#1069](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1069) | CAT-005, CAT-006, CAT-007, CAT-008 |
+| V3-008 | [#1072](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1072) | CAT-009, CAT-010, CAT-011, CAT-012 |
+| V3-009 | [#1074](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1074) | CAT-013, CAT-014, CAT-015, CAT-016 |
+| V3-010 | [#1073](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1073) | CAT-017, CAT-018, CAT-019, CAT-020 |
+| V3-011 | [#1076](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1076) | CAT-021, CAT-022, CAT-023, CAT-024 |
+| V3-012 | [#1077](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1077) | CAT-025, CAT-026, CAT-027, CAT-028 |
+| V3-013 | [#1075](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1075) | CAT-029, CAT-030, CAT-031, CAT-032 |
+| V3-014 | [#1080](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1080) | CAT-033, CAT-034, CAT-035, CAT-036 |
+| V3-015 | [#1078](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1078) | CAT-037, CAT-038, CAT-039, CAT-040 |
+| V3-016 | [#1079](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1079) | CAT-041, CAT-042, CAT-043, CAT-044 |
+| V3-017 | [#1082](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1082) | CAT-045, CAT-046, CAT-047, CAT-048 |
+| V3-018 | [#1081](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1081) | CAT-049, CAT-050, CAT-051, CAT-052 |
+| V3-019 | [#1083](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1083) | CAT-053, CAT-054, CAT-055, CAT-056 |
+| V3-020 | [#1085](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1085) | CAT-057, CAT-058, CAT-059, CAT-060 |
+| V3-021 | [#1086](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1086) | CAT-061, CAT-062, CAT-063, CAT-064 |
+| V3-022 | [#1084](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1084) | CAT-065, CAT-066, CAT-067, CAT-068 |
+| V3-023 | [#1089](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1089) | CAT-069, CAT-070, CAT-071, CAT-072 |
+| V3-024 | [#1088](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1088) | CAT-073, CAT-074, CAT-075, CAT-076 |
+| V3-025 | [#1087](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1087) | CAT-077, CAT-078, CAT-079, CAT-080 |
+| V3-026 | [#1090](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1090) | CAT-081, CAT-082, CAT-083, CAT-084 |
+| V3-027 | [#1092](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1092) | CAT-085, CAT-086, CAT-087, CAT-088 |
+| V3-028 | [#1091](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1091) | CAT-089, CAT-090, CAT-091, CAT-092 |
+| V3-029 | [#1093](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1093) | CAT-093, CAT-094, CAT-095, CAT-096 |
+| V3-030 | [#1094](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1094) | CAT-097, CAT-098, CAT-099, CAT-100 |
+| V3-031 | [#1095](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1095) | CAT-101, CAT-102, CAT-103, CAT-104 |
+| V3-032 | [#1097](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1097) | CAT-105, CAT-106, CAT-107, CAT-108 |
+| V3-033 | [#1098](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1098) | CAT-109, CAT-110, CAT-111, CAT-112 |
+| V3-034 | [#1096](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1096) | CAT-113, CAT-114, CAT-115, CAT-116 |
 | V3-035 | #1100 | CAT-117, CAT-118, CAT-119, CAT-120 |
 | V3-036 | #1101 | CAT-121, CAT-122, CAT-123, CAT-124 |
-| V3-037 | #1099 | CAT-125, CAT-126, CAT-127, CAT-128 |
+| V3-037 | [#1099](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1099) | CAT-125, CAT-126, CAT-127, CAT-128 |
 | V3-038 | #1102 | CAT-129, CAT-130, CAT-131, CAT-132 |
 | V3-039 | #1103 | CAT-133, CAT-134, CAT-135, CAT-136 |
 | V3-040 | #1104 | CAT-137, CAT-138, CAT-139, CAT-140 |
@@ -135,25 +137,25 @@ Ce croisement relie chaque capacité recensée aux lots existants et à leurs CA
 
 | CAP | Issues de couverture et CAT | Orientation de migration à auditer |
 |---|---|---|
-| CAP-001 | V3-036 #1101 (CAT-121 à CAT-124), V3-037 #1099 (CAT-125 à CAT-128) | Préserver l’installation shared unique; renforcer l’intégrité physique, l’idempotence et le rollback avant transfert. |
-| CAP-002 | V3-004 #1067 (fondation native, sans CAT), V3-006 #1070 (CAT-001 à CAT-004), V3-036 #1101 (CAT-121 à CAT-124) | Garder les entrées propres à chaque moteur; valider les liens et ne pas réécrire une entrée déjà conforme. |
-| CAP-003 | V3-004 #1067 (fondation native, sans CAT), V3-006 #1070 (CAT-001 à CAT-004), V3-024 #1088 (CAT-073 à CAT-076) | Préserver des adaptateurs séparés; prouver les événements natifs disponibles et distinguer leurs fixtures. |
-| CAP-004 | V3-008 #1072 (CAT-009 à CAT-012), V3-009 #1074 (CAT-013 à CAT-016), V3-012 #1077 (CAT-025 à CAT-028) | Préserver séparément Goal natif, runtime local et work item; rendre la récupération canonique et idempotente. |
-| CAP-005 | V3-008 #1072 (CAT-009 à CAT-012), V3-020 #1085 (CAT-057 à CAT-060), V3-021 #1086 (CAT-061 à CAT-064), V3-040 #1104 (CAT-137 à CAT-140) | Garder un schéma versionné et une seule tâche courante vérifiable; migrer les registres sans effacer l’historique. |
-| CAP-006 | V3-010 #1073 (CAT-017 à CAT-020), V3-011 #1076 (CAT-021 à CAT-024), V3-034 #1096 (CAT-113 à CAT-116) | Préserver l’orchestration spécialisée; ne compter que les délégations observées et éviter les agents concurrents sur les mêmes fichiers. |
-| CAP-007 | V3-010 #1073 (CAT-017 à CAT-020), V3-011 #1076 (CAT-021 à CAT-024), V3-038 #1102 (CAT-129 à CAT-132) | Garder les rôles distincts; normaliser leur contrat inter-moteur après comparaison sémantique et tests. |
-| CAP-008 | V3-004 #1067 (fondation native, sans CAT), V3-011 #1076 (CAT-021 à CAT-024), V3-038 #1102 (CAT-129 à CAT-132) | Conserver les intentions de skills; corriger les identifiants en collision et démontrer l’invocation au lieu de déduire l’activation de la présence. |
-| CAP-009 | V3-005 #1071 (porte transversale de migration), V3-036 #1101 (CAT-121 à CAT-124), V3-037 #1099 (CAT-125 à CAT-128) | Préserver la synchronisation transactionnelle; contrôler release physique, manifeste, liens, empreintes et rollback. CAT-138 reste rattachée à la traçabilité documentaire CAP-018 et à la porte de migration, pas à la synchronisation. |
-| CAP-010 | V3-006 #1070 (CAT-001 à CAT-004), V3-032 #1097 (CAT-105 à CAT-108), V3-036 #1101 (CAT-121 à CAT-124) | Garder le registre central; séparer outil installé, service actif, permission et intégration réellement disponible. |
-| CAP-011 | V3-022 #1084 (CAT-065 à CAT-068), V3-023 #1089 (CAT-069 à CAT-072), V3-042 #1105 (validation finale, sans CAT) | Préserver le GitFlow et les protections CI; l’autorisation de promotion vers main reste distincte. |
-| CAP-012 | V3-020 #1085 (CAT-057 à CAT-060), V3-021 #1086 (CAT-061 à CAT-064) | Conserver les adaptateurs de suivi; rendre chaque mutation idempotente et vérifier l’état distant après écriture. |
-| CAP-013 | V3-022 #1084 (CAT-065 à CAT-068), V3-024 #1088 (CAT-073 à CAT-076), V3-026 #1090 (CAT-081 à CAT-084) | Conserver la provenance des preuves; lier source, SHA, build servi, route, viewport et capture fraîche. |
-| CAP-014 | V3-012 #1077 (CAT-025 à CAT-028), V3-013 #1075 (CAT-029 à CAT-032) | Garder une identité de question stable et une réponse persistante; prévoir un fallback texte sans approbation implicite. |
-| CAP-015 | V3-009 #1074 (CAT-013 à CAT-016), V3-012 #1077 (CAT-025 à CAT-028) | Préserver l’annulation comme état terminal distinct de la livraison, sans réactivation silencieuse. |
-| CAP-016 | V3-030 #1094 (CAT-097 à CAT-100), V3-031 #1095 (CAT-101 à CAT-104), V3-032 #1097 (CAT-105 à CAT-108) | Maintenir permissions minimales et anonymisation; ne pas relâcher les garde-fous pour compenser une limite d’outil. |
+| CAP-001 | V3-036 #1101 (CAT-121 à CAT-124), V3-037 [#1099](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1099) (CAT-125 à CAT-128) | Préserver l’installation shared unique; renforcer l’intégrité physique, l’idempotence et le rollback avant transfert. |
+| CAP-002 | V3-004 [#1067](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1067) (fondation native, sans CAT), V3-006 [#1070](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1070) (CAT-001 à CAT-004), V3-036 #1101 (CAT-121 à CAT-124) | Garder les entrées propres à chaque moteur; valider les liens et ne pas réécrire une entrée déjà conforme. |
+| CAP-003 | V3-004 [#1067](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1067) (fondation native, sans CAT), V3-006 [#1070](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1070) (CAT-001 à CAT-004), V3-024 [#1088](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1088) (CAT-073 à CAT-076) | Préserver des adaptateurs séparés; prouver les événements natifs disponibles et distinguer leurs fixtures. |
+| CAP-004 | V3-008 [#1072](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1072) (CAT-009 à CAT-012), V3-009 [#1074](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1074) (CAT-013 à CAT-016), V3-012 [#1077](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1077) (CAT-025 à CAT-028) | Préserver séparément Goal natif, runtime local et work item; rendre la récupération canonique et idempotente. |
+| CAP-005 | V3-008 [#1072](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1072) (CAT-009 à CAT-012), V3-020 [#1085](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1085) (CAT-057 à CAT-060), V3-021 [#1086](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1086) (CAT-061 à CAT-064), V3-040 #1104 (CAT-137 à CAT-140) | Garder un schéma versionné et une seule tâche courante vérifiable; migrer les registres sans effacer l’historique. |
+| CAP-006 | V3-010 [#1073](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1073) (CAT-017 à CAT-020), V3-011 [#1076](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1076) (CAT-021 à CAT-024), V3-034 [#1096](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1096) (CAT-113 à CAT-116) | Préserver l’orchestration spécialisée; ne compter que les délégations observées et éviter les agents concurrents sur les mêmes fichiers. |
+| CAP-007 | V3-010 [#1073](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1073) (CAT-017 à CAT-020), V3-011 [#1076](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1076) (CAT-021 à CAT-024), V3-038 #1102 (CAT-129 à CAT-132) | Garder les rôles distincts; normaliser leur contrat inter-moteur après comparaison sémantique et tests. |
+| CAP-008 | V3-004 [#1067](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1067) (fondation native, sans CAT), V3-011 [#1076](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1076) (CAT-021 à CAT-024), V3-038 #1102 (CAT-129 à CAT-132) | Conserver les intentions de skills; corriger les identifiants en collision et démontrer l’invocation au lieu de déduire l’activation de la présence. |
+| CAP-009 | V3-005 [#1071](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1071) (porte transversale de migration), V3-036 #1101 (CAT-121 à CAT-124), V3-037 [#1099](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1099) (CAT-125 à CAT-128) | Préserver la synchronisation transactionnelle; contrôler release physique, manifeste, liens, empreintes et rollback. CAT-138 reste rattachée à la traçabilité documentaire CAP-018 et à la porte de migration, pas à la synchronisation. |
+| CAP-010 | V3-006 [#1070](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1070) (CAT-001 à CAT-004), V3-032 [#1097](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1097) (CAT-105 à CAT-108), V3-036 #1101 (CAT-121 à CAT-124) | Garder le registre central; séparer outil installé, service actif, permission et intégration réellement disponible. |
+| CAP-011 | V3-022 [#1084](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1084) (CAT-065 à CAT-068), V3-023 [#1089](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1089) (CAT-069 à CAT-072), V3-042 #1105 (validation finale, sans CAT) | Préserver le GitFlow et les protections CI; l’autorisation de promotion vers main reste distincte. |
+| CAP-012 | V3-020 [#1085](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1085) (CAT-057 à CAT-060), V3-021 [#1086](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1086) (CAT-061 à CAT-064) | Conserver les adaptateurs de suivi; rendre chaque mutation idempotente et vérifier l’état distant après écriture. |
+| CAP-013 | V3-022 [#1084](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1084) (CAT-065 à CAT-068), V3-024 [#1088](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1088) (CAT-073 à CAT-076), V3-026 [#1090](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1090) (CAT-081 à CAT-084) | Conserver la provenance des preuves; lier source, SHA, build servi, route, viewport et capture fraîche. |
+| CAP-014 | V3-012 [#1077](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1077) (CAT-025 à CAT-028), V3-013 [#1075](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1075) (CAT-029 à CAT-032) | Garder une identité de question stable et une réponse persistante; prévoir un fallback texte sans approbation implicite. |
+| CAP-015 | V3-009 [#1074](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1074) (CAT-013 à CAT-016), V3-012 [#1077](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1077) (CAT-025 à CAT-028) | Préserver l’annulation comme état terminal distinct de la livraison, sans réactivation silencieuse. |
+| CAP-016 | V3-030 [#1094](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1094) (CAT-097 à CAT-100), V3-031 [#1095](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1095) (CAT-101 à CAT-104), V3-032 [#1097](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1097) (CAT-105 à CAT-108) | Maintenir permissions minimales et anonymisation; ne pas relâcher les garde-fous pour compenser une limite d’outil. |
 | CAP-017 | V3-035 #1100 (CAT-117 à CAT-120) | Garder l’observabilité facultative et sans service payant imposé; distinguer configuration et ingestion réelle. |
 | CAP-018 | V3-040 #1104 (CAT-137 à CAT-140), V3-041 #1106 (CAT-141 à CAT-144), V3-042 #1105 (validation finale, sans CAT) | Préserver une référence documentaire canonique; valider les exemples, versions et preuves de release. |
-| CAP-019 | V3-015 #1078 (CAT-037 à CAT-040), V3-034 #1096 (CAT-113 à CAT-116), V3-035 #1100 (CAT-117 à CAT-120) | Garder les mesures vérifiables et réduire les répétitions; ne pas fabriquer de compteurs ou de coûts indisponibles. |
+| CAP-019 | V3-015 [#1078](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1078) (CAT-037 à CAT-040), V3-034 [#1096](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1096) (CAT-113 à CAT-116), V3-035 #1100 (CAT-117 à CAT-120) | Garder les mesures vérifiables et réduire les répétitions; ne pas fabriquer de compteurs ou de coûts indisponibles. |
 
 ## Décisions de migration
 
