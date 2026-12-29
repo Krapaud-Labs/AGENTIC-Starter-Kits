@@ -199,9 +199,11 @@
           "items": {
             "type": "string",
             "minLength": 1,
+            "maxLength": 128,
             "pattern": "\\S"
           },
-          "maxItems": 256
+          "maxItems": 256,
+          "uniqueItems": true
         }
       }
     },
@@ -292,7 +294,9 @@
         },
         "action_id": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "\\S"
         },
         "outcome": {
           "enum": [

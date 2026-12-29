@@ -81,3 +81,6 @@ Le prototype inclut `worktree_id` dans la clé d'idempotence, l'identité persis
 
 
 Le contrat applique aussi des bornes d'entrée (identifiants, objectif, taille de plan et références) et rejette les chaînes blanches. JSON Schema traite `1.0` comme un entier mathématique; le parseur du prototype accepte donc les nombres JSON intégralement équivalents à 1 ou à une révision positive, mais jamais les booléens Python. Le validateur JSON Schema complet n'est pas installé dans l'environnement de ce prototype; le JSON est parsé et les règles équivalentes sont exercées côté Python.
+
+
+Le JSON Schema décrit les contraintes locales des champs. Les invariants inter-éléments du plan (identifiants d'action uniques, dépendances existantes, absence de cycles) sont des règles sémantiques appliquées par le moteur et ne sont pas exprimées intégralement par ce JSON Schema.

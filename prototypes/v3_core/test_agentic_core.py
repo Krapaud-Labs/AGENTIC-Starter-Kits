@@ -68,6 +68,18 @@ class CoreTests(unittest.TestCase):
         self.assertEqual(self.core.handle(hidden)["result"]["scope"]["worktree_id"], "a")
         self.assertEqual(self.core.event_count("same"), 2)
 
+    def test_plan_size_and_verify_action_id_are_bounded(self):
+        self.core.handle(req("start", {"work_item_id":"w1","objective":"test"}, "s"))
+        many=[{"action_id":"root","title":"Root"}]
+        many.extend({"action_id":"a"+str(i),"title":"A"+str(i),"depends_on":["root"]} for i in range(257))
+        result=self.core.handle(req("plan", {"work_item_id":"w1","expected_revision":1,"actions":many}, "too-many-deps"))
+        self.assertEqual(result["error"]["code"], "INVALID_PLAN")
+        self.core.handle(req("plan", {"work_item_id":"w1","expected_revision":1,
+            "actions":[{"action_id":"a","title":"A"}]}, "good-plan"))
+        invalid=req("verify", {"work_item_id":"w1","expected_revision":2,
+            "action_id":" ","outcome":"pass","evidence_refs":["test:proof"]}, "bad-action")
+        self.assertEqual(self.core.handle(invalid)["error"]["code"], "INVALID_REQUEST")
+
     def test_plan_rejects_whitespace_dependency_reference(self):
         self.core.handle(req("start", {"work_item_id":"w1","objective":"test"}, "s"))
         actions=[{"action_id":"a","title":"A"},
