@@ -1,4 +1,4 @@
-# V3-001 — Inventaire V2 et incidents historiques
+# V3-001  :  Inventaire V2 et incidents historiques
 
 - Référence examinée : commit `5d18f9e94bfba0a95d2140b8319737af38f1f8d6`
 - Arbre Git : `a8b6a44961a73ba425e757fa7abe96aecadb2f71`
@@ -84,10 +84,10 @@ Source : bodies GitHub relus sur les issues #1065–#1106 le 2026-12-29. Cette t
 
 | Carte | Issue | Identifiants CAT déclarés |
 |---|---:|---|
-| V3-001 | #1065 | — |
-| V3-002 | #1066 | — |
-| V3-003 | #1068 | — |
-| V3-004 | #1067 | — |
+| V3-001 | #1065 |  :  |
+| V3-002 | #1066 |  :  |
+| V3-003 | #1068 |  :  |
+| V3-004 | #1067 |  :  |
 | V3-005 | #1071 | CAT-138 |
 | V3-006 | #1070 | CAT-001, CAT-002, CAT-003, CAT-004 |
 | V3-007 | #1069 | CAT-005, CAT-006, CAT-007, CAT-008 |
@@ -125,7 +125,7 @@ Source : bodies GitHub relus sur les issues #1065–#1106 le 2026-12-29. Cette t
 | V3-039 | #1103 | CAT-133, CAT-134, CAT-135, CAT-136 |
 | V3-040 | #1104 | CAT-137, CAT-138, CAT-139, CAT-140 |
 | V3-041 | #1106 | CAT-141, CAT-142, CAT-143, CAT-144 |
-| V3-042 | #1105 | — |
+| V3-042 | #1105 |  :  |
 
 Contrôle de couverture : 144 identifiants CAT distincts détectés sur les 144 attendus; manquants : aucun. Chevauchements : CAT-138 (2 cartes). Les cartes fondation V3-001 à V3-004 et la validation finale V3-042 n’ont pas de CAT directement assigné dans leur body; elles couvrent le socle et la livraison. Le contenu exact des critères reste dans chaque issue.
 
