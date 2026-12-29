@@ -98,8 +98,10 @@ Les valeurs absentes ne valent pas zéro. Elles ne servent pas à annoncer une �
 Les relevés structurés, sorties brutes conservées et scénarios sont versionnés dans `docs/v3/evidence/` :
 
 - `V3-002-targeted-runs.json` : commandes, durée, code de sortie et sortie capturée pour chacun des neuf replays, plus le run Python mesuré.
-- `V3-002-shell-suite.log` : sortie brute de la suite shell mesurée, avec résumé 74/74.\n- `V3-002-shell-measurement.json` : horodatage, environnement, durée, CPU, RSS, code de sortie et sortie brute du run mesuré.
-- `V3-002-python-suite.log` : sortie brute du run Python mesuré, avec résumé 59/59.\n- `V3-002-python-measurement.json` : horodatage, environnement, durée externe, durée unittest, code et sortie du même run.
+- `V3-002-shell-suite.log` : sortie brute de la suite shell mesurée, avec résumé 74/74.
+- `V3-002-shell-measurement.json` : horodatage, environnement, durée, CPU, RSS, code de sortie et sortie brute du run mesuré.
+- `V3-002-python-suite.log` : sortie brute du run Python mesuré, avec résumé 59/59.
+- `V3-002-python-measurement.json` : horodatage, environnement, durée externe, durée unittest, code et sortie du même run.
 
 Le journal shell versionné est un run de validation séparé de la collecte de ressources; il confirme les mêmes 74 contrats et 0 échec. La collecte de ressources est consignée ci-dessus avec sa méthode et sa portée. Tous les artefacts identifient la baseline V2.1.24; ils ne constituent pas une preuve native Codex/Claude ou distante.
 
