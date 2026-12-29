@@ -9,7 +9,7 @@
 
 L’inventaire part de l’arbre Git de la release, des manifestes des distributions et de `docs/IMPLEMENTED-FEATURES.md`. La release locale est identifiée par son commit de promotion, car le tag `v2.1.24` n’est pas présent dans le clone local. Les capacités marquées « à examiner » demandent une lecture du code et des tests associés avant décision de transfert. Une description documentaire n’est pas une preuve d’exécution native.
 
-Le dépôt contient 626 fichiers suivis. Comptages de l’arbre : distribution Codex 234 entrées, Claude 233, 38 définitions d’agents, 30 skills, 117 fichiers de politiques, 176 scripts dans les distributions et 85 fichiers de tests. Ces comptages sont des repères, pas des critères de couverture.
+L’arbre Git contient 626 fichiers suivis. La distribution Codex en comprend 234 et Claude 233. Les autres repères sont 38 définitions d’agents (19 par distribution), 30 skills (15 par distribution), 117 fichiers de politiques, 176 scripts dans les distributions et 85 fichiers de tests. Les nombres de distribution désignent des fichiers, non des entrées incluant les répertoires; ces comptages ne mesurent pas la couverture.
 
 ## Matrice de capacités
 
