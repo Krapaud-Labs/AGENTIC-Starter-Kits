@@ -1,98 +1,225 @@
 {
-  "revision": "5d18f9e94bfba0a95d2140b8319737af38f1f8d6",
+  "kit_version": "2.1.24",
+  "commit": "5d18f9e94bfba0a95d2140b8319737af38f1f8d6",
+  "tree": "a8b6a44961a73ba425e757fa7abe96aecadb2f71",
   "scenario_runs": [
     {
-      "scenario": "B-01",
+      "scenario_id": "B-01",
+      "evidence_class": "LOCAL_FIXTURE",
+      "environment": {
+        "os": "macOS 27.0.1",
+        "architecture": "arm64",
+        "python": "3.9.6",
+        "bash": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)",
+        "checkout": "clean temporary clone at pinned commit"
+      },
+      "started_at": "2026-12-29T17:55:49.787254+00:00",
+      "ended_at": "2026-12-29T17:55:51.299122+00:00",
       "command": [
         "bash",
         "tests/test-entrypoint-symlink-repair.sh"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 1.281,
+      "elapsed_seconds": 1.512,
+      "assertions_observed": [
+        "test process completed; see the pinned test script and V3-001 incident mapping for assertion scope"
+      ],
       "stdout": "ENTRYPOINT: lien shared actualisé vers le kit actif 2.1.24\nENTRYPOINT: lien shared actualisé vers le kit actif 2.1.24\nENTRYPOINT: lien shared actualisé vers le kit actif 2.1.24\nENTRYPOINT: point d'entrée absent recréé vers le kit shared 2.1.24\nENTRYPOINT: lien shared actualisé vers le kit actif 2.1.24\nENTRYPOINT: lien shared actualisé vers le kit actif 2.1.24\nENTRYPOINT: lien shared actualisé vers le kit actif 2.1.24\nENTRYPOINT: point d'entrée absent recréé vers le kit shared 2.1.24\nPASS: shared entrypoint symlink repair and exact-version validation for Codex and Claude\n"
     },
     {
-      "scenario": "B-01",
+      "scenario_id": "B-01",
+      "evidence_class": "LOCAL_FIXTURE",
+      "environment": {
+        "os": "macOS 27.0.1",
+        "architecture": "arm64",
+        "python": "3.9.6",
+        "bash": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)",
+        "checkout": "clean temporary clone at pinned commit"
+      },
+      "started_at": "2026-12-29T17:55:51.299145+00:00",
+      "ended_at": "2026-12-29T17:55:51.346693+00:00",
       "command": [
         "bash",
         "tests/test-shared-sync-transaction.sh"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.056,
+      "elapsed_seconds": 0.048,
+      "assertions_observed": [
+        "test process completed; see the pinned test script and V3-001 incident mapping for assertion scope"
+      ],
       "stdout": "Synchronisation shared transactionnelle: contrôles statiques OK\n"
     },
     {
-      "scenario": "B-01",
+      "scenario_id": "B-01",
+      "evidence_class": "LOCAL_FIXTURE",
+      "environment": {
+        "os": "macOS 27.0.1",
+        "architecture": "arm64",
+        "python": "3.9.6",
+        "bash": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)",
+        "checkout": "clean temporary clone at pinned commit"
+      },
+      "started_at": "2026-12-29T17:55:51.346710+00:00",
+      "ended_at": "2026-12-29T17:55:53.859206+00:00",
       "command": [
         "bash",
         "tests/test-sync-installed-snapshot.sh"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 1.621,
+      "elapsed_seconds": 2.513,
+      "assertions_observed": [
+        "test process completed; see the pinned test script and V3-001 incident mapping for assertion scope"
+      ],
       "stdout": "PASS: shared sync verifies physical kit version and link target for Codex and Claude; stale manifests never report success.\n"
     },
     {
-      "scenario": "B-02",
+      "scenario_id": "B-02",
+      "evidence_class": "LOCAL_FIXTURE",
+      "environment": {
+        "os": "macOS 27.0.1",
+        "architecture": "arm64",
+        "python": "3.9.6",
+        "bash": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)",
+        "checkout": "clean temporary clone at pinned commit"
+      },
+      "started_at": "2026-12-29T17:55:53.859230+00:00",
+      "ended_at": "2026-12-29T17:55:54.137186+00:00",
       "command": [
         "bash",
         "tests/test-pending-question-hook.sh"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.308,
+      "elapsed_seconds": 0.278,
+      "assertions_observed": [
+        "test process completed; see the pinned test script and V3-001 incident mapping for assertion scope"
+      ],
       "stdout": "Question en attente: lecture indépendante permise, écriture retenue Codex/Claude: OK\n"
     },
     {
-      "scenario": "B-02",
+      "scenario_id": "B-02",
+      "evidence_class": "LOCAL_FIXTURE",
+      "environment": {
+        "os": "macOS 27.0.1",
+        "architecture": "arm64",
+        "python": "3.9.6",
+        "bash": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)",
+        "checkout": "clean temporary clone at pinned commit"
+      },
+      "started_at": "2026-12-29T17:55:54.137204+00:00",
+      "ended_at": "2026-12-29T17:55:54.676010+00:00",
       "command": [
         "bash",
         "tests/test-interactive-response.sh"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.599,
+      "elapsed_seconds": 0.539,
+      "assertions_observed": [
+        "test process completed; see the pinned test script and V3-001 incident mapping for assertion scope"
+      ],
       "stdout": "Réponses interactives persistantes Codex/Claude: OK\n"
     },
     {
-      "scenario": "B-02",
+      "scenario_id": "B-02",
+      "evidence_class": "LOCAL_FIXTURE",
+      "environment": {
+        "os": "macOS 27.0.1",
+        "architecture": "arm64",
+        "python": "3.9.6",
+        "bash": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)",
+        "checkout": "clean temporary clone at pinned commit"
+      },
+      "started_at": "2026-12-29T17:55:54.676027+00:00",
+      "ended_at": "2026-12-29T17:55:54.693508+00:00",
       "command": [
         "bash",
         "tests/test-session-isolation.sh"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.018,
+      "elapsed_seconds": 0.017,
+      "assertions_observed": [
+        "test process completed; see the pinned test script and V3-001 incident mapping for assertion scope"
+      ],
       "stdout": "Isolation des conversations Codex/Claude: OK\n"
     },
     {
-      "scenario": "B-03",
+      "scenario_id": "B-03",
+      "evidence_class": "LOCAL_FIXTURE",
+      "environment": {
+        "os": "macOS 27.0.1",
+        "architecture": "arm64",
+        "python": "3.9.6",
+        "bash": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)",
+        "checkout": "clean temporary clone at pinned commit"
+      },
+      "started_at": "2026-12-29T17:55:54.693527+00:00",
+      "ended_at": "2026-12-29T17:55:54.963094+00:00",
       "command": [
         "bash",
         "tests/test-terminal-runtime-canonicalization.sh"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.28,
+      "elapsed_seconds": 0.27,
+      "assertions_observed": [
+        "test process completed; see the pinned test script and V3-001 incident mapping for assertion scope"
+      ],
       "stdout": "Terminal runtime canonicalization: OK\n"
     },
     {
-      "scenario": "B-03",
+      "scenario_id": "B-03",
+      "evidence_class": "LOCAL_FIXTURE",
+      "environment": {
+        "os": "macOS 27.0.1",
+        "architecture": "arm64",
+        "python": "3.9.6",
+        "bash": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)",
+        "checkout": "clean temporary clone at pinned commit"
+      },
+      "started_at": "2026-12-29T17:55:54.963110+00:00",
+      "ended_at": "2026-12-29T17:55:55.098125+00:00",
       "command": [
         "bash",
         "tests/test-stop-preserves-runtime-lock.sh"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.139,
+      "elapsed_seconds": 0.135,
+      "assertions_observed": [
+        "test process completed; see the pinned test script and V3-001 incident mapping for assertion scope"
+      ],
       "stdout": "Stop préserve les verrous runtime pour Codex et Claude\n"
     },
     {
-      "scenario": "B-03",
+      "scenario_id": "B-03",
+      "evidence_class": "LOCAL_FIXTURE",
+      "environment": {
+        "os": "macOS 27.0.1",
+        "architecture": "arm64",
+        "python": "3.9.6",
+        "bash": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)",
+        "checkout": "clean temporary clone at pinned commit"
+      },
+      "started_at": "2026-12-29T17:55:55.098143+00:00",
+      "ended_at": "2026-12-29T17:55:55.130520+00:00",
       "command": [
         "bash",
         "tests/test-hook-recovery-scenarios.sh"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.035,
+      "elapsed_seconds": 0.032,
+      "assertions_observed": [
+        "test process completed; see the pinned test script and V3-001 incident mapping for assertion scope"
+      ],
       "stdout": "Scénarios de récupération sans deadlock Codex/Claude: OK\n"
     }
   ],
-  "python_run": {
+  "python_suite_run": {
+    "evidence_class": "LOCAL_FIXTURE",
+    "environment": {
+      "os": "macOS 27.0.1",
+      "architecture": "arm64",
+      "python": "3.9.6"
+    },
+    "started_at": "2026-12-29T17:57:27.033053+00:00",
+    "ended_at": "2026-12-29T17:57:27.755458+00:00",
     "command": [
       "python3",
       "-m",
@@ -104,7 +231,10 @@
       "test_*.py"
     ],
     "exit_code": 0,
-    "elapsed_seconds": 0.751,
-    "stdout": "......usage: /private/tmp/v3-002-baseline-20261229/starter-kit-codex/.codex/scripts/verify-build-freshness.sh <source-dir> <expected-sha> <observed-image-sha> <target-branch>\nBUILD-FRESHNESS: build interdit depuis main; checkout attendu: dev\nusage: /private/tmp/v3-002-baseline-20261229/starter-kit-claude/.claude/scripts/verify-build-freshness.sh <source-dir> <expected-sha> <observed-image-sha> <target-branch>\nBUILD-FRESHNESS: build interdit depuis main; checkout attendu: dev\n.....................................................\n----------------------------------------------------------------------\nRan 59 tests in 0.686s\n\nOK\n"
+    "elapsed_seconds": 0.722,
+    "assertions_observed": [
+      "unittest reported 59 tests and OK"
+    ],
+    "stdout": "......usage: /private/tmp/v3-002-baseline-20261229/starter-kit-codex/.codex/scripts/verify-build-freshness.sh <source-dir> <expected-sha> <observed-image-sha> <target-branch>\nBUILD-FRESHNESS: build interdit depuis main; checkout attendu: dev\nusage: /private/tmp/v3-002-baseline-20261229/starter-kit-claude/.claude/scripts/verify-build-freshness.sh <source-dir> <expected-sha> <observed-image-sha> <target-branch>\nBUILD-FRESHNESS: build interdit depuis main; checkout attendu: dev\n.....................................................\n----------------------------------------------------------------------\nRan 59 tests in 0.657s\n\nOK\n"
   }
 }
