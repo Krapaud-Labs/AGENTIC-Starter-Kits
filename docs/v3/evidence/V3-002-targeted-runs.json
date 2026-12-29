@@ -1,0 +1,110 @@
+{
+  "revision": "5d18f9e94bfba0a95d2140b8319737af38f1f8d6",
+  "scenario_runs": [
+    {
+      "scenario": "B-01",
+      "command": [
+        "bash",
+        "tests/test-entrypoint-symlink-repair.sh"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.281,
+      "stdout": "ENTRYPOINT: lien shared actualisé vers le kit actif 2.1.24\nENTRYPOINT: lien shared actualisé vers le kit actif 2.1.24\nENTRYPOINT: lien shared actualisé vers le kit actif 2.1.24\nENTRYPOINT: point d'entrée absent recréé vers le kit shared 2.1.24\nENTRYPOINT: lien shared actualisé vers le kit actif 2.1.24\nENTRYPOINT: lien shared actualisé vers le kit actif 2.1.24\nENTRYPOINT: lien shared actualisé vers le kit actif 2.1.24\nENTRYPOINT: point d'entrée absent recréé vers le kit shared 2.1.24\nPASS: shared entrypoint symlink repair and exact-version validation for Codex and Claude\n"
+    },
+    {
+      "scenario": "B-01",
+      "command": [
+        "bash",
+        "tests/test-shared-sync-transaction.sh"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.056,
+      "stdout": "Synchronisation shared transactionnelle: contrôles statiques OK\n"
+    },
+    {
+      "scenario": "B-01",
+      "command": [
+        "bash",
+        "tests/test-sync-installed-snapshot.sh"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.621,
+      "stdout": "PASS: shared sync verifies physical kit version and link target for Codex and Claude; stale manifests never report success.\n"
+    },
+    {
+      "scenario": "B-02",
+      "command": [
+        "bash",
+        "tests/test-pending-question-hook.sh"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.308,
+      "stdout": "Question en attente: lecture indépendante permise, écriture retenue Codex/Claude: OK\n"
+    },
+    {
+      "scenario": "B-02",
+      "command": [
+        "bash",
+        "tests/test-interactive-response.sh"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.599,
+      "stdout": "Réponses interactives persistantes Codex/Claude: OK\n"
+    },
+    {
+      "scenario": "B-02",
+      "command": [
+        "bash",
+        "tests/test-session-isolation.sh"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.018,
+      "stdout": "Isolation des conversations Codex/Claude: OK\n"
+    },
+    {
+      "scenario": "B-03",
+      "command": [
+        "bash",
+        "tests/test-terminal-runtime-canonicalization.sh"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.28,
+      "stdout": "Terminal runtime canonicalization: OK\n"
+    },
+    {
+      "scenario": "B-03",
+      "command": [
+        "bash",
+        "tests/test-stop-preserves-runtime-lock.sh"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.139,
+      "stdout": "Stop préserve les verrous runtime pour Codex et Claude\n"
+    },
+    {
+      "scenario": "B-03",
+      "command": [
+        "bash",
+        "tests/test-hook-recovery-scenarios.sh"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.035,
+      "stdout": "Scénarios de récupération sans deadlock Codex/Claude: OK\n"
+    }
+  ],
+  "python_run": {
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_*.py"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.751,
+    "stdout": "......usage: /private/tmp/v3-002-baseline-20261229/starter-kit-codex/.codex/scripts/verify-build-freshness.sh <source-dir> <expected-sha> <observed-image-sha> <target-branch>\nBUILD-FRESHNESS: build interdit depuis main; checkout attendu: dev\nusage: /private/tmp/v3-002-baseline-20261229/starter-kit-claude/.claude/scripts/verify-build-freshness.sh <source-dir> <expected-sha> <observed-image-sha> <target-branch>\nBUILD-FRESHNESS: build interdit depuis main; checkout attendu: dev\n.....................................................\n----------------------------------------------------------------------\nRan 59 tests in 0.686s\n\nOK\n"
+  }
+}
