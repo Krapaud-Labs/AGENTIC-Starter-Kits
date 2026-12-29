@@ -2,7 +2,7 @@
 
 - **État :** preuve partielle. L’authentification Claude.ai n’a pas été réalisée. V3-004 reste ouverte.
 - **Issue :** [V3-004 #1067](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1067).
-- **Branche :** `v3-004-native-integration-poc`, créée depuis `dev) après fusion de V3-003.
+- **Branche :** `v3-004-native-integration-poc`, créée depuis `dev` après fusion de V3-003.
 - **Date d’observation :** 29 décembre 2026.
 - **Portée :** intégrations natives dans VS Code, sans clé API payante et sans contournement des permissions.
 
@@ -17,7 +17,7 @@ Cette passe confirme un usage natif de Codex avec Goal et sous-agents dans la se
 | Capacité | Codex | Claude Code | Résultat |
 |---|---|---|---|
 | Extension VS Code détectée | Le panneau Codex est présent dans VS Code. | L’extension Marketplace `anthropic.claude-code` v2.1.358 a été installée et son panneau Sessions s’est ouvert. | Installation et activation de l’interface observées. |
-| Démarrer/reprendre un travail natif | La session Codex en cours expose et utilise le Goal natif; le Goal V3 actif a été lu. Une création de Goal a été observée dans le fil. | Non testé. L’extension affiche l’écran de connexion avant toute session. | Codex observé dans cette session; Claude non vérifié. |
+| Démarrer/reprendre un travail natif | Le fil Codex courant expose le Goal natif; l’outil natif a confirmé le Goal V3 actif. | Non testé. L’extension affiche l’écran de connexion avant toute session. | Codex observé dans ce fil; Claude non vérifié. |
 | État de session / Goal | L’outil natif de lecture Goal a retourné le Goal actif. | Non testé. | Non équivalent tant que l’authentification Claude n’est pas effectuée. |
 | Délégation de spécialistes | Deux spécialistes natifs ont été réellement lancés pour les vérifications Codex et Claude; leurs résultats ont été reçus séparément. | Non testé. | Le système de sous-agents observé est celui du fil Codex; aucune délégation Claude n’est revendiquée. |
 | Événements et rapports | Les retours distincts des spécialistes Codex/Claude ont été récupérés dans le fil. | Non testé. | Les événements d’extension Claude ne sont pas prouvés. |
