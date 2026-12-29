@@ -292,7 +292,7 @@ class Core:
             if not isinstance(depends, list) or len(depends) > 255 or any(
                 not isinstance(x, str) or not x.strip() or len(x) > 128 for x in depends
             ):
-                raise ContractError("INVALID_PLAN", "depends_on must contain up to 256 valid action IDs")
+                raise ContractError("INVALID_PLAN", "depends_on must contain up to 255 valid action IDs")
             if len(depends) != len(set(depends)):
                 raise ContractError("INVALID_PLAN", "depends_on entries must be unique")
             seen.add(action_id)

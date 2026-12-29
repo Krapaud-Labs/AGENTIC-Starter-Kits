@@ -81,6 +81,7 @@ class CoreTests(unittest.TestCase):
         rejected=self.core.handle(req("plan", {"work_item_id":"w2","expected_revision":1,
             "actions":roots2+[join2]}, "too-many-deps"))
         self.assertEqual(rejected["error"]["code"], "INVALID_PLAN")
+        self.assertIn("255", rejected["error"]["message"])
 
     def test_evidence_reference_boundary_256_valid_257_invalid(self):
         self.core.handle(req("start", {"work_item_id":"w1","objective":"evidence bounds"}, "s"))
