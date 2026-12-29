@@ -77,9 +77,10 @@ class CoreTests(unittest.TestCase):
         self.assertTrue(accepted["ok"], accepted)
         self.core.handle(req("start", {"work_item_id":"w2","objective":"bounds"}, "s2"))
         roots2=[{"action_id":"r"+str(i),"title":"R"+str(i)} for i in range(255)]
-        # Every reference resolves to a unique action in the plan. The final
-        # self-reference is semantically invalid, but the size guard must fire
-        # first and report the 255-entry contract limit.
+        # The plan is capped at 256 actions, so 256 distinct non-self
+        # dependencies cannot exist. This deliberately includes a self-reference
+        # to isolate validation order: the size guard must report its 255 limit
+        # before the later semantic self-dependency check. All IDs resolve.
         join2={"action_id":"join","title":"Join",
                "depends_on":["r"+str(i) for i in range(255)]+["join"]}
         rejected=self.core.handle(req("plan", {"work_item_id":"w2","expected_revision":1,
