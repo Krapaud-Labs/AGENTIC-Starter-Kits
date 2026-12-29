@@ -1,4 +1,4 @@
-# V3-001 — Responsabilités des scripts racine
+# V3-001  :  Responsabilités des scripts racine
 
 Baseline : SHA `5d18f9e94bfba0a95d2140b8319737af38f1f8d6`. Classification depuis les descriptions/docstrings d’entrée et les noms; détails de toutes les branches d’exécution restant à examiner.
 
