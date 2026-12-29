@@ -83,7 +83,8 @@ class Core:
     def _validate_envelope(request: Any) -> None:
         if not isinstance(request, dict):
             raise ContractError("INVALID_REQUEST", "Request must be an object")
-        if not isinstance(request.get("schema_version"), int) or isinstance(request.get("schema_version"), bool) or request.get("schema_version") != 1:
+        version = request.get("schema_version")
+        if isinstance(version, bool) or not isinstance(version, (int, float)) or version != 1:
             raise ContractError("UNSUPPORTED_SCHEMA", "schema_version must equal integer 1")
         envelope_fields = {"schema_version", "request_id", "idempotency_key", "scope", "command", "payload"}
         if set(request) != envelope_fields:
@@ -91,15 +92,17 @@ class Core:
         for field in ("request_id", "idempotency_key"):
             value = request.get(field)
             if not isinstance(value, str) or not value.strip() or len(value) > 128:
-                raise ContractError("INVALID_REQUEST", field + " must contain 1 to 128 characters")
+                raise ContractError("INVALID_REQUEST", field + " must contain 1 to 128 non-whitespace characters")
         scope = request.get("scope")
         if not isinstance(scope, dict) or set(scope) - {"project_id", "conversation_id", "worktree_id"}:
             raise ContractError("INVALID_SCOPE", "scope fields do not match the v1 contract")
         for field in ("project_id", "conversation_id"):
-            if not isinstance(scope.get(field), str) or not scope[field].strip():
-                raise ContractError("INVALID_SCOPE", field + " is required")
-        if "worktree_id" in scope and scope["worktree_id"] is not None and not isinstance(scope["worktree_id"], str):
-            raise ContractError("INVALID_SCOPE", "worktree_id must be a string or null")
+            if not isinstance(scope.get(field), str) or not scope[field].strip() or len(scope[field]) > 256:
+                raise ContractError("INVALID_SCOPE", field + " must contain 1 to 256 non-whitespace characters")
+        if "worktree_id" in scope and scope["worktree_id"] is not None:
+            value = scope["worktree_id"]
+            if not isinstance(value, str) or not value.strip() or len(value) > 256:
+                raise ContractError("INVALID_SCOPE", "worktree_id must be null or a non-empty string up to 256 characters")
         command = request.get("command")
         if command not in {"start", "resume", "plan", "next", "verify", "complete"}:
             raise ContractError("UNKNOWN_COMMAND", "command is not supported")
@@ -122,9 +125,10 @@ class Core:
             if not isinstance(payload[field], str) or not payload[field].strip():
                 raise ContractError("INVALID_REQUEST", field + " is required")
         if "expected_revision" in payload and (
-            not isinstance(payload["expected_revision"], int)
-            or isinstance(payload["expected_revision"], bool)
+            isinstance(payload["expected_revision"], bool)
+            or not isinstance(payload["expected_revision"], (int, float))
             or payload["expected_revision"] < 1
+            or int(payload["expected_revision"]) != payload["expected_revision"]
         ):
             raise ContractError("INVALID_REQUEST", "expected_revision must be a positive integer")
         if command == "start" and (
@@ -137,7 +141,8 @@ class Core:
             raise ContractError("INVALID_REQUEST", "outcome must be pass or fail")
         if command == "verify" and (
             not isinstance(payload["evidence_refs"], list)
-            or any(not isinstance(ref, str) or not ref for ref in payload["evidence_refs"])
+            or len(payload["evidence_refs"]) > 256
+            or any(not isinstance(ref, str) or not ref.strip() or len(ref) > 1024 for ref in payload["evidence_refs"])
         ):
             raise ContractError("INVALID_REQUEST", "evidence_refs must be a string list")
 
@@ -268,8 +273,8 @@ class Core:
         if row["status"] != "active":
             raise ContractError("TERMINAL_WORK_ITEM", "work item is complete")
         actions = request["payload"].get("actions")
-        if not isinstance(actions, list) or not actions:
-            raise ContractError("INVALID_PLAN", "plan requires a non-empty actions list")
+        if not isinstance(actions, list) or not actions or len(actions) > 256:
+            raise ContractError("INVALID_PLAN", "plan requires 1 to 256 actions")
         seen = set()
         plan = []
         for action in actions:
@@ -339,8 +344,10 @@ class Core:
         refs = payload.get("evidence_refs")
         if outcome not in {"pass", "fail"}:
             raise ContractError("INVALID_VERIFICATION", "outcome must be pass or fail")
-        if not isinstance(refs, list) or any(not isinstance(ref, str) or not ref for ref in refs):
-            raise ContractError("INVALID_VERIFICATION", "evidence_refs must be a string list")
+        if not isinstance(refs, list) or len(refs) > 256 or any(
+            not isinstance(ref, str) or not ref.strip() or len(ref) > 1024 for ref in refs
+        ):
+            raise ContractError("INVALID_VERIFICATION", "evidence_refs must contain up to 256 non-empty references")
         if outcome == "pass" and not refs:
             raise ContractError("EVIDENCE_REQUIRED", "passing verification requires an evidence reference")
         plan = json.loads(row["plan_json"])
@@ -437,14 +444,23 @@ class Core:
     @staticmethod
     def _check_revision(request: dict[str, Any], row: sqlite3.Row) -> None:
         expected = request["payload"].get("expected_revision")
-        if not isinstance(expected, int) or isinstance(expected, bool) or expected != row["revision"]:
+        if (
+            isinstance(expected, bool)
+            or not isinstance(expected, (int, float))
+            or expected < 1
+            or int(expected) != expected
+            or int(expected) != row["revision"]
+        ):
             raise ContractError("STALE_REVISION", "expected_revision does not match current state")
 
     @staticmethod
     def _required_text(data: dict[str, Any], field: str) -> str:
         value = data.get(field)
+        limits = {"work_item_id": 128, "action_id": 128, "title": 512}
         if not isinstance(value, str) or not value.strip():
             raise ContractError("INVALID_REQUEST", field + " is required")
+        if field in limits and len(value) > limits[field]:
+            raise ContractError("INVALID_REQUEST", field + " exceeds the contract length")
         return value
 
     def event_count(self, work_item_id: str) -> int:

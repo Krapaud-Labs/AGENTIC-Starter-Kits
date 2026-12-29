@@ -68,6 +68,13 @@ class CoreTests(unittest.TestCase):
         self.assertEqual(self.core.handle(hidden)["result"]["scope"]["worktree_id"], "a")
         self.assertEqual(self.core.event_count("same"), 2)
 
+    def test_plan_rejects_whitespace_dependency_reference(self):
+        self.core.handle(req("start", {"work_item_id":"w1","objective":"test"}, "s"))
+        actions=[{"action_id":"a","title":"A"},
+                 {"action_id":"b","title":"B","depends_on":[" "]}]
+        result=self.core.handle(req("plan", {"work_item_id":"w1","expected_revision":1,"actions":actions}, "space-dep"))
+        self.assertEqual(result["error"]["code"], "INVALID_PLAN")
+
     def test_plan_rejects_duplicate_dependencies_and_unknown_action_fields(self):
         self.core.handle(req("start", {"work_item_id":"w1","objective":"test"}, "s"))
         duplicate=[{"action_id":"a","title":"A"},
@@ -125,6 +132,22 @@ class CoreTests(unittest.TestCase):
         invalid["schema_version"]=True
         result=self.core.handle(invalid)
         self.assertEqual(result["error"]["code"], "UNSUPPORTED_SCHEMA")
+
+    def test_integral_json_numbers_match_schema_integer_semantics(self):
+        start=req("start", {"work_item_id":"w1","objective":"test"}, "numeric-start")
+        start["schema_version"]=1.0
+        self.assertTrue(self.core.handle(start)["ok"])
+        plan=req("plan", {"work_item_id":"w1","expected_revision":1.0,
+            "actions":[{"action_id":"a","title":"A"}]}, "numeric-plan")
+        self.assertTrue(self.core.handle(plan)["ok"])
+
+    def test_whitespace_evidence_reference_is_rejected(self):
+        self.core.handle(req("start", {"work_item_id":"w1","objective":"test"}, "s"))
+        self.core.handle(req("plan", {"work_item_id":"w1","expected_revision":1,
+            "actions":[{"action_id":"a","title":"A"}]}, "p"))
+        result=self.core.handle(req("verify", {"work_item_id":"w1","expected_revision":2,
+            "action_id":"a","outcome":"pass","evidence_refs":[" "]}, "v"))
+        self.assertEqual(result["error"]["code"], "INVALID_REQUEST")
 
     def test_boolean_revision_is_rejected(self):
         self.core.handle(req("start", {"work_item_id":"w1","objective":"test"}, "s"))

@@ -19,12 +19,14 @@
     "request_id": {
       "type": "string",
       "minLength": 1,
-      "maxLength": 128
+      "maxLength": 128,
+      "pattern": "\\S"
     },
     "idempotency_key": {
       "type": "string",
       "minLength": 1,
-      "maxLength": 128
+      "maxLength": 128,
+      "pattern": "\\S"
     },
     "scope": {
       "type": "object",
@@ -36,16 +38,27 @@
       "properties": {
         "project_id": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
         },
         "conversation_id": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
         },
         "worktree_id": {
-          "type": [
-            "string",
-            "null"
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "pattern": "\\S"
+            }
           ]
         }
       }
@@ -153,7 +166,9 @@
   "$defs": {
     "workItem": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "\\S"
     },
     "revision": {
       "type": "integer",
@@ -169,18 +184,24 @@
       "properties": {
         "action_id": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "\\S"
         },
         "title": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "\\S"
         },
         "depends_on": {
           "type": "array",
           "items": {
             "type": "string",
-            "minLength": 1
-          }
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "maxItems": 256
         }
       }
     },
@@ -198,7 +219,8 @@
         "objective": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 4096
+          "maxLength": 4096,
+          "pattern": "\\S"
         }
       }
     },
@@ -234,7 +256,8 @@
           "minItems": 1,
           "items": {
             "$ref": "#/$defs/action"
-          }
+          },
+          "maxItems": 256
         }
       }
     },
@@ -279,9 +302,12 @@
         },
         "evidence_refs": {
           "type": "array",
+          "maxItems": 256,
           "items": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "maxLength": 1024,
+            "pattern": "\\S"
           }
         }
       }
@@ -302,5 +328,38 @@
         }
       }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "command": {
+            "const": "verify"
+          },
+          "payload": {
+            "properties": {
+              "outcome": {
+                "const": "pass"
+              }
+            }
+          }
+        },
+        "required": [
+          "command",
+          "payload"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "properties": {
+              "evidence_refs": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }

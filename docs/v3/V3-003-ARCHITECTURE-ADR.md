@@ -78,3 +78,6 @@ La vérification `verify` exige une référence de preuve non vide, mais ce prot
 
 
 Le prototype inclut `worktree_id` dans la clé d'idempotence, l'identité persistante, les requêtes de lecture et les mises à jour lorsque cette valeur est fournie. Les plans rejettent les champs d'action inconnus, les dépendances répétées et les cycles. Ces contrôles sont couverts par la suite de tests locale. Les lectures ne sont pas figées par révision dans cette version du contrat; les mutations exigent une révision attendue.
+
+
+Le contrat applique aussi des bornes d'entrée (identifiants, objectif, taille de plan et références) et rejette les chaînes blanches. JSON Schema traite `1.0` comme un entier mathématique; le parseur du prototype accepte donc les nombres JSON intégralement équivalents à 1 ou à une révision positive, mais jamais les booléens Python. Le validateur JSON Schema complet n'est pas installé dans l'environnement de ce prototype; le JSON est parsé et les règles équivalentes sont exercées côté Python.
