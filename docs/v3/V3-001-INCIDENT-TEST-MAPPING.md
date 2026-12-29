@@ -9,6 +9,28 @@
 - Ces commandes prouvent les suites locales existantes à cette révision. Elles ne prouvent pas les intégrations natives externes.
 - Ces résultats couvrent les tests locaux existants. Ils ne démontrent pas un appel natif à Codex, Claude Code, GitHub Projects, Trello ou au navigateur.
 
+## Sorties enregistrées des suites locales
+
+Exécution refaite sur un clone Git temporaire propre, détaché à la baseline ci-dessus. Les deux fichiers non suivis du checkout de travail n’étaient pas présents dans ce clone.
+
+Commande shell : `bash scripts/run-shell-contract-suite.sh`.
+
+```text
+Contrats shell exécutés: 74; échecs: 0
+exit code: 0
+```
+
+Commande Python : `python3 -m unittest discover -s tests -p 'test_*.py'`.
+
+```text
+Ran 59 tests in 0.861s
+
+OK
+exit code: 0
+```
+
+Les messages `BUILD-FRESHNESS: build interdit depuis main` présents avant le résumé Python sont des sorties attendues de tests négatifs; le processus s’achève avec `OK` et code 0. Ces sorties documentent les suites locales sur la baseline, pas les intégrations natives ou distantes.
+
 ## Carte de couverture initiale
 
 | Incident | Tests exécutés identifiés | Couverture observée | Non démontré / travail restant |
