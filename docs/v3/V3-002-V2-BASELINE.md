@@ -33,10 +33,10 @@ Collecte chronométrée avec `time.perf_counter()` autour de `subprocess.run()`.
 | Contrats annoncés par le runner | 74 |
 | Échecs | 0 |
 | Code de sortie du runner | 0 |
-| Temps écoulé | 57,237 s |
-| CPU utilisateur cumulé des enfants terminés | 13,970 s |
-| CPU système cumulé des enfants terminés | 18,678 s |
-| `ru_maxrss` fourni par macOS pour les enfants terminés | 74 678 272 octets |
+| Temps écoulé | 56,765 s |
+| CPU utilisateur cumulé des enfants terminés | 13,896 s |
+| CPU système cumulé des enfants terminés | 18,595 s |
+| `ru_maxrss` fourni par macOS pour les enfants terminés | 74 760 192 octets |
 
 Collecteur : Python 3.9 `resource.getrusage(resource.RUSAGE_CHILDREN)` après la fin du runner. Les durées CPU sont les compteurs cumulés rapportés pour les processus enfants terminés. `ru_maxrss` est le maximum de mémoire résidente rapporté par l'OS pour cette portée, pas une somme du processus-arbre ni la consommation de toute l'extension ou du Mac. Les mesures CPU/RSS ne sont pas ventilées par scénario.
 
@@ -56,7 +56,7 @@ python3 -m unittest discover -s tests -p 'test_*.py'
 | Résultat | OK |
 | Code de sortie | 0 |
 | Temps du runner unittest observé dans cette exécution | 0,722 s |
-| Temps écoulé mesuré par Python | 0,751 s |
+| Temps écoulé mesuré par Python | 0,722 s |
 
 ## Scénarios minimums rejoués
 
@@ -64,14 +64,14 @@ Les neuf commandes ciblées ont été relancées individuellement sur le clone p
 
 | ID | Commande | Code | Temps écoulé |
 |---|---|---:|---:|
-| B-01 | `bash tests/test-entrypoint-symlink-repair.sh` | 0 | 1,084 s |
-| B-01 | `bash tests/test-shared-sync-transaction.sh` | 0 | 0,045 s |
-| B-01 | `bash tests/test-sync-installed-snapshot.sh` | 0 | 1,702 s |
-| B-02 | `bash tests/test-pending-question-hook.sh` | 0 | 0,259 s |
-| B-02 | `bash tests/test-interactive-response.sh` | 0 | 0,527 s |
-| B-02 | `bash tests/test-session-isolation.sh` | 0 | 0,016 s |
+| B-01 | `bash tests/test-entrypoint-symlink-repair.sh` | 0 | 1,512 s |
+| B-01 | `bash tests/test-shared-sync-transaction.sh` | 0 | 0,048 s |
+| B-01 | `bash tests/test-sync-installed-snapshot.sh` | 0 | 2,513 s |
+| B-02 | `bash tests/test-pending-question-hook.sh` | 0 | 0,278 s |
+| B-02 | `bash tests/test-interactive-response.sh` | 0 | 0,539 s |
+| B-02 | `bash tests/test-session-isolation.sh` | 0 | 0,017 s |
 | B-03 | `bash tests/test-terminal-runtime-canonicalization.sh` | 0 | 0,270 s |
-| B-03 | `bash tests/test-stop-preserves-runtime-lock.sh` | 0 | 0,134 s |
+| B-03 | `bash tests/test-stop-preserves-runtime-lock.sh` | 0 | 0,135 s |
 | B-03 | `bash tests/test-hook-recovery-scenarios.sh` | 0 | 0,032 s |
 
 Résultat : 9/9 codes 0. Le code de sortie prouve que les scripts se sont terminés sans erreur; les assertions précises et les limites sont décrites dans la correspondance V3-001. B-03 ne démontre pas à lui seul que plusieurs appels Stop avec toutes les preuves complètes ne déclenchent aucune action superflue.
