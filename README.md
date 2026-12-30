@@ -195,3 +195,7 @@ Toute modification du kit doit mettre à jour la documentation concernée, les t
 ## Clôture automatique du runtime
 
 Avant de rendre la main, le garde canonise les statuts descriptifs uniquement si le Goal natif est terminé, que la livraison et la PR sont vérifiées, que la CI est réussie, que la branche distante est relue et qu'aucune case ne reste ouverte. Il ferme alors automatiquement l'action suivante et marque la session terminée. Si une preuve ou une case manque, il conserve l'état courant et le garde indique le contrôle restant.
+
+## Programme de validation V3
+
+La validation native Codex et Claude Code reste en cours. Les preuves observées, les différences de capacités et les limites sont décrites dans [docs/v3/V3-004-NATIVE-INTEGRATION-POC.md](docs/v3/V3-004-NATIVE-INTEGRATION-POC.md). L’extension Claude est installée, mais aucune session Claude authentifiée n’est déclarée comme vérifiée.

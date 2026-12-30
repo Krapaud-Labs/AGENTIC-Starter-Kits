@@ -56,6 +56,16 @@ Les scopes OAuth doivent être revus dans l’interface avant consentement. Cett
 
 Les sorties de commande et l’état de l’interface ont été observés pendant cette passe, mais aucun screenshot, export de log ni artefact signé n’a été conservé dans le dépôt. Le commit rend le compte rendu et sa méthode consultables; il ne permet pas à un reviewer distant de reproduire l’état local de VS Code. L’installation est corroborée par la sortie du Marketplace CLI consignée ci-dessus, tandis que l’écran de connexion reste une observation manuelle non exportée.
 
+## Observation Codex CLI avec les fichiers V2
+
+Le 30 décembre 2026, Codex CLI `0.180.0-alpha.5.1` a exécuté un micro-parcours Python dans une fixture jetable contenant les fichiers `starter-kit-codex` du snapshot V2.1.24, commit `5d18f9e94bfba0a95d2140b8319737af38f1f8d6`. Le relevé apparié rapporte 7 tests réussis et 27,927 secondes mesurées par le wrapper externe. Les compteurs sont détaillés dans le suivi [V3-002 #1066](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1066#issuecomment-8216698822). Une tentative V2 antérieure distincte a rapporté 19,160665 secondes; elle n'est pas utilisée dans la paire décrite ici.
+
+Codex a signalé que le projet n'était pas approuvé et que sa configuration locale ainsi que ses serveurs MCP étaient désactivés. Ce run ne prouve donc pas l'activation des hooks V2. Il ne prouve pas non plus l'exécution dans l'extension VS Code, l'authentification de l'extension ou l'identité du modèle. Aucune approbation de cette configuration ni aucune exécution des hooks n'est établie par les traces disponibles.
+
+Le journal du run a relevé 13 erreurs de chargement parmi les fichiers V2 `.codex/skills/*/SKILL.md`, en raison de l'absence de frontmatter YAML. Un inventaire séparé du snapshot a trouvé 15 fichiers Skill sans frontmatter en première ligne; le journal ne rapporte explicitement que 13 erreurs. La documentation OpenAI précise qu'un Skill Codex doit déclarer `name` et `description` dans un frontmatter YAML ([guide d’évaluation des Skills Codex](https://developers.openai.com/blog/eval-skills)). C'est une incompatibilité observée avec ce chargeur Codex CLI. Son impact sur l'extension VS Code reste à vérifier séparément. La limite de confiance et la provenance du snapshot sont aussi consignées dans le [suivi V3-002 #1066](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1066#issuecomment-8216917759).
+
+Cette observation complète la matrice, sans remplacer la preuve de session VS Code du 29 décembre ni lever la porte d'authentification Claude. Elle est distincte d'une comparaison V2/V3 et d'une mesure générale d'efficacité.
+
 ## Sources officielles
 
 - [Claude Code dans VS Code : installation, abonnement et démarrage](https://code.claude.com/docs/en/vs-code)
