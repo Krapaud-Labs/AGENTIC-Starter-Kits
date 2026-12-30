@@ -69,3 +69,7 @@ La version affichée est maintenue avec `VERSION` et `.claude/KIT.toml`. Consult
 À `SessionStart`, le réparateur runtime est exécutable et résout la racine Git du projet séparément de son chemin d’installation shared. Il peut ainsi normaliser et valider le runtime local sans confondre le projet avec le kit.
 
 Avant de rendre la main, le garde canonise les statuts descriptifs uniquement si le Goal natif est terminé, que la livraison et la PR sont vérifiées, que la CI est réussie, que la branche distante est relue et qu'aucune case ne reste ouverte. Il ferme alors automatiquement l'action suivante et marque la session terminée. Si une preuve ou une case manque, il conserve l'état courant et le garde indique le contrôle restant.
+
+## Programme V3
+
+Le kit V2.1.24 reste la version distribuée. Le chantier V3 est suivi séparément dans [le rapport d’intégration native](../docs/v3/V3-004-NATIVE-INTEGRATION-POC.md) et [l’ADR du noyau local](../docs/v3/V3-003-ARCHITECTURE-ADR.md). Aucune session Claude authentifiée n’est prouvée, et aucun abonnement ou accès payant n’est requis pour poursuivre le chantier. Les contrats documentés et les tests locaux ne sont pas présentés comme une exécution Claude.

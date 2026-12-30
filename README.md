@@ -199,3 +199,4 @@ Avant de rendre la main, le garde canonise les statuts descriptifs uniquement si
 ## Programme de validation V3
 
 Le chantier V3 est en cours de cadrage et de mesure. La baseline de migration V2.1.24, ses scénarios locaux et les limites des parcours Codex mesurés sont consignés dans [docs/v3/V3-002-V2-BASELINE.md](docs/v3/V3-002-V2-BASELINE.md). Ces observations ne constituent ni un benchmark V2/V3 stabilisé ni une release V3.
+La validation native Codex et Claude Code est documentée avec ses preuves et limites dans [docs/v3/V3-004-NATIVE-INTEGRATION-POC.md](docs/v3/V3-004-NATIVE-INTEGRATION-POC.md). Aucune session Claude authentifiée n’est présentée comme vérifiée ni requise pour poursuivre le projet.

@@ -1,0 +1,370 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:agentic:core-command:v1",
+  "title": "AGENTIC Core Command v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "request_id",
+    "idempotency_key",
+    "scope",
+    "command",
+    "payload"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "\\S"
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "\\S"
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "project_id",
+        "conversation_id"
+      ],
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "conversation_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "worktree_id": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "pattern": "\\S"
+            }
+          ],
+          "description": "Optional isolated worktree identifier. Omitted and null are equivalent; empty strings are invalid."
+        }
+      }
+    },
+    "command": {
+      "enum": [
+        "start",
+        "resume",
+        "plan",
+        "next",
+        "verify",
+        "complete"
+      ]
+    },
+    "payload": {
+      "type": "object"
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "command": {
+          "const": "start"
+        },
+        "payload": {
+          "$ref": "#/$defs/start"
+        }
+      },
+      "required": [
+        "command",
+        "payload"
+      ]
+    },
+    {
+      "properties": {
+        "command": {
+          "const": "resume"
+        },
+        "payload": {
+          "$ref": "#/$defs/resume"
+        }
+      },
+      "required": [
+        "command",
+        "payload"
+      ]
+    },
+    {
+      "properties": {
+        "command": {
+          "const": "plan"
+        },
+        "payload": {
+          "$ref": "#/$defs/plan"
+        }
+      },
+      "required": [
+        "command",
+        "payload"
+      ]
+    },
+    {
+      "properties": {
+        "command": {
+          "const": "next"
+        },
+        "payload": {
+          "$ref": "#/$defs/next"
+        }
+      },
+      "required": [
+        "command",
+        "payload"
+      ]
+    },
+    {
+      "properties": {
+        "command": {
+          "const": "verify"
+        },
+        "payload": {
+          "$ref": "#/$defs/verify"
+        }
+      },
+      "required": [
+        "command",
+        "payload"
+      ]
+    },
+    {
+      "properties": {
+        "command": {
+          "const": "complete"
+        },
+        "payload": {
+          "$ref": "#/$defs/complete"
+        }
+      },
+      "required": [
+        "command",
+        "payload"
+      ]
+    }
+  ],
+  "$defs": {
+    "workItem": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "\\S"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action_id",
+        "title"
+      ],
+      "properties": {
+        "action_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "\\S"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "\\S"
+        },
+        "depends_on": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "\\S"
+          },
+          "maxItems": 255,
+          "uniqueItems": true
+        }
+      }
+    },
+    "start": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "work_item_id",
+        "objective"
+      ],
+      "properties": {
+        "work_item_id": {
+          "$ref": "#/$defs/workItem"
+        },
+        "objective": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096,
+          "pattern": "\\S"
+        }
+      }
+    },
+    "resume": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "work_item_id"
+      ],
+      "properties": {
+        "work_item_id": {
+          "$ref": "#/$defs/workItem"
+        }
+      }
+    },
+    "plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "work_item_id",
+        "expected_revision",
+        "actions"
+      ],
+      "properties": {
+        "work_item_id": {
+          "$ref": "#/$defs/workItem"
+        },
+        "expected_revision": {
+          "$ref": "#/$defs/revision"
+        },
+        "actions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/action"
+          },
+          "maxItems": 256
+        }
+      }
+    },
+    "next": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "work_item_id"
+      ],
+      "properties": {
+        "work_item_id": {
+          "$ref": "#/$defs/workItem"
+        }
+      }
+    },
+    "verify": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "work_item_id",
+        "expected_revision",
+        "action_id",
+        "outcome",
+        "evidence_refs"
+      ],
+      "properties": {
+        "work_item_id": {
+          "$ref": "#/$defs/workItem"
+        },
+        "expected_revision": {
+          "$ref": "#/$defs/revision"
+        },
+        "action_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "\\S"
+        },
+        "outcome": {
+          "enum": [
+            "pass",
+            "fail"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "pattern": "\\S"
+          }
+        }
+      }
+    },
+    "complete": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "work_item_id",
+        "expected_revision"
+      ],
+      "properties": {
+        "work_item_id": {
+          "$ref": "#/$defs/workItem"
+        },
+        "expected_revision": {
+          "$ref": "#/$defs/revision"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "command": {
+            "const": "verify"
+          },
+          "payload": {
+            "properties": {
+              "outcome": {
+                "const": "pass"
+              }
+            }
+          }
+        },
+        "required": [
+          "command",
+          "payload"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "properties": {
+              "evidence_refs": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
