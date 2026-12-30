@@ -195,3 +195,7 @@ Toute modification du kit doit mettre à jour la documentation concernée, les t
 ## Clôture automatique du runtime
 
 Avant de rendre la main, le garde canonise les statuts descriptifs uniquement si le Goal natif est terminé, que la livraison et la PR sont vérifiées, que la CI est réussie, que la branche distante est relue et qu'aucune case ne reste ouverte. Il ferme alors automatiquement l'action suivante et marque la session terminée. Si une preuve ou une case manque, il conserve l'état courant et le garde indique le contrôle restant.
+
+## Programme de validation V3
+
+Le chantier V3 est en cours de cadrage et de mesure. La baseline de migration V2.1.24, ses scénarios locaux et les limites des parcours Codex mesurés sont consignés dans [docs/v3/V3-002-V2-BASELINE.md](docs/v3/V3-002-V2-BASELINE.md). Ces observations ne constituent ni un benchmark V2/V3 stabilisé ni une release V3.

@@ -92,17 +92,36 @@ Ces neuf commandes sont des fixtures locales sans prompt utilisateur ni appel de
 | B-03 | `tests/test-stop-preserves-runtime-lock.sh` | runtime bloqué et cas où le garde signale ci_status absent | Autoriser l’arrêt dans le cas prévu; transmettre le diagnostic du garde; conserver le verrou runtime dans les deux cas, pour Codex et Claude | Ne prouve pas l’idempotence de plusieurs arrêts avec toutes les preuves complètes |
 | B-03 | `tests/test-hook-recovery-scenarios.sh` | commandes de récupération autorisées et commande de promotion protégée | Vérifier la syntaxe du helper et du hook; accepter les six commandes de récupération listées par le test; refuser `git push origin main` | Test local du classifieur de commandes, sans appel du moteur natif |
 
-## Métriques absentes
+## Parcours natifs Codex mesurés
+
+Deux exécutions éphémères ont utilisé Codex CLI `0.180.0-alpha.5.1` sur macOS 27.0.1 arm64 et Python 3.9.6. Le prompt, le stub initial et les cinq tests ont le même SHA-256 dans les deux fixtures. La fixture V2 contenait le paquet Codex complet extrait du commit V2.1.24, avec cahier, profil et work item temporaires. Codex CLI a explicitement refusé la configuration projet non approuvée. Le run ne prouve donc pas l’activation des hooks ni des serveurs MCP du paquet. Ce n'est pas une installation shared par symlink et ce n'est pas une exécution de l'extension VS Code.
+
+| Configuration | Tests finaux | Temps écoulé | Tokens d'entrée, dont cache | Tokens de sortie | Code |
+|---|---:|---:|---:|---:|---:|
+| Sans kit | 5/5 | 14,903 s | 58 458, dont 49 798 | 312 | 0 |
+| Fichiers du snapshot Codex V2.1.24 présents, configuration projet non approuvée | 7/7 | 27,927 s | 190 031, dont 167 383 | 946 | 0 |
+
+Compteurs enfants `RUSAGE_CHILDREN` autour du CLI : sans kit, CPU utilisateur et système 1,450 s, RSS maximal reporté 418 840 576 octets; snapshot V2, 1,857 s et 422 920 192 octets. L'RSS est le maximum signalé pour les processus enfants terminés, pas une somme du process tree. Une paire ne permet pas de tirer un seuil de performance.
+
+Dans cette paire unique, l'exécution avec les fichiers V2 présents rapporte 3,25 fois les tokens d'entrée et 1,87 fois la durée murale du contrôle sans kit. Ce sont des valeurs observées, pas une estimation générale ni un effet attribuable au kit, puisque la configuration locale n'a pas été approuvée et n'était pas active. Le modèle effectif n'est pas exposé. Aucun jugement qualitatif aveugle n'a été effectué. Les deux runs valident le résultat fonctionnel et les tests visibles. L'ajout de deux tests d'edge cases par le run V2 ne prouve pas une qualité supérieure ou équivalente.
+
+Les chiffres ne sont pas un benchmark stabilisé. Deux autres exécutions sans kit du même stub ont rapporté 50 783 et 78 316 tokens d'entrée, avec un prompt ayant une phrase d'environnement supplémentaire dans l'une d'elles. Cette variabilité du contexte client et l'absence d'identifiant du modèle interdisent d'attribuer causalement le différentiel au kit ou d'en faire un gain ou une régression générale. Les runs secondaires sont conservés dans le JSON d'évidence avec leur statut d'exclusion.
+
+Le stderr du run V2 contient des erreurs de chargement pour plusieurs fichiers `.codex/skills/*/SKILL.md`, qui n'ont pas de frontmatter YAML reconnu par ce client, ainsi que des avertissements d'icônes et de snapshot shell. Le travail de code a néanmoins abouti. L'impact sur la découverte ou l'usage des Skills reste à vérifier séparément avec l'extension VS Code. Une tentative de lancement préalable a échoué avant l'appel du modèle à cause de la restriction de l'app-server local; elle n'est pas incluse dans les mesures du run réussi.
+
+## Métriques absentes ou limitées
 
 | Mesure | État | Motif |
 |---|---|---|
-| Client Codex et modèle réels | NOT MEASURED | Ce replay exécute les scripts du dépôt, pas une tâche pilotée par le client/modèle. |
-| Client Claude Code et modèle réels | NOT MEASURED | Aucun client Claude n'est lancé dans ce replay. |
-| Tokens d'entrée/sortie | NOT MEASURED | Aucun compteur client/modèle du run n'est exposé par ces commandes. |
-| Temps actif / attente d'un agent | NOT MEASURED | Les scripts locaux n'émettent pas ces événements. |
-| Appels d'outils et relances, y compris les processus de fixture | NOT MEASURED | Les suites comptent les contrats/tests, pas les appels d'outils ou leurs relances. |
-| Interventions humaines | NOT MEASURED | Aucun parcours natif utilisateur n'est exécuté. |
-| CPU/RSS propres à chaque scénario | NOT MEASURED | Les mesures de ressources disponibles concernent seulement la suite shell complète. |
+| Codex CLI natif | MESURÉ, V2 partiel | Deux tâches éphémères; le snapshot V2 était présent, mais la configuration projet non approuvée a été désactivée par Codex. |
+| Extension Codex dans VS Code | NOT PROVEN | Aucun parcours observé dans l'extension VS Code. |
+| Claude Code dans VS Code | NOT MEASURED | Aucun parcours Claude authentifié n'a été exécuté. |
+| Modèle effectif | NOT PROVEN | Aucun nom de modèle n'est émis dans les événements capturés. |
+| Tokens d'entrée/sortie | MESURÉ, comparaison non stabilisée | Une paire avec prompt identique rapporte 58 458 sans kit et 190 031 avec les fichiers V2 présents; les runs secondaires sans kit montrent une variation entre 50 783 et 78 316. |
+| Temps actif / attente d'un agent | PARTIELLEMENT MESURÉ | Durée murale des deux appels Codex mesurée; découpage actif/attente absent. |
+| Appels d'outils et relances | PARTIELLEMENT MESURÉ | Événements Codex visibles; les appels internes/attentes non exposés ne sont pas déduits. |
+| Interventions humaines | PARTIELLEMENT MESURÉ | Aucun prompt de clarification utilisateur; une approbation d'environnement a été nécessaire pour joindre l'app-server local. |
+| CPU/RSS propres à chaque scénario | PARTIELLEMENT MESURÉ | `RUSAGE_CHILDREN` autour du processus CLI; cette mesure ne représente pas la somme du process tree. |
 | Croissance du stockage local temporaire | NOT MEASURED | Aucune mesure avant/après des répertoires temporaires n'a été collectée. |
 | Stockage/rétention GitHub Actions | PARTIELLEMENT MESURÉ | Les runs #1771 et #251 associés au commit V2.1.24 ont chacun 0 artefact et 0 octet téléversé. Le stockage du replay local, des caches et des logs reste NOT MEASURED. |
 | Qualité comparative V2/V3 | NOT PROVEN | Aucun candidat V3 n'a encore exécuté les mêmes tâches et le même barème. |
@@ -124,7 +143,8 @@ Les listes d’artefacts des deux runs sont vides. Aucun nombre de jours de rét
 
 Les relevés structurés, sorties brutes conservées et scénarios sont versionnés dans `docs/v3/evidence/` :
 
-- `V3-002-targeted-runs.json` : commandes, durée, code de sortie et sortie capturée pour chacun des neuf replays, plus le run Python mesuré.
+- `V3-002-targeted-runs.json` : commandes, durée, code de sortie, mesures natives, exclusions et limites des neuf replays, de la suite Python et des parcours Codex.
+- `fixtures/V3-002-normalize-label/` : prompt et fichiers initiaux communs aux parcours sans kit et V2.
 - `V3-002-shell-suite.log` : sortie brute de la suite shell mesurée, avec résumé 74/74.
 - `V3-002-shell-measurement.json` : horodatage, environnement, durée, CPU, RSS, code de sortie et sortie brute du run mesuré.
 - `V3-002-python-suite.log` : sortie brute du run Python mesuré, avec résumé 59/59.
@@ -135,7 +155,7 @@ Le journal shell versionné est un run de validation séparé de la collecte de 
 ## Lecture et limites
 
 - Les suites donnent une référence locale reproductible pour ces commandes et cet environnement.
-- Les durées affichées sont des observations uniques, pas une distribution, un objectif ou une promesse.
+- Les durées affichées sont des observations uniques, pas une distribution, un objectif ou une promesse. La paire Codex a un prompt et un stub identiques, mais pas de modèle observé ni de répétitions suffisantes pour établir une différence causale du kit.
 - Les tests stubés restent des preuves locales. Ils ne démontrent ni service distant disponible, ni interface native utilisée, ni déploiement.
 - Les octets de fichiers suivis décrivent le checkout source et non l'espace disque total d'une installation shared.
 - Le comportement d'idempotence de plusieurs appels Stop avec preuves complètes reste `NOT_PROVEN` dans ces scénarios.

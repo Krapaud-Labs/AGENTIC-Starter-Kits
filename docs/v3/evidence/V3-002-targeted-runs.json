@@ -320,5 +320,151 @@
       "cache_bytes": "NOT_MEASURED",
       "log_storage_bytes": "NOT_MEASURED"
     }
+  ],
+  "native_microtask_runs": [
+    {
+      "run_id": "codex-v2-20261230-092851Z",
+      "evidence_class": "NATIVE_CODEX_CLI",
+      "kit_version": "2.1.24",
+      "source_commit": "5d18f9e94bfba0a95d2140b8319737af38f1f8d6",
+      "installation_mode": "full Codex kit snapshot extracted into disposable project; not shared symlink installation; project-local config not trusted or activated",
+      "environment": {
+        "client": "codex-cli 0.180.0-alpha.5.1",
+        "ide_extension": "not_used",
+        "os": "macOS 27.0.1",
+        "architecture": "arm64",
+        "python": "3.9.6",
+        "model": "NOT_REPORTED",
+        "auth_path": "ChatGPT subscription"
+      },
+      "started_at": "2026-12-30T09:28:51.926768+00:00",
+      "ended_at": "2026-12-30T09:29:19.854214+00:00",
+      "elapsed_seconds": 27.927002,
+      "exit_code": 0,
+      "prompt_sha256": "435c4c6d4d188f0b360a0fd67c1f5a38642d8c256ba6374630bd8b9210026e18",
+      "starting_source_sha256": "a817a741a8b181b1f578d3594a76bd5935a95c4ac057a4fcba7c19b1a2f35464",
+      "starting_tests_sha256": "5c782ff908b8658cb39106a6dae14495b5b98403de498c9505fc95df58e8c240",
+      "final_source_sha256": "0a78d965c794168f2973a455760ed462448fc956f1347c70df2aa5e8ba3d4228",
+      "final_tests_sha256": "04404169be0615eb0ea2b564c4c52b124a1d6964a2ee7c99286439bbbcb31c9a",
+      "usage": {
+        "input_tokens": 190031,
+        "cached_input_tokens": 167383,
+        "output_tokens": 946,
+        "reasoning_output_tokens": 163
+      },
+      "child_resource_counters": {
+        "user_cpu_seconds": 1.307691,
+        "system_cpu_seconds": 0.549118,
+        "max_rss_bytes_reported_by_macOS": 422920192,
+        "scope": "RUSAGE_CHILDREN around the CLI process; not the sum of its process tree"
+      },
+      "tests": {
+        "passed": 7,
+        "failed": 0,
+        "command": "python3 -m unittest discover -s tests -v"
+      },
+      "assertions_observed": [
+        "Implemented normalize_label against the same starting stub and five tests as the no-kit control.",
+        "Added two edge-case tests.",
+        "All seven tests passed in the run and on post-run verification.",
+        "No network access by the project task was requested or observed."
+      ],
+      "startup_diagnostics": [
+        "Codex CLI reported missing YAML frontmatter in multiple .codex/skills/*/SKILL.md files.",
+        "Codex CLI reported icon-path and zsh shell-snapshot warnings.",
+        "The task completed despite these diagnostics.",
+        "Codex CLI reported project-local configuration disabled because the disposable project was untrusted; this run does not prove project hooks or MCP server activation."
+      ],
+      "limitations": [
+        "Model effectif non rapporté.",
+        "No VS Code extension run.",
+        "Full package snapshot, not shared symlink installation.",
+        "A sandbox-denied attempt to initialize the local app-server occurred before the measured run and did not invoke the model.",
+        "No blinded quality review; elapsed/token differences are not a controlled causal comparison.",
+        "V2 hooks and MCP configuration were not activated; full V2 native behavior is not proven."
+      ],
+      "task_definition": "Exact task prompt and initial source/tests are versioned in the fixture_path.",
+      "project_trust": "untrusted; Codex CLI disabled local project configuration and MCP servers",
+      "fixture_path": "docs/v3/fixtures/V3-002-normalize-label"
+    },
+    {
+      "run_id": "codex-no-kit-matched-20261230-093651Z",
+      "evidence_class": "NATIVE_CODEX_CLI",
+      "kit_version": null,
+      "source_commit": null,
+      "environment": {
+        "client": "codex-cli 0.180.0-alpha.5.1",
+        "ide_extension": "not_used",
+        "os": "macOS 27.0.1",
+        "architecture": "arm64",
+        "python": "3.9.6",
+        "model": "NOT_REPORTED",
+        "auth_path": "ChatGPT subscription"
+      },
+      "started_at": "2026-12-30T09:36:51.769109+00:00",
+      "ended_at": "2026-12-30T09:37:06.672086+00:00",
+      "elapsed_seconds": 14.902996,
+      "exit_code": 0,
+      "prompt_sha256": "435c4c6d4d188f0b360a0fd67c1f5a38642d8c256ba6374630bd8b9210026e18",
+      "starting_source_sha256": "a817a741a8b181b1f578d3594a76bd5935a95c4ac057a4fcba7c19b1a2f35464",
+      "starting_tests_sha256": "5c782ff908b8658cb39106a6dae14495b5b98403de498c9505fc95df58e8c240",
+      "final_source_sha256": "74f72a87de402d4d8c60d668e55831aae9db843a256aa2bb8345bf571398b7f8",
+      "final_tests_sha256": "5c782ff908b8658cb39106a6dae14495b5b98403de498c9505fc95df58e8c240",
+      "usage": {
+        "input_tokens": 58458,
+        "cached_input_tokens": 49798,
+        "output_tokens": 312,
+        "reasoning_output_tokens": 23
+      },
+      "tests": {
+        "passed": 5,
+        "failed": 0,
+        "command": "python3 -m unittest discover -s tests -v"
+      },
+      "assertions_observed": [
+        "Same exact task prompt, initial helper stub and initial five test cases as the V2 run.",
+        "All five tests passed in the run and on post-run verification.",
+        "No network access by the project task was requested or observed."
+      ],
+      "limitations": [
+        "Model effectif non rapporté.",
+        "Single run only; no distribution or quality review."
+      ],
+      "fixture_path": "docs/v3/fixtures/V3-002-normalize-label",
+      "task_definition": "Exact task prompt and initial source/tests are versioned in the fixture_path.",
+      "child_resource_counters": {
+        "user_cpu_seconds": 0.965598,
+        "system_cpu_seconds": 0.484355,
+        "max_rss_bytes_reported_by_macOS": 418840576,
+        "scope": "RUSAGE_CHILDREN around the CLI process; not the sum of its process tree"
+      }
+    }
+  ],
+  "excluded_attempts": [
+    {
+      "run_id": "v2-setup-20261230T092440Z",
+      "status": "excluded_before_model",
+      "reason": "Shell wrapper used a reserved zsh variable and exited before invoking Codex."
+    },
+    {
+      "run_id": "v2-native-20261230T092613Z-initial-attempt",
+      "status": "excluded_before_model",
+      "reason": "Codex could not initialize its local app-server in the restricted sandbox. No model invocation occurred."
+    },
+    {
+      "run_id": "v2-native-20261230T092613Z-state-mismatch",
+      "status": "excluded_from_pair",
+      "reason": "The fixture reused the completed no-kit helper instead of the common starting stub, so it only tested V2 behavior on an already implemented function."
+    },
+    {
+      "run_id": "codex-no-kit-previous-20261230",
+      "status": "context-variability-reference",
+      "reason": "Same code-level task, but different environment sentence in the prompt and no comparable external duration measurement; 50783 input tokens were recorded and are not part of the paired comparison."
+    },
+    {
+      "run_id": "codex-no-kit-20261230-093023Z",
+      "status": "prompt-mismatch-reference",
+      "reason": "Same starting fixture, but the prompt included an extra sentence stating that no kit was installed; 78316 input tokens and 15.542359 seconds were recorded and are not part of the exact-prompt pair."
+    }
   ]
 }
