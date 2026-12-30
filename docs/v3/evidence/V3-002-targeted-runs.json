@@ -137,7 +137,9 @@
         "Enregistre identifiant, clé stable, choix et fallback textuel de la question.",
         "Une répétition de la même clé restitue la question existante sans la remplacer.",
         "Enregistre le choix de réponse et l’état résolu.",
-        "Refuse la réutilisation d’une question résolue et accepte une nouvelle clé.",
+        "Refuse la réutilisation de la clé résolue.",
+        "Après résolution, déclenche une demande distincte et vérifie le code de sortie 4.",
+        "Ne teste pas l’ajout d’une nouvelle clé pendant qu’une question reste pendante.",
         "Préserve les caractères spéciaux dans une réponse libre."
       ],
       "stdout": "Réponses interactives persistantes Codex/Claude: OK\n",
