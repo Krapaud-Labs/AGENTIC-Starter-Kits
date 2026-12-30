@@ -4,6 +4,8 @@
 
 Deux sorties de code et leurs tests ont été copiés sous les noms neutres `candidate-a` et `candidate-b`. Le reviewer a reçu les exigences fonctionnelles sans les étiquettes « sans kit » et « fichiers V2 présents ». Le même reviewer a exécuté les deux suites et quelques sondes supplémentaires.
 
+Le questionnaire détaillé, le barème item par item et une trace de la session de revue n'ont pas été conservés. Le résultat est donc une appréciation indépendante ponctuelle dont les candidats et les empreintes sont vérifiables, mais la procédure de notation n'est pas entièrement reproductible.
+
 Les candidats proviennent des deux runs Codex CLI appariés décrits dans `V3-002-V2-BASELINE.md`. Le run V2 avait les fichiers V2.1.24 présents, mais la configuration projet non approuvée était désactivée. Cette revue ne constitue donc pas une évaluation du comportement complet du kit.
 
 ## Résultat

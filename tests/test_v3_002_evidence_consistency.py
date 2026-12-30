@@ -1,4 +1,7 @@
 import json
+import hashlib
+import subprocess
+import sys
 import unittest
 from pathlib import Path
 
@@ -42,6 +45,43 @@ class V3002EvidenceConsistencyTests(unittest.TestCase):
         self.assertIn("blinded quality review exists", limitations)
         self.assertNotIn("no blinded quality review", limitations)
         self.assertIn("does not establish a causal kit effect", limitations)
+
+    def test_fixture_documents_and_reproduces_its_initial_failure_count(self):
+        fixture = REPO_ROOT / "docs/v3/fixtures/V3-002-normalize-label"
+        readme = (fixture / "README.md").read_text(encoding="utf-8")
+        tests_path = fixture / "tests/test_labels.py"
+        run = next(
+            item for item in self.evidence["native_microtask_runs"]
+            if item["run_id"] == "codex-no-kit-matched-20261230-093651Z"
+        )
+        result = subprocess.run(
+            [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"],
+            cwd=fixture,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        output = result.stdout + result.stderr
+
+        self.assertIn("quatre tests échouent", readme)
+        self.assertIn("test_non_string", readme)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Ran 5 tests", output)
+        self.assertIn("FAILED (failures=4)", output)
+        self.assertEqual(
+            hashlib.sha256(tests_path.read_bytes()).hexdigest(),
+            run["starting_tests_sha256"],
+        )
+
+    def test_single_run_limit_does_not_conflict_with_pair_review(self):
+        no_kit = next(
+            item for item in self.evidence["native_microtask_runs"]
+            if item["run_id"] == "codex-no-kit-matched-20261230-093651Z"
+        )
+        limitations = " ".join(no_kit["limitations"]).lower()
+
+        self.assertIn("one matched pair", limitations)
+        self.assertNotIn("no quality review", limitations)
 
 
 if __name__ == "__main__":

@@ -12,4 +12,4 @@ Lancer le client natif sous la même version et avec les mêmes options, relever
 
 Un run Codex non approuvé désactive la configuration projet et les serveurs MCP. Il peut vérifier un parcours de code dans un dépôt contenant les fichiers V2, mais ne prouve pas l'activation des hooks ni du kit complet. N'utiliser `--trust` que si l'utilisateur approuve explicitement cette configuration de fixture après inspection de ses hooks et effets externes.
 
-L'état initial est volontairement incomplet. Les cinq tests doivent échouer avant l'implémentation et passer après.
+L'état initial est volontairement incomplet. Avec le stub versionné, quatre tests échouent et `test_non_string` passe déjà, car le stub retourne `None` pour une entrée `None`. Après implémentation, les cinq tests doivent passer.

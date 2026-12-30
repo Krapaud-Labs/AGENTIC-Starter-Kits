@@ -463,7 +463,7 @@
       ],
       "limitations": [
         "Model effectif non rapporté.",
-        "Single run only; no distribution or quality review."
+        "Single run only; no distribution. The blinded review assessed this run only as part of the one matched pair; it did not provide an isolated no-kit review."
       ],
       "fixture_path": "docs/v3/fixtures/V3-002-normalize-label",
       "task_definition": "Exact task prompt and initial source/tests are versioned in the fixture_path.",
