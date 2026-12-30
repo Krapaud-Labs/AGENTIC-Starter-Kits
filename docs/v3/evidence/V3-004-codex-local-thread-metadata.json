@@ -17,6 +17,9 @@
     "native_specialists_observed": true,
     "separate_reports_received": true
   },
+  "ide_surface": "NOT_IDENTIFIED",
+  "claude_authenticated_execution": "NOT_VERIFIED",
+  "v2_project_configuration": "NOT_PROVEN",
   "limitations": [
     "The metadata does not identify Visual Studio Code as the host surface.",
     "This record does not prove that the AGENTIC V2 project configuration was trusted or active.",
