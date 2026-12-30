@@ -49,6 +49,17 @@ class V3004NativeMetadataEvidenceTests(unittest.TestCase):
     def test_report_links_to_the_sanitized_artifact(self):
         self.assertIn(EVIDENCE_PATH.name, self.report)
 
+    def test_claude_without_subscription_is_not_a_human_gate(self):
+        self.assertIn("aucun abonnement Claude", self.report)
+        self.assertIn("aucune action attendue du propriétaire", self.report)
+        self.assertIn("sans bloquer cette carte", self.report)
+        self.assertIn("n’est pas une porte de cette carte", self.report)
+        self.assertNotIn("Reproduction du test authentifié restant", self.report)
+
+    def test_specialist_provenance_is_codex_not_claude(self):
+        self.assertIn("spécialistes Codex affectés à cette revue", self.report)
+        self.assertIn("La provenance des spécialistes est Codex", self.report)
+
 
 if __name__ == "__main__":
     unittest.main()

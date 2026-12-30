@@ -1,6 +1,6 @@
 # V3-004 : preuve d’intégration native Codex et Claude Code
 
-- **État :** preuve partielle. L’authentification Claude.ai n’a pas été réalisée. V3-004 reste ouverte.
+- **État :** preuve partielle. Aucun abonnement Claude n’est disponible pour ce projet; aucune authentification Claude n’est requise pour poursuivre ou clore le cadrage.
 - **Issue :** [V3-004 #1067](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1067).
 - **Branche :** `v3-004-native-integration-poc`, créée depuis `dev` après fusion de V3-003.
 - **Dates d’observation :** 29 et 30 décembre 2026.
@@ -20,7 +20,7 @@ Cette passe confirme un usage natif de Codex avec Goal et sous-agents dans la se
 | Démarrer/reprendre un travail natif | Le fil local expose un Goal natif actif. Les métadonnées de lecture indiquent `kind=codex`, `hostId=local` et `model=gpt-6-luna`. Elles ne nomment pas l’extension VS Code. | Non testé. L’extension affiche l’écran de connexion avant toute session. | Codex local observé. La surface VS Code n’est pas identifiée et Claude reste non vérifié. |
 | État de session / Goal | La lecture native des métadonnées a retourné le fil actif et le modèle. L’outil Goal a retourné le Goal V3 actif. | Non testé. | L’état natif Codex est observé dans ce fil. Aucune parité Claude n’est prouvée. |
 | Délégation de spécialistes | Des spécialistes natifs ont été lancés pour les vérifications de baseline, de dépendances et d’évidence. Leurs résultats ont été reçus séparément. | Non testé. | La délégation Codex est observée dans ce fil. Aucune délégation Claude n’est revendiquée. |
-| Événements et rapports | Les retours séparés de spécialistes du fil Codex sont observés. L’un a audité l’installation et la documentation Claude Code, sans exécuter Claude Code. | Non testé. | Les événements de l’extension Claude ne sont pas prouvés. |
+| Événements et rapports | Les retours séparés de spécialistes Codex affectés à cette revue sont observés. L’un a examiné l’installation et la documentation Claude Code sans exécuter Claude Code. | Non testé. | La provenance des spécialistes est Codex. Aucun événement de l’extension Claude n’est prouvé. |
 | Abonnement existant, sans API payante | Le fil Codex utilise la session existante. Aucune clé API n’a été créée. | L’option « Claude.ai subscription » est disponible, mais aucune connexion n’a été autorisée. | Pas de preuve d’usage d’un abonnement Claude. |
 | Permissions | Les permissions natives de la session ont été conservées. | Aucun consentement OAuth n’a été donné. | Aucun accès supplémentaire accordé. |
 
@@ -38,19 +38,9 @@ La présence de l’extension, son ouverture et son écran de connexion ne prouv
 6. Après sélection de « Claude.ai subscription », VS Code a demandé l’ouverture d’une page d’autorisation externe. Le contenu visible de la requête indiquait notamment les scopes `org:create_api_key`, `user:inference`, `user:mcp_servers`, `user:plugins` et `org:desktop_config`.
 7. L’ouverture a été annulée. Aucun identifiant n’a été saisi, aucun code n’a été reçu ou collé et aucune autorisation n’a été accordée. Aucun appel de modèle Claude n’a été effectué.
 
-## Reproduction du test authentifié restant
+## Limite d’accès Claude
 
-Une preuve complète nécessite une session Claude Code autorisée par le propriétaire dans VS Code. Le test doit être fait dans un workspace de test isolé et vérifier au minimum :
-
-1. démarrer l’extension et s’authentifier par abonnement Claude.ai.
-2. créer puis reprendre une session après redémarrage de VS Code.
-3. recevoir une réponse simple et tracer l’identité de session sans exposer de secret.
-4. exécuter une tâche de test bornée et vérifier les changements dans le workspace temporaire.
-5. vérifier les permissions natives, le refus d’un accès hors périmètre et l’absence de clé API créée.
-6. tester délégation et événements uniquement si cette capacité est effectivement disponible dans l’extension.
-7. nettoyage du workspace temporaire et compte rendu des versions.
-
-Les scopes OAuth doivent être revus dans l’interface avant consentement. Cette passe n’a pas accordé les scopes, et le document ne les traite pas comme acceptés.
+Le propriétaire a confirmé ne disposer d’aucun abonnement Claude. Aucune souscription, clé API, connexion OAuth ou demande de scopes ne sera requise. L’exécution authentifiée Claude et ses événements restent **NON VÉRIFIÉS**, sans bloquer cette carte ni les travaux V3 indépendants. Les capacités Claude documentables depuis les fichiers versionnés et les sources officielles peuvent être décrites comme telles, sans être présentées comme une exécution observée. Une preuve native ne pourra être ajoutée que si un accès existant devient disponible ultérieurement, sans action demandée au propriétaire dans le cadre de ce Goal.
 
 ## Provenance et limite d’audit
 
@@ -66,7 +56,7 @@ Codex a signalé que le projet n'était pas approuvé et que sa configuration lo
 
 Le journal du run a relevé 13 erreurs de chargement parmi les fichiers V2 `.codex/skills/*/SKILL.md`, en raison de l'absence de frontmatter YAML. Un inventaire séparé du snapshot a trouvé 15 fichiers Skill sans frontmatter en première ligne. Le journal ne rapporte explicitement que 13 erreurs. La documentation OpenAI précise qu'un Skill Codex doit déclarer `name` et `description` dans un frontmatter YAML ([guide d’évaluation des Skills Codex](https://developers.openai.com/blog/eval-skills)). C'est une incompatibilité observée avec ce chargeur Codex CLI. Son impact sur l'extension VS Code reste à vérifier séparément. La limite de confiance et la provenance déclarée du snapshot sont aussi consignées dans le [suivi V3-002 #1066](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1066#issuecomment-8216917759). Ces commentaires GitHub sont des références de suivi. Les traces JSONL brutes ne sont pas versionnées dans ce worktree.
 
-Cette observation complète la matrice, sans remplacer la preuve de session VS Code du 29 décembre ni lever la porte d'authentification Claude. Elle est distincte d'une comparaison V2/V3 et d'une mesure générale d'efficacité.
+Cette observation complète la matrice. L’authentification Claude reste non vérifiée faute d’abonnement, mais n’est pas une porte de cette carte. Cette observation est distincte d’une comparaison V2/V3 et d’une mesure générale d’efficacité.
 
 ## Sources officielles
 
@@ -82,8 +72,8 @@ Les pages officielles ont été ouvertes et relues pendant cette passe. Elles co
 - Activation du panneau Sessions : **PASS**.
 - Codex natif dans la session actuelle : **OBSERVÉ**, portée limitée au fil et à l’environnement présents.
 - Modèle du fil local au relevé du 30 décembre : **OBSERVÉ** (`gpt-6-luna`). Surface VS Code spécifique : **NON IDENTIFIÉE**.
-- Claude Code authentifié et exécutant une tâche : **NON VÉRIFIÉ**.
+- Claude Code authentifié et exécutant une tâche : **NON VÉRIFIÉ**, aucun abonnement disponible; aucune action attendue du propriétaire.
 - Parité des Goals, sessions, délégations et événements : **NON PROUVÉE**.
-- Choix final d’architecture : **EN ATTENTE** des preuves authentifiées ou d’une décision de cadrage compatible avec le cahier.
+- Choix final d’architecture : **À confirmer dans l’ADR V3-003** à partir des capacités observées et documentées. L’absence d’abonnement Claude ne constitue pas un blocage ni une preuve de parité.
 
 Aucune clé API, dépense, modification d’un projet consommateur ou autorisation OAuth n’a été effectuée.
