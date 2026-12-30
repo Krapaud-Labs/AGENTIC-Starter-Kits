@@ -1,0 +1,48 @@
+import json
+import unittest
+from pathlib import Path
+
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+EVIDENCE_PATH = REPO_ROOT / "docs/v3/evidence/V3-002-targeted-runs.json"
+
+
+class V3002EvidenceConsistencyTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.evidence = json.loads(EVIDENCE_PATH.read_text(encoding="utf-8"))
+
+    def test_blind_review_reference_resolves(self):
+        review = self.evidence["blind_quality_review"]
+        review_path = REPO_ROOT / "docs/v3/evidence" / Path(review["artifact"]).name
+        review_markdown = review_path.read_text(encoding="utf-8")
+        runs_by_id = {
+            run["run_id"]: run for run in self.evidence["native_microtask_runs"]
+        }
+
+        self.assertTrue(review["reviewer"])
+        self.assertTrue(review_path.is_file())
+        self.assertEqual(review["pair_count"], 1)
+        self.assertEqual(review["verdict"].split(";")[0],
+                         "both implementations correct and functionally equivalent in this pair")
+        for candidate, details in review["candidate_mapping"].items():
+            self.assertIn(details["run_id"], runs_by_id)
+            self.assertIn(details["run_id"], review_markdown)
+            self.assertIn(candidate, review_markdown)
+            self.assertIn(details["configuration"], review_markdown)
+
+    def test_native_run_does_not_deny_recorded_blind_review(self):
+        run = next(
+            item for item in self.evidence["native_microtask_runs"]
+            if item["run_id"] == "codex-v2-20261230-092851Z"
+        )
+        limitations = " ".join(run["limitations"]).lower()
+
+        self.assertIn("blind_quality_review", self.evidence)
+        self.assertIn("blinded quality review exists", limitations)
+        self.assertNotIn("no blinded quality review", limitations)
+        self.assertIn("does not establish a causal kit effect", limitations)
+
+
+if __name__ == "__main__":
+    unittest.main()

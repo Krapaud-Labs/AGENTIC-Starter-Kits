@@ -17,7 +17,14 @@ Le candidat A correspond au contrôle sans kit. Le candidat B correspond au run 
 
 ## Artefacts et empreintes
 
-Les fichiers revus sont conservés dans les deux dossiers de candidats. SHA-256 relevés :
+Les fichiers revus sont conservés dans les deux dossiers de candidats. La revue porte sur une paire de runs, reliée aux identifiants natifs du relevé JSON :
+
+| Candidat aveugle | Run source | Configuration observée |
+|---|---|---|
+| `candidate-a` | `codex-no-kit-matched-20261230-093651Z` | Sans kit |
+| `candidate-b` | `codex-v2-20261230-092851Z` | Fichiers V2.1.24 présents, configuration projet non approuvée et désactivée |
+
+SHA-256 relevés :
 
 | Artefact | SHA-256 |
 |---|---|

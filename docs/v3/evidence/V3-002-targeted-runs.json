@@ -415,7 +415,7 @@
         "No VS Code extension run.",
         "Full package snapshot, not shared symlink installation.",
         "A sandbox-denied attempt to initialize the local app-server occurred before the measured run and did not invoke the model.",
-        "No blinded quality review; elapsed/token differences are not a controlled causal comparison.",
+        "A blinded quality review exists and is recorded at blind_quality_review.artifact. It covers one pair only and does not establish a causal kit effect; elapsed/token differences are not a controlled causal comparison.",
         "V2 hooks and MCP configuration were not activated; full V2 native behavior is not proven."
       ],
       "task_definition": "Exact task prompt and initial source/tests are versioned in the fixture_path.",
@@ -478,9 +478,16 @@
   "blind_quality_review": {
     "artifact": "docs/v3/evidence/V3-002-blind-quality-review.md",
     "reviewer": "Peirce, QA indépendant",
+    "pair_count": 1,
     "candidate_mapping": {
-      "candidate-a": "matched no-kit Codex CLI run",
-      "candidate-b": "matched Codex CLI run with V2.1.24 files present; project configuration unapproved and disabled"
+      "candidate-a": {
+        "run_id": "codex-no-kit-matched-20261230-093651Z",
+        "configuration": "Sans kit"
+      },
+      "candidate-b": {
+        "run_id": "codex-v2-20261230-092851Z",
+        "configuration": "Fichiers V2.1.24 présents, configuration projet non approuvée et désactivée"
+      }
     },
     "verdict": "both implementations correct and functionally equivalent in this pair; both test suites pass",
     "coverage_difference": "candidate-b adds two explicit tests for non-string types and mixed whitespace/separators",
