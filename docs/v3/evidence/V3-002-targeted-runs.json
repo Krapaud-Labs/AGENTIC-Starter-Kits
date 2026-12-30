@@ -257,6 +257,41 @@
       "stdout": "Scénarios de récupération sans deadlock Codex/Claude: OK\n",
       "task_definition": "Fixture locale du scénario B-03, sans prompt utilisateur ni appel de modèle.",
       "prompt_status": "not_applicable_local_fixture"
+    },
+    {
+      "scenario_id": "B-03",
+      "evidence_class": "LOCAL_FIXTURE",
+      "environment": {
+        "os": "macOS 27.0.1",
+        "architecture": "arm64",
+        "bash": "GNU bash 3.2.57",
+        "v2_commit": "5d18f9e94bfba0a95d2140b8319737af38f1f8d6",
+        "checkout": "temporary local Git repository; hooks and scripts extracted from pinned V2 commit after origin URL and commit verification"
+      },
+      "started_at": "2026-12-30T10:10:50.965682+00:00",
+      "ended_at": "2026-12-30T10:10:51.812745+00:00",
+      "command": [
+        "bash",
+        "docs/v3/fixtures/V3-002-stop-repeat/test-stop-repeat.sh",
+        "<repo-root>"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.846996,
+      "assertions_observed": [
+        "Accept the exact canonical GitHub repository origin and reject an evilgithub.com lookalike host.",
+        "Three consecutive Stop calls with complete canonical runtime proofs exit without a block response.",
+        "SHA-256 of the complete runtime remains unchanged across all three calls.",
+        "With ci_status=pending, Stop returns decision=block and a CI-specific diagnostic.",
+        "The incomplete runtime remains unchanged after the rejected closure."
+      ],
+      "stdout": "PASS pinned_v2=5d18f9e94bfba0a95d2140b8319737af38f1f8d6 origin_host_validation=true complete_stop_calls=3 state_unchanged=true incomplete_ci=blocked precise_reason=true\n",
+      "task_definition": "Local fixture directly replays the V2 Stop hook against a temporary project and synthetic terminal proof records. It makes no native Codex/Claude Stop event or external delivery call.",
+      "prompt_status": "not_applicable_local_fixture",
+      "limitations": [
+        "This verifies the Codex shell hook locally, not Claude Code or the native Stop event lifecycle in a VS Code extension.",
+        "Fixture evidence uses synthetic proof values to exercise acceptance and rejection branches; it is not proof of an actual PR or CI delivery."
+      ],
+      "fixture_path": "docs/v3/fixtures/V3-002-stop-repeat/test-stop-repeat.sh"
     }
   ],
   "python_suite_run": {

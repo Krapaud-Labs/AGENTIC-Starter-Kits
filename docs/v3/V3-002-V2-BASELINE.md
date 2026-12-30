@@ -60,7 +60,7 @@ python3 -m unittest discover -s tests -p 'test_*.py'
 
 ## Scénarios minimums rejoués
 
-Les neuf commandes ciblées ont été relancées individuellement sur le clone propre épinglé à la révision indiquée. Mesures d'horloge monotone autour du processus enfant. Classe de preuve pour chaque résultat : `LOCAL_FIXTURE`.
+Les dix commandes ciblées ont été relancées individuellement sur le clone propre épinglé à la révision indiquée. Mesures d'horloge monotone autour du processus enfant. Classe de preuve pour chaque résultat : `LOCAL_FIXTURE`.
 
 | ID | Commande | Code | Temps écoulé |
 |---|---|---:|---:|
@@ -73,12 +73,13 @@ Les neuf commandes ciblées ont été relancées individuellement sur le clone p
 | B-03 | `bash tests/test-terminal-runtime-canonicalization.sh` | 0 | 0,270 s |
 | B-03 | `bash tests/test-stop-preserves-runtime-lock.sh` | 0 | 0,135 s |
 | B-03 | `bash tests/test-hook-recovery-scenarios.sh` | 0 | 0,032 s |
+| B-03 | `bash docs/v3/fixtures/V3-002-stop-repeat/test-stop-repeat.sh <repo-root>` | 0 | 0,847 s |
 
-Résultat : 9/9 codes 0. Le code de sortie prouve que les scripts se sont terminés sans erreur; les assertions précises et les limites sont décrites dans la correspondance V3-001. B-03 ne démontre pas à lui seul que plusieurs appels Stop avec toutes les preuves complètes ne déclenchent aucune action superflue.
+Résultat : 10/10 codes 0. Le code de sortie prouve que les scripts se sont terminés sans erreur; les assertions précises et les limites sont décrites dans la correspondance V3-001. Le nouveau fixture B-03 appelle le Stop V2 trois fois avec un runtime terminal complet, vérifie l'absence de réponse de blocage et compare le SHA-256 du runtime avant et après. Il modifie ensuite uniquement une copie temporaire pour mettre `ci_status=pending` et vérifie que Stop bloque avec le diagnostic CI précis sans réécrire le runtime.
 
 ## Critères binaires couverts par chaque rejeu
 
-Ces neuf commandes sont des fixtures locales sans prompt utilisateur ni appel de modèle. Leur tâche de référence est le scénario donné dans le tableau et les critères binaires proviennent du script de test épinglé à la révision indiquée. Cela ne remplace pas les runs natifs avec brief, prompt, version de modèle et qualité évaluée.
+Ces dix commandes sont des fixtures locales sans prompt utilisateur ni appel de modèle. Leur tâche de référence est le scénario donné dans le tableau et les critères binaires proviennent du script de test épinglé à la révision indiquée. Cela ne remplace pas les runs natifs avec brief, prompt, version de modèle et qualité évaluée.
 
 | Scénario | Commande | État de fixture | Assertions binaires contrôlées | Limite de preuve |
 |---|---|---|---|---|
@@ -91,6 +92,7 @@ Ces neuf commandes sont des fixtures locales sans prompt utilisateur ni appel de
 | B-03 | `tests/test-terminal-runtime-canonicalization.sh` | runtime terminal complet, incomplet, en prose ou avec SHA CI discordant | Vérifier champs terminaux canoniques; diagnostics des champs CI absents; refuser une prose à la place du statut; exiger égalité du SHA vérifié et du commit poussé | Fixtures locales, sans PR ni CI distante réelle |
 | B-03 | `tests/test-stop-preserves-runtime-lock.sh` | runtime bloqué et cas où le garde signale ci_status absent | Autoriser l’arrêt dans le cas prévu; transmettre le diagnostic du garde; conserver le verrou runtime dans les deux cas, pour Codex et Claude | Ne prouve pas l’idempotence de plusieurs arrêts avec toutes les preuves complètes |
 | B-03 | `tests/test-hook-recovery-scenarios.sh` | commandes de récupération autorisées et commande de promotion protégée | Vérifier la syntaxe du helper et du hook; accepter les six commandes de récupération listées par le test; refuser `git push origin main` | Test local du classifieur de commandes, sans appel du moteur natif |
+| B-03 | `fixtures/V3-002-stop-repeat/test-stop-repeat.sh` | projet Git temporaire avec runtime terminal complet puis copies CI incomplètes | Rejeter un faux hôte Git; trois appels Stop complets sans blocage ni modification du runtime; bloquer CI pending avec diagnostic précis et sans mutation | Rejeu local du hook Stop Codex V2 depuis le SHA épinglé; Claude Code et les événements natifs restent hors de ce fixture |
 
 ## Parcours natifs Codex mesurés
 
@@ -143,7 +145,8 @@ Les listes d’artefacts des deux runs sont vides. Aucun nombre de jours de rét
 
 Les relevés structurés, sorties brutes conservées et scénarios sont versionnés dans `docs/v3/evidence/` :
 
-- `V3-002-targeted-runs.json` : commandes, durée, code de sortie, mesures natives, exclusions et limites des neuf replays, de la suite Python et des parcours Codex.
+- `V3-002-targeted-runs.json` : commandes, durée, code de sortie, mesures natives, exclusions et limites des dix replays, de la suite Python et des parcours Codex.
+- `V3-002-stop-repeat.log` et `fixtures/V3-002-stop-repeat/test-stop-repeat.sh` : résultat reproductible des trois appels Stop sur preuves complètes et du cas négatif CI.
 - `fixtures/V3-002-normalize-label/` : prompt et fichiers initiaux communs aux parcours sans kit et V2.
 - `V3-002-shell-suite.log` : sortie brute de la suite shell mesurée, avec résumé 74/74.
 - `V3-002-shell-measurement.json` : horodatage, environnement, durée, CPU, RSS, code de sortie et sortie brute du run mesuré.
@@ -158,6 +161,6 @@ Le journal shell versionné est un run de validation séparé de la collecte de 
 - Les durées affichées sont des observations uniques, pas une distribution, un objectif ou une promesse. La paire Codex a un prompt et un stub identiques, mais pas de modèle observé ni de répétitions suffisantes pour établir une différence causale du kit.
 - Les tests stubés restent des preuves locales. Ils ne démontrent ni service distant disponible, ni interface native utilisée, ni déploiement.
 - Les octets de fichiers suivis décrivent le checkout source et non l'espace disque total d'une installation shared.
-- Le comportement d'idempotence de plusieurs appels Stop avec preuves complètes reste `NOT_PROVEN` dans ces scénarios.
+- L’idempotence de trois appels Stop avec preuves complètes est vérifiée dans une fixture locale du hook V2. Un événement Stop natif émis par Codex ou Claude Code n’est pas reproduit par cette fixture.
 
 V3-042 devra appliquer le protocole à V2 et à un SHA V3, observer les clients/modèles réels, répéter les scénarios selon le plan fixé, contrôler l'équivalence de qualité et rattacher tout artefact CI à son run. Aucun gain chiffré n'est annoncé avant cette comparaison.
