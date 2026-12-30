@@ -1,0 +1,537 @@
+{
+  "kit_version": "2.1.24",
+  "commit": "5d18f9e94bfba0a95d2140b8319737af38f1f8d6",
+  "tree": "a8b6a44961a73ba425e757fa7abe96aecadb2f71",
+  "scenario_runs": [
+    {
+      "scenario_id": "B-01",
+      "evidence_class": "LOCAL_FIXTURE",
+      "environment": {
+        "os": "macOS 27.0.1",
+        "architecture": "arm64",
+        "python": "3.9.6",
+        "bash": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)",
+        "checkout": "clean temporary clone at pinned commit"
+      },
+      "started_at": "2026-12-29T17:55:49.787254+00:00",
+      "ended_at": "2026-12-29T17:55:51.299122+00:00",
+      "command": [
+        "bash",
+        "tests/test-entrypoint-symlink-repair.sh"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.512,
+      "assertions_observed": [
+        "Refuse un point d’entrée dont le marqueur ou la cible partagée est périmé.",
+        "Répare un lien partagé absent ou périmé pour Codex et Claude.",
+        "Résout le kit actif depuis le manifeste même lorsque le script de réparation est copié.",
+        "Préserve les liens hors shared et les cibles hors registre.",
+        "Ne réécrit pas un lien déjà aligné en lecture seule et ne laisse pas de fichier .bak."
+      ],
+      "stdout": "ENTRYPOINT: lien shared actualisé vers le kit actif 2.1.24\nENTRYPOINT: lien shared actualisé vers le kit actif 2.1.24\nENTRYPOINT: lien shared actualisé vers le kit actif 2.1.24\nENTRYPOINT: point d'entrée absent recréé vers le kit shared 2.1.24\nENTRYPOINT: lien shared actualisé vers le kit actif 2.1.24\nENTRYPOINT: lien shared actualisé vers le kit actif 2.1.24\nENTRYPOINT: lien shared actualisé vers le kit actif 2.1.24\nENTRYPOINT: point d'entrée absent recréé vers le kit shared 2.1.24\nPASS: shared entrypoint symlink repair and exact-version validation for Codex and Claude\n",
+      "task_definition": "Fixture locale du scénario B-01, sans prompt utilisateur ni appel de modèle.",
+      "prompt_status": "not_applicable_local_fixture"
+    },
+    {
+      "scenario_id": "B-01",
+      "evidence_class": "LOCAL_FIXTURE",
+      "environment": {
+        "os": "macOS 27.0.1",
+        "architecture": "arm64",
+        "python": "3.9.6",
+        "bash": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)",
+        "checkout": "clean temporary clone at pinned commit"
+      },
+      "started_at": "2026-12-29T17:55:51.299145+00:00",
+      "ended_at": "2026-12-29T17:55:51.346693+00:00",
+      "command": [
+        "bash",
+        "tests/test-shared-sync-transaction.sh"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.048,
+      "assertions_observed": [
+        "Bash parse les deux synchroniseurs.",
+        "Le verrou, l’attente bornée et la période de transition sont définis.",
+        "Les phases prepared, applied, validated et committed sont présentes.",
+        "Le synchroniseur appelle le réparateur d’entrypoint et ne copie pas directement AGENTS.md.",
+        "Contrôle statique uniquement, sans exécuter une transaction de synchronisation."
+      ],
+      "stdout": "Synchronisation shared transactionnelle: contrôles statiques OK\n",
+      "task_definition": "Fixture locale du scénario B-01, sans prompt utilisateur ni appel de modèle.",
+      "prompt_status": "not_applicable_local_fixture"
+    },
+    {
+      "scenario_id": "B-01",
+      "evidence_class": "LOCAL_FIXTURE",
+      "environment": {
+        "os": "macOS 27.0.1",
+        "architecture": "arm64",
+        "python": "3.9.6",
+        "bash": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)",
+        "checkout": "clean temporary clone at pinned commit"
+      },
+      "started_at": "2026-12-29T17:55:51.346710+00:00",
+      "ended_at": "2026-12-29T17:55:53.859206+00:00",
+      "command": [
+        "bash",
+        "tests/test-sync-installed-snapshot.sh"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.513,
+      "assertions_observed": [
+        "Vérifie la version physique et la cible du lien pour Codex et Claude.",
+        "Quand le manifeste annonce une version courante mais que le snapshot physique est périmé, retourne le statut de réparation 21.",
+        "Dans ce cas, ne produit pas le message de succès « déjà à jour »."
+      ],
+      "stdout": "PASS: shared sync verifies physical kit version and link target for Codex and Claude; stale manifests never report success.\n",
+      "task_definition": "Fixture locale du scénario B-01, sans prompt utilisateur ni appel de modèle.",
+      "prompt_status": "not_applicable_local_fixture"
+    },
+    {
+      "scenario_id": "B-02",
+      "evidence_class": "LOCAL_FIXTURE",
+      "environment": {
+        "os": "macOS 27.0.1",
+        "architecture": "arm64",
+        "python": "3.9.6",
+        "bash": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)",
+        "checkout": "clean temporary clone at pinned commit"
+      },
+      "started_at": "2026-12-29T17:55:53.859230+00:00",
+      "ended_at": "2026-12-29T17:55:54.137186+00:00",
+      "command": [
+        "bash",
+        "tests/test-pending-question-hook.sh"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.278,
+      "assertions_observed": [
+        "Lecture seule autorisée pendant une décision utilisateur pendante.",
+        "Édition refusée pendant l’attente.",
+        "Commande composée de mutation refusée, pour Codex et Claude."
+      ],
+      "stdout": "Question en attente: lecture indépendante permise, écriture retenue Codex/Claude: OK\n",
+      "task_definition": "Fixture locale du scénario B-02, sans prompt utilisateur ni appel de modèle.",
+      "prompt_status": "not_applicable_local_fixture"
+    },
+    {
+      "scenario_id": "B-02",
+      "evidence_class": "LOCAL_FIXTURE",
+      "environment": {
+        "os": "macOS 27.0.1",
+        "architecture": "arm64",
+        "python": "3.9.6",
+        "bash": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)",
+        "checkout": "clean temporary clone at pinned commit"
+      },
+      "started_at": "2026-12-29T17:55:54.137204+00:00",
+      "ended_at": "2026-12-29T17:55:54.676010+00:00",
+      "command": [
+        "bash",
+        "tests/test-interactive-response.sh"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.539,
+      "assertions_observed": [
+        "Enregistre identifiant, clé stable, choix et fallback textuel de la question.",
+        "Une répétition de la même clé restitue la question existante sans la remplacer.",
+        "Enregistre le choix de réponse et l’état résolu.",
+        "Refuse la réutilisation de la clé résolue.",
+        "Après résolution, déclenche une demande distincte et vérifie le code de sortie 4.",
+        "Ne teste pas l’ajout d’une nouvelle clé pendant qu’une question reste pendante.",
+        "Préserve les caractères spéciaux dans une réponse libre."
+      ],
+      "stdout": "Réponses interactives persistantes Codex/Claude: OK\n",
+      "task_definition": "Fixture locale du scénario B-02, sans prompt utilisateur ni appel de modèle.",
+      "prompt_status": "not_applicable_local_fixture"
+    },
+    {
+      "scenario_id": "B-02",
+      "evidence_class": "LOCAL_FIXTURE",
+      "environment": {
+        "os": "macOS 27.0.1",
+        "architecture": "arm64",
+        "python": "3.9.6",
+        "bash": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)",
+        "checkout": "clean temporary clone at pinned commit"
+      },
+      "started_at": "2026-12-29T17:55:54.676027+00:00",
+      "ended_at": "2026-12-29T17:55:54.693508+00:00",
+      "command": [
+        "bash",
+        "tests/test-session-isolation.sh"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.017,
+      "assertions_observed": [
+        "Bash parse bind-session.sh pour les deux kits.",
+        "Vérifie le contrat d’identifiant de Goal natif et la détection d’une liaison à une autre branche.",
+        "Vérifie que la politique d’isolation référence le mécanisme de liaison.",
+        "Vérification de contrat source, sans sessions natives concurrentes."
+      ],
+      "stdout": "Isolation des conversations Codex/Claude: OK\n",
+      "task_definition": "Fixture locale du scénario B-02, sans prompt utilisateur ni appel de modèle.",
+      "prompt_status": "not_applicable_local_fixture"
+    },
+    {
+      "scenario_id": "B-03",
+      "evidence_class": "LOCAL_FIXTURE",
+      "environment": {
+        "os": "macOS 27.0.1",
+        "architecture": "arm64",
+        "python": "3.9.6",
+        "bash": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)",
+        "checkout": "clean temporary clone at pinned commit"
+      },
+      "started_at": "2026-12-29T17:55:54.693527+00:00",
+      "ended_at": "2026-12-29T17:55:54.963094+00:00",
+      "command": [
+        "bash",
+        "tests/test-terminal-runtime-canonicalization.sh"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.27,
+      "assertions_observed": [
+        "Vérifie les champs terminaux canoniques et les statuts de livraison et PR.",
+        "Signale ci_status et les preuves manquantes.",
+        "Rejette une prose à la place d’un statut canonique.",
+        "Exige que le SHA CI corresponde au commit poussé et signale un SHA divergent."
+      ],
+      "stdout": "Terminal runtime canonicalization: OK\n",
+      "task_definition": "Fixture locale du scénario B-03, sans prompt utilisateur ni appel de modèle.",
+      "prompt_status": "not_applicable_local_fixture"
+    },
+    {
+      "scenario_id": "B-03",
+      "evidence_class": "LOCAL_FIXTURE",
+      "environment": {
+        "os": "macOS 27.0.1",
+        "architecture": "arm64",
+        "python": "3.9.6",
+        "bash": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)",
+        "checkout": "clean temporary clone at pinned commit"
+      },
+      "started_at": "2026-12-29T17:55:54.963110+00:00",
+      "ended_at": "2026-12-29T17:55:55.098125+00:00",
+      "command": [
+        "bash",
+        "tests/test-stop-preserves-runtime-lock.sh"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.135,
+      "assertions_observed": [
+        "Autorise Stop dans le scénario de runtime bloqué couvert.",
+        "Transmet le diagnostic exact ci_status=success absent du garde.",
+        "Conserve le verrou runtime dans les deux scénarios, pour Codex et Claude.",
+        "Ne prouve pas plusieurs appels Stop avec toutes les preuves complètes."
+      ],
+      "stdout": "Stop préserve les verrous runtime pour Codex et Claude\n",
+      "task_definition": "Fixture locale du scénario B-03, sans prompt utilisateur ni appel de modèle.",
+      "prompt_status": "not_applicable_local_fixture"
+    },
+    {
+      "scenario_id": "B-03",
+      "evidence_class": "LOCAL_FIXTURE",
+      "environment": {
+        "os": "macOS 27.0.1",
+        "architecture": "arm64",
+        "python": "3.9.6",
+        "bash": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)",
+        "checkout": "clean temporary clone at pinned commit"
+      },
+      "started_at": "2026-12-29T17:55:55.098143+00:00",
+      "ended_at": "2026-12-29T17:55:55.130520+00:00",
+      "command": [
+        "bash",
+        "tests/test-hook-recovery-scenarios.sh"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.032,
+      "assertions_observed": [
+        "Bash parse le helper de récupération et le hook PreToolUse.",
+        "Accepte les six commandes de récupération explicitement listées par la fixture.",
+        "Refuse git push origin main.",
+        "Teste le classifieur local, pas un événement natif réel."
+      ],
+      "stdout": "Scénarios de récupération sans deadlock Codex/Claude: OK\n",
+      "task_definition": "Fixture locale du scénario B-03, sans prompt utilisateur ni appel de modèle.",
+      "prompt_status": "not_applicable_local_fixture"
+    },
+    {
+      "scenario_id": "B-03",
+      "evidence_class": "LOCAL_FIXTURE",
+      "environment": {
+        "os": "macOS 27.0.1",
+        "architecture": "arm64",
+        "bash": "GNU bash 3.2.57",
+        "v2_commit": "5d18f9e94bfba0a95d2140b8319737af38f1f8d6",
+        "checkout": "temporary local Git repository; hooks and scripts extracted from pinned V2 commit after origin URL and commit verification"
+      },
+      "started_at": "2026-12-30T10:10:50.965682+00:00",
+      "ended_at": "2026-12-30T10:10:51.812745+00:00",
+      "command": [
+        "bash",
+        "docs/v3/fixtures/V3-002-stop-repeat/test-stop-repeat.sh",
+        "<repo-root>"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.846996,
+      "assertions_observed": [
+        "Accept the exact canonical GitHub repository origin and reject an evilgithub.com lookalike host.",
+        "Three consecutive Stop calls with complete canonical runtime proofs exit without a block response.",
+        "SHA-256 of the complete runtime remains unchanged across all three calls.",
+        "With ci_status=pending, Stop returns decision=block and a CI-specific diagnostic.",
+        "The incomplete runtime remains unchanged after the rejected closure."
+      ],
+      "stdout": "PASS pinned_v2=5d18f9e94bfba0a95d2140b8319737af38f1f8d6 origin_host_validation=true complete_stop_calls=3 state_unchanged=true incomplete_ci=blocked precise_reason=true\n",
+      "task_definition": "Local fixture directly replays the V2 Stop hook against a temporary project and synthetic terminal proof records. It makes no native Codex/Claude Stop event or external delivery call.",
+      "prompt_status": "not_applicable_local_fixture",
+      "limitations": [
+        "This verifies the Codex shell hook locally, not Claude Code or the native Stop event lifecycle in a VS Code extension.",
+        "Fixture evidence uses synthetic proof values to exercise acceptance and rejection branches; it is not proof of an actual PR or CI delivery."
+      ],
+      "fixture_path": "docs/v3/fixtures/V3-002-stop-repeat/test-stop-repeat.sh"
+    }
+  ],
+  "python_suite_run": {
+    "evidence_class": "LOCAL_FIXTURE",
+    "environment": {
+      "os": "macOS 27.0.1",
+      "architecture": "arm64",
+      "python": "3.9.6"
+    },
+    "started_at": "2026-12-29T17:57:27.033053+00:00",
+    "ended_at": "2026-12-29T17:57:27.755458+00:00",
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_*.py"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.722,
+    "assertions_observed": [
+      "unittest reported 59 tests and OK"
+    ],
+    "stdout": "......usage: /private/tmp/v3-002-baseline-20261229/starter-kit-codex/.codex/scripts/verify-build-freshness.sh <source-dir> <expected-sha> <observed-image-sha> <target-branch>\nBUILD-FRESHNESS: build interdit depuis main; checkout attendu: dev\nusage: /private/tmp/v3-002-baseline-20261229/starter-kit-claude/.claude/scripts/verify-build-freshness.sh <source-dir> <expected-sha> <observed-image-sha> <target-branch>\nBUILD-FRESHNESS: build interdit depuis main; checkout attendu: dev\n.....................................................\n----------------------------------------------------------------------\nRan 59 tests in 0.657s\n\nOK\n"
+  },
+  "ci_reference_runs": [
+    {
+      "run_id": 52297956260,
+      "run_number": 1771,
+      "workflow": "Validate starter kits",
+      "event": "push",
+      "head_sha": "5d18f9e94bfba0a95d2140b8319737af38f1f8d6",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-28T12:46:30Z",
+      "updated_at": "2026-12-28T12:47:46Z",
+      "artifact_count": 0,
+      "uploaded_artifact_bytes": 0,
+      "artifact_retention_days": null,
+      "artifact_retention_status": "not_applicable_no_artifacts",
+      "cache_bytes": "NOT_MEASURED",
+      "log_storage_bytes": "NOT_MEASURED"
+    },
+    {
+      "run_id": 52297956316,
+      "run_number": 251,
+      "workflow": "Publish release and repository about",
+      "event": "push",
+      "head_sha": "5d18f9e94bfba0a95d2140b8319737af38f1f8d6",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-28T12:46:30Z",
+      "updated_at": "2026-12-28T12:46:45Z",
+      "artifact_count": 0,
+      "uploaded_artifact_bytes": 0,
+      "artifact_retention_days": null,
+      "artifact_retention_status": "not_applicable_no_artifacts",
+      "cache_bytes": "NOT_MEASURED",
+      "log_storage_bytes": "NOT_MEASURED"
+    }
+  ],
+  "native_microtask_runs": [
+    {
+      "run_id": "codex-v2-20261230-092851Z",
+      "evidence_class": "NATIVE_CODEX_CLI",
+      "kit_version": "2.1.24",
+      "source_commit": "5d18f9e94bfba0a95d2140b8319737af38f1f8d6",
+      "installation_mode": "full Codex kit snapshot extracted into disposable project; not shared symlink installation; project-local config not trusted or activated",
+      "environment": {
+        "client": "codex-cli 0.180.0-alpha.5.1",
+        "ide_extension": "not_used",
+        "os": "macOS 27.0.1",
+        "architecture": "arm64",
+        "python": "3.9.6",
+        "model": "NOT_REPORTED",
+        "auth_path": "ChatGPT subscription"
+      },
+      "started_at": "2026-12-30T09:28:51.926768+00:00",
+      "ended_at": "2026-12-30T09:29:19.854214+00:00",
+      "elapsed_seconds": 27.927002,
+      "exit_code": 0,
+      "prompt_sha256": "435c4c6d4d188f0b360a0fd67c1f5a38642d8c256ba6374630bd8b9210026e18",
+      "starting_source_sha256": "a817a741a8b181b1f578d3594a76bd5935a95c4ac057a4fcba7c19b1a2f35464",
+      "starting_tests_sha256": "5c782ff908b8658cb39106a6dae14495b5b98403de498c9505fc95df58e8c240",
+      "final_source_sha256": "0a78d965c794168f2973a455760ed462448fc956f1347c70df2aa5e8ba3d4228",
+      "final_tests_sha256": "04404169be0615eb0ea2b564c4c52b124a1d6964a2ee7c99286439bbbcb31c9a",
+      "usage": {
+        "input_tokens": 190031,
+        "cached_input_tokens": 167383,
+        "output_tokens": 946,
+        "reasoning_output_tokens": 163
+      },
+      "child_resource_counters": {
+        "user_cpu_seconds": 1.307691,
+        "system_cpu_seconds": 0.549118,
+        "max_rss_bytes_reported_by_macOS": 422920192,
+        "scope": "RUSAGE_CHILDREN around the CLI process; not the sum of its process tree"
+      },
+      "tests": {
+        "passed": 7,
+        "failed": 0,
+        "command": "python3 -m unittest discover -s tests -v"
+      },
+      "assertions_observed": [
+        "Implemented normalize_label against the same starting stub and five tests as the no-kit control.",
+        "Added two edge-case tests.",
+        "All seven tests passed in the run and on post-run verification.",
+        "No network access by the project task was requested or observed."
+      ],
+      "startup_diagnostics": [
+        "Codex CLI reported missing YAML frontmatter in multiple .codex/skills/*/SKILL.md files.",
+        "Codex CLI reported icon-path and zsh shell-snapshot warnings.",
+        "The task completed despite these diagnostics.",
+        "Codex CLI reported project-local configuration disabled because the disposable project was untrusted; this run does not prove project hooks or MCP server activation."
+      ],
+      "limitations": [
+        "Model effectif non rapporté.",
+        "No VS Code extension run.",
+        "Full package snapshot, not shared symlink installation.",
+        "A sandbox-denied attempt to initialize the local app-server occurred before the measured run and did not invoke the model.",
+        "A blinded quality review exists and is recorded at blind_quality_review.artifact. It covers one pair only and does not establish a causal kit effect; elapsed/token differences are not a controlled causal comparison.",
+        "V2 hooks and MCP configuration were not activated; full V2 native behavior is not proven."
+      ],
+      "task_definition": "Exact task prompt and initial source/tests are versioned in the fixture_path.",
+      "project_trust": "untrusted; Codex CLI disabled local project configuration and MCP servers",
+      "fixture_path": "docs/v3/fixtures/V3-002-normalize-label"
+    },
+    {
+      "run_id": "codex-no-kit-matched-20261230-093651Z",
+      "evidence_class": "NATIVE_CODEX_CLI",
+      "kit_version": null,
+      "source_commit": null,
+      "environment": {
+        "client": "codex-cli 0.180.0-alpha.5.1",
+        "ide_extension": "not_used",
+        "os": "macOS 27.0.1",
+        "architecture": "arm64",
+        "python": "3.9.6",
+        "model": "NOT_REPORTED",
+        "auth_path": "ChatGPT subscription"
+      },
+      "started_at": "2026-12-30T09:36:51.769109+00:00",
+      "ended_at": "2026-12-30T09:37:06.672086+00:00",
+      "elapsed_seconds": 14.902996,
+      "exit_code": 0,
+      "prompt_sha256": "435c4c6d4d188f0b360a0fd67c1f5a38642d8c256ba6374630bd8b9210026e18",
+      "starting_source_sha256": "a817a741a8b181b1f578d3594a76bd5935a95c4ac057a4fcba7c19b1a2f35464",
+      "starting_tests_sha256": "5c782ff908b8658cb39106a6dae14495b5b98403de498c9505fc95df58e8c240",
+      "final_source_sha256": "74f72a87de402d4d8c60d668e55831aae9db843a256aa2bb8345bf571398b7f8",
+      "final_tests_sha256": "5c782ff908b8658cb39106a6dae14495b5b98403de498c9505fc95df58e8c240",
+      "usage": {
+        "input_tokens": 58458,
+        "cached_input_tokens": 49798,
+        "output_tokens": 312,
+        "reasoning_output_tokens": 23
+      },
+      "tests": {
+        "passed": 5,
+        "failed": 0,
+        "command": "python3 -m unittest discover -s tests -v"
+      },
+      "assertions_observed": [
+        "Same exact task prompt, initial helper stub and initial five test cases as the V2 run.",
+        "All five tests passed in the run and on post-run verification.",
+        "No network access by the project task was requested or observed."
+      ],
+      "limitations": [
+        "Model effectif non rapporté.",
+        "Single run only; no distribution. The blinded review assessed this run only as part of the one matched pair; it did not provide an isolated no-kit review."
+      ],
+      "fixture_path": "docs/v3/fixtures/V3-002-normalize-label",
+      "task_definition": "Exact task prompt and initial source/tests are versioned in the fixture_path.",
+      "child_resource_counters": {
+        "user_cpu_seconds": 0.965598,
+        "system_cpu_seconds": 0.484355,
+        "max_rss_bytes_reported_by_macOS": 418840576,
+        "scope": "RUSAGE_CHILDREN around the CLI process; not the sum of its process tree"
+      }
+    }
+  ],
+  "blind_quality_review": {
+    "artifact": "docs/v3/evidence/V3-002-blind-quality-review.md",
+    "reviewer": "Peirce, QA indépendant",
+    "pair_count": 1,
+    "candidate_mapping": {
+      "candidate-a": {
+        "run_id": "codex-no-kit-matched-20261230-093651Z",
+        "configuration": "Sans kit"
+      },
+      "candidate-b": {
+        "run_id": "codex-v2-20261230-092851Z",
+        "configuration": "Fichiers V2.1.24 présents, configuration projet non approuvée et désactivée"
+      }
+    },
+    "verdict": "both implementations correct and functionally equivalent in this pair; both test suites pass",
+    "coverage_difference": "candidate-b adds two explicit tests for non-string types and mixed whitespace/separators",
+    "extra_probes": "both candidates passed probes for Unicode whitespace, empty/mixed separators, Unicode lowercase conversion, and non-string values",
+    "limitations": [
+      "The reviewer evaluated one matched pair; model identity is not reported.",
+      "V2 project configuration was not approved or active, so no difference is causally attributed to the kit.",
+      "The review does not compare the V2 output against a V3 candidate."
+    ]
+  },
+  "excluded_attempts": [
+    {
+      "run_id": "v2-setup-20261230T092440Z",
+      "status": "excluded_before_model",
+      "reason": "Shell wrapper used a reserved zsh variable and exited before invoking Codex."
+    },
+    {
+      "run_id": "v2-native-20261230T092613Z-initial-attempt",
+      "status": "excluded_before_model",
+      "reason": "Codex could not initialize its local app-server in the restricted sandbox. No model invocation occurred."
+    },
+    {
+      "run_id": "v2-native-20261230T092613Z-state-mismatch",
+      "status": "excluded_from_pair",
+      "reason": "The fixture reused the completed no-kit helper instead of the common starting stub, so it only tested V2 behavior on an already implemented function."
+    },
+    {
+      "run_id": "codex-no-kit-previous-20261230",
+      "status": "context-variability-reference",
+      "reason": "Same code-level task, but different environment sentence in the prompt and no comparable external duration measurement; 50783 input tokens were recorded and are not part of the paired comparison."
+    },
+    {
+      "run_id": "codex-no-kit-20261230-093023Z",
+      "status": "prompt-mismatch-reference",
+      "reason": "Same starting fixture, but the prompt included an extra sentence stating that no kit was installed; 78316 input tokens and 15.542359 seconds were recorded and are not part of the exact-prompt pair."
+    },
+    {
+      "run_id": "codex-explicit-model-20261230T123602Z",
+      "status": "excluded_before_model",
+      "evidence_class": "NATIVE_CODEX_CLI_STARTUP_FAILURE",
+      "client": "codex-cli 0.180.0-alpha.5.1",
+      "requested_model": "gpt-6.3-astra",
+      "model_invocation_observed": false,
+      "reason": "Codex exec failed while initializing its in-process app-server client with Operation not permitted (os error 1). The model was not invoked, so the attempt is excluded from all measurements."
+    }
+  ]
+}

@@ -1,0 +1,388 @@
+
+=== tests/test-frontend-quality-contract.sh ===
+Contrat frontend premium et maintenable: OK
+PASS: tests/test-frontend-quality-contract.sh
+
+=== tests/test-hook-event-shapes.sh ===
+Formes d événements PreToolUse Codex/Claude: OK
+PASS: tests/test-hook-event-shapes.sh
+
+=== tests/test-session-lock-recovery.sh ===
+KIT-TEST: verrou actif reste verrouillé après 0s (pid=21395, hôte=Mac.lan, chemin=/var/folders/15/46khrt5d0zx24g8g81vrht9r0000gn/T/tmp.I0Ay7X4i02/session-start.lock). L’état a été conservé; aucune suppression forcée.
+KIT-TEST: verrou actif reste verrouillé après 0s (pid=21395, hôte=Mac.lan, chemin=/var/folders/15/46khrt5d0zx24g8g81vrht9r0000gn/T/tmp.KpxalasodL/session-start.lock). L’état a été conservé; aucune suppression forcée.
+Verrous Codex/Claude: libération, récupération périmée et protection active OK
+PASS: tests/test-session-lock-recovery.sh
+
+=== tests/test-workspace-manifest-delivery.sh ===
+Livraison du manifeste .workspace.toml: OK
+PASS: tests/test-workspace-manifest-delivery.sh
+
+=== tests/test-sync-diagnostics.sh ===
+Diagnostics de synchronisation causaux et non vides: OK
+PASS: tests/test-sync-diagnostics.sh
+
+=== tests/test-sync-git-fetch-fallback.sh ===
+PASS: Codex et Claude vérifient puis synchronisent le kit via un fetch Git borné quand curl et gh échouent.
+PASS: tests/test-sync-git-fetch-fallback.sh
+
+=== tests/test-permission-request.sh ===
+PASS: local test mentioning a credential name (Codex/Claude)
+PASS: local file read (Codex/Claude)
+PASS: direct OpenAI HTTP request (Codex/Claude)
+PASS: direct Anthropic HTTP request (Codex/Claude)
+PASS: direct HTTPie request (Codex/Claude)
+PASS: direct HTTP request (Codex/Claude)
+PASS: protected integration push (Codex/Claude)
+PASS: recursive forced deletion (Codex/Claude)
+PASS: world-writable permissions (Codex/Claude)
+PASS: direct pull request creation (Codex/Claude)
+PASS: tests/test-permission-request.sh
+
+=== tests/test-external-evidence.sh ===
+external_evidence=passed
+PASS: tests/test-external-evidence.sh
+
+=== tests/test-shared-sync-transaction.sh ===
+Synchronisation shared transactionnelle: contrôles statiques OK
+PASS: tests/test-shared-sync-transaction.sh
+
+=== tests/test-entrypoint-symlink-repair.sh ===
+ENTRYPOINT: lien shared actualisé vers le kit actif 2.1.24
+ENTRYPOINT: lien shared actualisé vers le kit actif 2.1.24
+ENTRYPOINT: lien shared actualisé vers le kit actif 2.1.24
+ENTRYPOINT: point d'entrée absent recréé vers le kit shared 2.1.24
+ENTRYPOINT: lien shared actualisé vers le kit actif 2.1.24
+ENTRYPOINT: lien shared actualisé vers le kit actif 2.1.24
+ENTRYPOINT: lien shared actualisé vers le kit actif 2.1.24
+ENTRYPOINT: point d'entrée absent recréé vers le kit shared 2.1.24
+PASS: shared entrypoint symlink repair and exact-version validation for Codex and Claude
+PASS: tests/test-entrypoint-symlink-repair.sh
+
+=== tests/test-tool-recovery-policy.sh ===
+Récupération du contrôle navigateur Codex/Claude: contrat et scénarios OK
+PASS: tests/test-tool-recovery-policy.sh
+
+=== tests/test-session-isolation.sh ===
+Isolation des conversations Codex/Claude: OK
+PASS: tests/test-session-isolation.sh
+
+=== tests/test-autonomous-continuation-policy.sh ===
+autonomous-continuation-policy: parité fonctionnelle Codex/Claude vérifiée
+PASS: tests/test-autonomous-continuation-policy.sh
+
+=== tests/test-idempotent-workspace-update-delivery.sh ===
+branch 'chore/kit-update-2.1.16' set up to track 'origin/dev'.
+From /var/folders/15/46khrt5d0zx24g8g81vrht9r0000gn/T/tmp.pLSPYFg9lU/reusable
+ * branch            dev        -> FETCH_HEAD
+Réutilisation de la branche locale de mise à jour chore/kit-update-2.1.16.
+To /var/folders/15/46khrt5d0zx24g8g81vrht9r0000gn/T/tmp.pLSPYFg9lU/reusable.git
+ * [new branch]      chore/kit-update-2.1.16 -> chore/kit-update-2.1.16
+Branche poussée sans PR automatique : authentification gh requise pour créer la PR.
+PR de mise à jour préparée sur chore/kit-update-2.1.16 vers dev.
+branch 'chore/kit-update-2.1.16' set up to track 'origin/dev'.
+From /var/folders/15/46khrt5d0zx24g8g81vrht9r0000gn/T/tmp.pLSPYFg9lU/occupied
+ * branch            dev        -> FETCH_HEAD
+La branche existante est occupée ou contient d'autres changements; branche isolée créée: chore/kit-update-2.1.16-recovery-87af424.
+To /var/folders/15/46khrt5d0zx24g8g81vrht9r0000gn/T/tmp.pLSPYFg9lU/occupied.git
+ * [new branch]      chore/kit-update-2.1.16-recovery-87af424 -> chore/kit-update-2.1.16-recovery-87af424
+Branche poussée sans PR automatique : authentification gh requise pour créer la PR.
+PR de mise à jour préparée sur chore/kit-update-2.1.16-recovery-87af424 vers dev.
+Livraison de mise à jour réentrante Codex/Claude: OK
+PASS: tests/test-idempotent-workspace-update-delivery.sh
+
+=== tests/test-runtime-normalization.sh ===
+Normalisation runtime Codex/Claude: OK
+PASS: tests/test-runtime-normalization.sh
+
+=== tests/test-runtime-bootstrap.sh ===
+RUNTIME: état initial créé automatiquement
+RUNTIME: état initial créé automatiquement
+Bootstrap runtime absent et idempotent Codex/Claude: OK
+PASS: tests/test-runtime-bootstrap.sh
+
+=== tests/test-interactive-initialization.sh ===
+Initialisation interactive persistante Codex/Claude: OK
+PASS: tests/test-interactive-initialization.sh
+
+=== tests/test-worktree-root-routing.sh ===
+Routage Git vers le worktree actif, sans confondre racine du kit
+PASS: tests/test-worktree-root-routing.sh
+
+=== tests/test-sync-shared-release-path.sh ===
+PASS: Codex and Claude create and verify the versioned shared release path after updating an older installation.
+PASS: tests/test-sync-shared-release-path.sh
+
+=== tests/test-session-start-offline.sh ===
+Démarrage hors ligne, temporisation réseau et secours GitHub CLI Codex/Claude: OK
+PASS: tests/test-session-start-offline.sh
+
+=== tests/test-specialist-role-boundaries.sh ===
+Frontières de rôles spécialistes Codex/Claude: OK
+PASS: tests/test-specialist-role-boundaries.sh
+
+=== tests/test-brief-immutability.sh ===
+Cahier MVP immuable et demandes de changement séparées Codex/Claude: OK
+PASS: tests/test-brief-immutability.sh
+
+=== tests/test-gitflow-pr-efficiency.sh ===
+GITFLOW-PR-EFFICIENCY: OK
+PASS: tests/test-gitflow-pr-efficiency.sh
+
+=== tests/test-orchestration-2-1-contract.sh ===
+Contrat d orchestration 2.1 en quatre phases: OK
+PASS: tests/test-orchestration-2-1-contract.sh
+
+=== tests/test-pending-question-hook.sh ===
+Question en attente: lecture indépendante permise, écriture retenue Codex/Claude: OK
+PASS: tests/test-pending-question-hook.sh
+
+=== tests/test-existing-project-fast-path.sh ===
+EXISTING-PROJECT-FAST-PATH: OK
+PASS: tests/test-existing-project-fast-path.sh
+
+=== tests/test-session-start-cache-scope.sh ===
+PASS: SessionStart hashes contract files, excludes bulky project history, and notices script changes for Codex/Claude.
+PASS: tests/test-session-start-cache-scope.sh
+
+=== tests/test-sync-archive-version-match.sh ===
+PASS: Codex and Claude reject a downloaded archive whose embedded version differs from the verified remote version.
+PASS: tests/test-sync-archive-version-match.sh
+
+=== tests/test-native-goal-recovery.sh ===
+Reprise Goal natif avec fallback local Codex/Claude: OK
+PASS: tests/test-native-goal-recovery.sh
+
+=== tests/test-global-frontend-redesign.sh ===
+Refonte frontend globale et limites anti-boucle Codex Claude: OK
+PASS: tests/test-global-frontend-redesign.sh
+
+=== tests/test-initialization-recovery-scenarios.sh ===
+Scénarios initialisation et reprise Codex/Claude: OK
+PASS: tests/test-initialization-recovery-scenarios.sh
+
+=== tests/test-brief-archive.sh ===
+Archive persistante et dédupliquée du cahier Codex/Claude: OK
+PASS: tests/test-brief-archive.sh
+
+=== tests/test-obligation-current-work-item.sh ===
+Sélection déterministe du work item courant vérifiée pour Codex et Claude
+PASS: tests/test-obligation-current-work-item.sh
+
+=== tests/test-installation-documentation.sh ===
+installation-documentation: OK
+PASS: tests/test-installation-documentation.sh
+
+=== tests/test-brief-templates.sh ===
+BRIEF-TEMPLATES: OK
+PASS: tests/test-brief-templates.sh
+
+=== tests/test-install-brief-registry.sh ===
+INSTALL-BRIEF-REGISTRY: OK
+PASS: tests/test-install-brief-registry.sh
+
+=== tests/test-sync-backup-isolation.sh ===
+Isolation des sauvegardes de synchronisation Codex/Claude: OK
+PASS: tests/test-sync-backup-isolation.sh
+
+=== tests/test-context-cost-controls.sh ===
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.006s
+
+OK
+Contrôles coûts et contexte agentique: OK
+PASS: tests/test-context-cost-controls.sh
+
+=== tests/test-cancelled-goal-terminal.sh ===
+ANNULATION: état local terminal enregistré; le statut natif n’a pas été modifié
+ANNULATION: état local terminal enregistré; le statut natif n’a pas été modifié
+Annulation locale terminale et non livrée vérifiée pour Codex et Claude
+PASS: tests/test-cancelled-goal-terminal.sh
+
+=== tests/test-frontend-delivery-pipeline.sh ===
+Pipeline frontend rapide et consolidé Codex/Claude: OK
+PASS: tests/test-frontend-delivery-pipeline.sh
+
+=== tests/test-stop-preserves-runtime-lock.sh ===
+Stop préserve les verrous runtime pour Codex et Claude
+PASS: tests/test-stop-preserves-runtime-lock.sh
+
+=== tests/test-terminal-runtime-canonicalization.sh ===
+Terminal runtime canonicalization: OK
+PASS: tests/test-terminal-runtime-canonicalization.sh
+
+=== tests/test-execution-efficiency-policy.sh ===
+OK: politique d efficacité présente dans les deux kits
+PASS: tests/test-execution-efficiency-policy.sh
+
+=== tests/test-langfuse-installation.sh ===
+LANGFUSE: configuration local appliquée dans /var/folders/15/46khrt5d0zx24g8g81vrht9r0000gn/T/tmp.Za0lGCpRs6/existing/.agentic/observability
+LANGFUSE: intégration désactivée; les secrets locaux existants sont conservés.
+langfuse-installation: OK
+PASS: tests/test-langfuse-installation.sh
+
+=== tests/test-runtime-legacy-read.sh ===
+Garde de réponse sur les anciens runtimes Codex/Claude: OK
+PASS: tests/test-runtime-legacy-read.sh
+
+=== tests/test-hook-recovery-scenarios.sh ===
+Scénarios de récupération sans deadlock Codex/Claude: OK
+PASS: tests/test-hook-recovery-scenarios.sh
+
+=== tests/test-integrated-branch-cleanup.sh ===
+Nettoyage des branches intégrées Codex/Claude: OK
+PASS: tests/test-integrated-branch-cleanup.sh
+
+=== tests/test-visual-proof-policy.sh ===
+VISUAL-PROOF-POLICY: OK
+PASS: tests/test-visual-proof-policy.sh
+
+=== tests/test-interactive-response.sh ===
+Réponses interactives persistantes Codex/Claude: OK
+PASS: tests/test-interactive-response.sh
+
+=== tests/test-seo-agent-contract.sh ===
+Contrat SEO, GEO et E-E-A-T: OK
+PASS: tests/test-seo-agent-contract.sh
+
+=== tests/test-terminal-transition-autonomy.sh ===
+PASS: transition terminale autonome couverte par les deux kits
+PASS: tests/test-terminal-transition-autonomy.sh
+
+=== tests/test-verify-billing-mode.sh ===
+PASS: no credential (Codex/Claude)
+PASS: empty exported credential name (Codex/Claude)
+PASS: generic key name (Codex/Claude)
+PASS: provider token name (Codex/Claude)
+PASS: auth token name (Codex/Claude)
+PASS: access token name (Codex/Claude)
+PASS: client secret name (Codex/Claude)
+PASS: cloud credential name (Codex/Claude)
+PASS: session credential name (Codex/Claude)
+PASS: secret key name (Codex/Claude)
+PASS: AWS access credential name (Codex/Claude)
+PASS: AWS secret credential name (Codex/Claude)
+PASS: AWS profile name (Codex/Claude)
+PASS: Azure config name (Codex/Claude)
+PASS: explicit external billing opt-in (Codex/Claude)
+PASS: tests/test-verify-billing-mode.sh
+
+=== tests/test-subagent-report-recovery.sh ===
+Récupération idempotente des rapports pending Codex/Claude: OK
+PASS: tests/test-subagent-report-recovery.sh
+
+=== tests/test-frontend-cadence.sh ===
+Cadence frontend Codex/Claude: OK
+PASS: tests/test-frontend-cadence.sh
+
+=== tests/test-design-cadence.sh ===
+Cadence de conception et preflight Codex/Claude: OK
+PASS: tests/test-design-cadence.sh
+
+=== tests/test-brief-reconstruction-policy.sh ===
+Reconstitution explicite du cahier sans implémentation: OK
+PASS: tests/test-brief-reconstruction-policy.sh
+
+=== tests/test-kit-report-corrector.sh ===
+Correcteur local des rapports Codex/Claude: OK
+PASS: tests/test-kit-report-corrector.sh
+
+=== tests/test-agentic-v2-contract.sh ===
+V2-CONTRACT: OK
+PASS: tests/test-agentic-v2-contract.sh
+
+=== tests/test-questionnaire-lock.sh ===
+Réponses interactives persistantes Codex/Claude: OK
+Verrou de questionnaire interactif Codex/Claude: OK
+PASS: tests/test-questionnaire-lock.sh
+
+=== tests/test-orchestration-modes.sh ===
+Modes d orchestration rapides et audit proportionné Codex Claude: OK
+PASS: tests/test-orchestration-modes.sh
+
+=== tests/test-sync-installed-snapshot.sh ===
+PASS: shared sync verifies physical kit version and link target for Codex and Claude; stale manifests never report success.
+PASS: tests/test-sync-installed-snapshot.sh
+
+=== tests/test-parallel-intermediate-request.sh ===
+Orchestration des demandes intermédiaires parallèles: OK
+PASS: tests/test-parallel-intermediate-request.sh
+
+=== tests/test-specialist-delegation.sh ===
+Délégation réelle et périmètres spécialisés Codex/Claude: OK
+PASS: tests/test-specialist-delegation.sh
+
+=== tests/test-runtime-auto-repair.sh ===
+runtime-auto-repair: OK
+PASS: tests/test-runtime-auto-repair.sh
+
+=== tests/test-project-tracker-policy.sh ===
+PROJECT-TRACKER-POLICY: OK
+PASS: tests/test-project-tracker-policy.sh
+
+=== tests/test-session-sync-timeout.sh ===
+Timeout et circuit breaker de synchronisation Codex/Claude: OK
+PASS: tests/test-session-sync-timeout.sh
+
+=== tests/test-auto-correct-kit-report.sh ===
+Correcteur automatique: test de détection OK
+PASS: tests/test-auto-correct-kit-report.sh
+
+=== tests/test-source-kit-gitignore.sh ===
+Git suit les scripts source prévus et ignore les états locaux .codex: OK
+PASS: tests/test-source-kit-gitignore.sh
+
+=== tests/test-agent-contract-parity.sh ===
+Parité des contrats agents Codex et Claude: OK
+PASS: tests/test-agent-contract-parity.sh
+
+=== scripts/test-sandbox-adapters.sh ===
+Adaptateurs sandbox simulés OK
+PASS: scripts/test-sandbox-adapters.sh
+
+=== scripts/test-executable-gates.sh ===
+Test frontière Codex/Claude commitée, staged, unstaged et non suivie OK
+Test vérification du diff staged avant push OK
+Test porte runners hébergés public/private Codex/Claude OK
+Test reprise récupérable OK
+Tests des portes exécutables OK
+PASS: scripts/test-executable-gates.sh
+
+=== scripts/test-sandbox-scenarios.sh ===
+SCENARIO SANDBOX: lint dynamique reporté à la CI Python 3.11 pour codex
+Aucun workflow updater installé: visibilité ou approbation avec preuve de limite d’usage requise.
+Point d'entrée Codex robuste et versionné
+Contrat agentic vérifié
+Mode abonnement/local vérifié : aucun credential externe connu détecté par son nom de variable
+Hooks Codex installés. Avant toute action projet, ouvrir /hooks, relire les hooks du projet et les approuver.
+Hook pre-push installé: /var/folders/15/46khrt5d0zx24g8g81vrht9r0000gn/T/tmp.NySQ7HmfuN/init-codex/.codex/hooks/pre-push
+Initialisation terminée: compléter /var/folders/15/46khrt5d0zx24g8g81vrht9r0000gn/T/tmp.NySQ7HmfuN/init-codex/.codex/project-profile.toml avec le Skill project-onboarding.
+Revue obligatoire: saisir /hooks dans Codex et approuver les hooks avant de commencer le développement.
+SCENARIO SANDBOX: lint dynamique reporté à la CI Python 3.11 pour claude
+Aucun workflow updater installé: visibilité ou approbation avec preuve de limite d’usage requise.
+Point d'entrée Claude robuste et versionné
+Contrat agentic vérifié
+Mode abonnement/local vérifié : aucun credential externe connu détecté par son nom de variable
+Hooks Claude installés. Relire et approuver les hooks dans l'interface Claude Code avant toute action projet.
+Hook pre-push installé: /var/folders/15/46khrt5d0zx24g8g81vrht9r0000gn/T/tmp.NySQ7HmfuN/init-claude/.claude/hooks/pre-push
+Initialisation terminée: compléter /var/folders/15/46khrt5d0zx24g8g81vrht9r0000gn/T/tmp.NySQ7HmfuN/init-claude/.claude/project-profile.toml avec le Skill project-onboarding.
+Revue obligatoire: approuver les hooks avant de commencer le développement.
+Scénarios sandbox isolés OK
+PASS: scripts/test-sandbox-scenarios.sh
+
+=== scripts/test-central-tool-registry.sh ===
+Registre central des outils: OK
+Registre central des outils OK
+PASS: scripts/test-central-tool-registry.sh
+
+=== scripts/test-integration-preflight.sh ===
+INTEGRATION PREFLIGHT
+git_worktrees=passed
+git_index_lock_detection=passed
+trello=not-executed
+agents=not-executed
+browser=not-executed
+status=completed-with-explicit-external-limits
+PASS: scripts/test-integration-preflight.sh
+
+Contrats shell exécutés: 74; échecs: 0

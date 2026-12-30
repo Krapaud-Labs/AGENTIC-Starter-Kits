@@ -1,0 +1,30 @@
+{
+  "evidence_class": "LOCAL_FIXTURE",
+  "environment": {
+    "os": "macOS 27.0.1",
+    "architecture": "arm64",
+    "python": "3.9.6"
+  },
+  "started_at": "2026-12-29T17:57:27.033053+00:00",
+  "ended_at": "2026-12-29T17:57:27.755458+00:00",
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_*.py"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 0.722,
+  "assertions_observed": [
+    "unittest reported 59 tests and OK"
+  ],
+  "stdout": "......usage: /private/tmp/v3-002-baseline-20261229/starter-kit-codex/.codex/scripts/verify-build-freshness.sh <source-dir> <expected-sha> <observed-image-sha> <target-branch>\nBUILD-FRESHNESS: build interdit depuis main; checkout attendu: dev\nusage: /private/tmp/v3-002-baseline-20261229/starter-kit-claude/.claude/scripts/verify-build-freshness.sh <source-dir> <expected-sha> <observed-image-sha> <target-branch>\nBUILD-FRESHNESS: build interdit depuis main; checkout attendu: dev\n.....................................................\n----------------------------------------------------------------------\nRan 59 tests in 0.657s\n\nOK\n",
+  "kit_version": "2.1.24",
+  "commit": "5d18f9e94bfba0a95d2140b8319737af38f1f8d6",
+  "tree": "a8b6a44961a73ba425e757fa7abe96aecadb2f71",
+  "unittest_reported_seconds": 0.657
+}

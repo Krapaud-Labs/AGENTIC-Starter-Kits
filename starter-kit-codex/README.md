@@ -73,3 +73,5 @@ Avant de rendre la main, le garde canonise les statuts descriptifs uniquement si
 ## Programme V3
 
 Le kit V2.1.24 reste la version distribuée. Le chantier V3 est suivi séparément dans [le rapport d’intégration native](../docs/v3/V3-004-NATIVE-INTEGRATION-POC.md) et [l’ADR du noyau local](../docs/v3/V3-003-ARCHITECTURE-ADR.md). Les observations Codex disponibles ne prouvent pas que la surface hôte était spécifiquement l’extension VS Code. Le rapport distingue donc cette limite des contrats et tests exécutés localement.
+
+La baseline V2.1.24 et le protocole de mesure sont dans [V3-002](../docs/v3/V3-002-V2-BASELINE.md) et [son protocole de benchmark](../docs/v3/V3-002-BENCHMARK-PROTOCOL.md). Les runs dont le modèle ou l'activation réelle du kit ne sont pas observés restent explicitement limités; aucun gain causal n'est annoncé.
