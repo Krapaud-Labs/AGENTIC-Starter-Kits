@@ -76,6 +76,22 @@ Les neuf commandes ciblées ont été relancées individuellement sur le clone p
 
 Résultat : 9/9 codes 0. Le code de sortie prouve que les scripts se sont terminés sans erreur; les assertions précises et les limites sont décrites dans la correspondance V3-001. B-03 ne démontre pas à lui seul que plusieurs appels Stop avec toutes les preuves complètes ne déclenchent aucune action superflue.
 
+## Critères binaires couverts par chaque rejeu
+
+Ces neuf commandes sont des fixtures locales sans prompt utilisateur ni appel de modèle. Leur tâche de référence est le scénario donné dans le tableau et les critères binaires proviennent du script de test épinglé à la révision indiquée. Cela ne remplace pas les runs natifs avec brief, prompt, version de modèle et qualité évaluée.
+
+| Scénario | Commande | État de fixture | Assertions binaires contrôlées | Limite de preuve |
+|---|---|---|---|---|
+| B-01 | `tests/test-entrypoint-symlink-repair.sh` | Points d’entrée Codex et Claude absents, périmés, gérés ou non gérés selon le cas | Refuser une cible ancienne ou hors registre; réparer un lien partagé absent ou périmé; résoudre le registre depuis un script copié; préserver les liens hors shared; ne pas réécrire un lien déjà aligné en lecture seule; ne pas laisser de sauvegarde latérale | Fixture locale de liens et de marqueurs, sans téléchargement GitHub réel |
+| B-01 | `tests/test-shared-sync-transaction.sh` | Scripts de synchronisation des deux kits présents dans le checkout épinglé | Bash parse; verrou borné, chemin et période de transition présents; phases prepared/applied/validated/committed présentes; réparation du point d’entrée appelée; copie directe de AGENTS.md interdite | Contrôle statique du script, aucune transaction réseau ou disque n’est exécutée |
+| B-01 | `tests/test-sync-installed-snapshot.sh` | Réponse distante simulée et snapshots physique courant ou périmé | Vérifier le contenu installé et la cible du lien; un manifeste à jour avec un kit physique périmé retourne le statut de réparation 21; ne jamais annoncer « déjà à jour » dans ce cas, pour Codex et Claude | La source distante est simulée par la fixture |
+| B-02 | `tests/test-pending-question-hook.sh` | runtime avec une décision utilisateur pendante | Autoriser la lecture seule; refuser une édition et une commande composée qui mutent le projet, pour Codex et Claude | Test de hook local, sans affichage natif du questionnaire |
+| B-02 | `tests/test-interactive-response.sh` | création, répétition, résolution et nouvelle demande distincte | Persister la clé, l’identifiant et les choix; rejouer la même question sans la remplacer; enregistrer la réponse et l’état résolu; refuser la réutilisation d’une question résolue; préserver les caractères spéciaux | Interface utilisateur représentée par le fallback textuel du test |
+| B-02 | `tests/test-session-isolation.sh` | scripts et politiques des deux kits | Vérifier syntaxe, identifiant de Goal natif, détection d’une liaison à une autre branche et présence du contrat d’isolation | Vérification de contrat source, sans deux sessions natives concurrentes |
+| B-03 | `tests/test-terminal-runtime-canonicalization.sh` | runtime terminal complet, incomplet, en prose ou avec SHA CI discordant | Vérifier champs terminaux canoniques; diagnostics des champs CI absents; refuser une prose à la place du statut; exiger égalité du SHA vérifié et du commit poussé | Fixtures locales, sans PR ni CI distante réelle |
+| B-03 | `tests/test-stop-preserves-runtime-lock.sh` | runtime bloqué et cas où le garde signale ci_status absent | Autoriser l’arrêt dans le cas prévu; transmettre le diagnostic du garde; conserver le verrou runtime dans les deux cas, pour Codex et Claude | Ne prouve pas l’idempotence de plusieurs arrêts avec toutes les preuves complètes |
+| B-03 | `tests/test-hook-recovery-scenarios.sh` | commandes de récupération autorisées et commande de promotion protégée | Vérifier la syntaxe du helper et du hook; accepter les six commandes de récupération listées par le test; refuser `git push origin main` | Test local du classifieur de commandes, sans appel du moteur natif |
+
 ## Métriques absentes
 
 | Mesure | État | Motif |

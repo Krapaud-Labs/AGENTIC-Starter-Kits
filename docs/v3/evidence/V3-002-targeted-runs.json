@@ -22,9 +22,15 @@
       "exit_code": 0,
       "elapsed_seconds": 1.512,
       "assertions_observed": [
-        "test process completed; see the pinned test script and V3-001 incident mapping for assertion scope"
+        "Refuse un point d’entrée dont le marqueur ou la cible partagée est périmé.",
+        "Répare un lien partagé absent ou périmé pour Codex et Claude.",
+        "Résout le kit actif depuis le manifeste même lorsque le script de réparation est copié.",
+        "Préserve les liens hors shared et les cibles hors registre.",
+        "Ne réécrit pas un lien déjà aligné en lecture seule et ne laisse pas de fichier .bak."
       ],
-      "stdout": "ENTRYPOINT: lien shared actualisé vers le kit actif 2.1.24\nENTRYPOINT: lien shared actualisé vers le kit actif 2.1.24\nENTRYPOINT: lien shared actualisé vers le kit actif 2.1.24\nENTRYPOINT: point d'entrée absent recréé vers le kit shared 2.1.24\nENTRYPOINT: lien shared actualisé vers le kit actif 2.1.24\nENTRYPOINT: lien shared actualisé vers le kit actif 2.1.24\nENTRYPOINT: lien shared actualisé vers le kit actif 2.1.24\nENTRYPOINT: point d'entrée absent recréé vers le kit shared 2.1.24\nPASS: shared entrypoint symlink repair and exact-version validation for Codex and Claude\n"
+      "stdout": "ENTRYPOINT: lien shared actualisé vers le kit actif 2.1.24\nENTRYPOINT: lien shared actualisé vers le kit actif 2.1.24\nENTRYPOINT: lien shared actualisé vers le kit actif 2.1.24\nENTRYPOINT: point d'entrée absent recréé vers le kit shared 2.1.24\nENTRYPOINT: lien shared actualisé vers le kit actif 2.1.24\nENTRYPOINT: lien shared actualisé vers le kit actif 2.1.24\nENTRYPOINT: lien shared actualisé vers le kit actif 2.1.24\nENTRYPOINT: point d'entrée absent recréé vers le kit shared 2.1.24\nPASS: shared entrypoint symlink repair and exact-version validation for Codex and Claude\n",
+      "task_definition": "Fixture locale du scénario B-01, sans prompt utilisateur ni appel de modèle.",
+      "prompt_status": "not_applicable_local_fixture"
     },
     {
       "scenario_id": "B-01",
@@ -45,9 +51,15 @@
       "exit_code": 0,
       "elapsed_seconds": 0.048,
       "assertions_observed": [
-        "test process completed; see the pinned test script and V3-001 incident mapping for assertion scope"
+        "Bash parse les deux synchroniseurs.",
+        "Le verrou, l’attente bornée et la période de transition sont définis.",
+        "Les phases prepared, applied, validated et committed sont présentes.",
+        "Le synchroniseur appelle le réparateur d’entrypoint et ne copie pas directement AGENTS.md.",
+        "Contrôle statique uniquement, sans exécuter une transaction de synchronisation."
       ],
-      "stdout": "Synchronisation shared transactionnelle: contrôles statiques OK\n"
+      "stdout": "Synchronisation shared transactionnelle: contrôles statiques OK\n",
+      "task_definition": "Fixture locale du scénario B-01, sans prompt utilisateur ni appel de modèle.",
+      "prompt_status": "not_applicable_local_fixture"
     },
     {
       "scenario_id": "B-01",
@@ -68,9 +80,13 @@
       "exit_code": 0,
       "elapsed_seconds": 2.513,
       "assertions_observed": [
-        "test process completed; see the pinned test script and V3-001 incident mapping for assertion scope"
+        "Vérifie la version physique et la cible du lien pour Codex et Claude.",
+        "Quand le manifeste annonce une version courante mais que le snapshot physique est périmé, retourne le statut de réparation 21.",
+        "Dans ce cas, ne produit pas le message de succès « déjà à jour »."
       ],
-      "stdout": "PASS: shared sync verifies physical kit version and link target for Codex and Claude; stale manifests never report success.\n"
+      "stdout": "PASS: shared sync verifies physical kit version and link target for Codex and Claude; stale manifests never report success.\n",
+      "task_definition": "Fixture locale du scénario B-01, sans prompt utilisateur ni appel de modèle.",
+      "prompt_status": "not_applicable_local_fixture"
     },
     {
       "scenario_id": "B-02",
@@ -91,9 +107,13 @@
       "exit_code": 0,
       "elapsed_seconds": 0.278,
       "assertions_observed": [
-        "test process completed; see the pinned test script and V3-001 incident mapping for assertion scope"
+        "Lecture seule autorisée pendant une décision utilisateur pendante.",
+        "Édition refusée pendant l’attente.",
+        "Commande composée de mutation refusée, pour Codex et Claude."
       ],
-      "stdout": "Question en attente: lecture indépendante permise, écriture retenue Codex/Claude: OK\n"
+      "stdout": "Question en attente: lecture indépendante permise, écriture retenue Codex/Claude: OK\n",
+      "task_definition": "Fixture locale du scénario B-02, sans prompt utilisateur ni appel de modèle.",
+      "prompt_status": "not_applicable_local_fixture"
     },
     {
       "scenario_id": "B-02",
@@ -114,9 +134,15 @@
       "exit_code": 0,
       "elapsed_seconds": 0.539,
       "assertions_observed": [
-        "test process completed; see the pinned test script and V3-001 incident mapping for assertion scope"
+        "Enregistre identifiant, clé stable, choix et fallback textuel de la question.",
+        "Une répétition de la même clé restitue la question existante sans la remplacer.",
+        "Enregistre le choix de réponse et l’état résolu.",
+        "Refuse la réutilisation d’une question résolue et accepte une nouvelle clé.",
+        "Préserve les caractères spéciaux dans une réponse libre."
       ],
-      "stdout": "Réponses interactives persistantes Codex/Claude: OK\n"
+      "stdout": "Réponses interactives persistantes Codex/Claude: OK\n",
+      "task_definition": "Fixture locale du scénario B-02, sans prompt utilisateur ni appel de modèle.",
+      "prompt_status": "not_applicable_local_fixture"
     },
     {
       "scenario_id": "B-02",
@@ -137,9 +163,14 @@
       "exit_code": 0,
       "elapsed_seconds": 0.017,
       "assertions_observed": [
-        "test process completed; see the pinned test script and V3-001 incident mapping for assertion scope"
+        "Bash parse bind-session.sh pour les deux kits.",
+        "Vérifie le contrat d’identifiant de Goal natif et la détection d’une liaison à une autre branche.",
+        "Vérifie que la politique d’isolation référence le mécanisme de liaison.",
+        "Vérification de contrat source, sans sessions natives concurrentes."
       ],
-      "stdout": "Isolation des conversations Codex/Claude: OK\n"
+      "stdout": "Isolation des conversations Codex/Claude: OK\n",
+      "task_definition": "Fixture locale du scénario B-02, sans prompt utilisateur ni appel de modèle.",
+      "prompt_status": "not_applicable_local_fixture"
     },
     {
       "scenario_id": "B-03",
@@ -160,9 +191,14 @@
       "exit_code": 0,
       "elapsed_seconds": 0.27,
       "assertions_observed": [
-        "test process completed; see the pinned test script and V3-001 incident mapping for assertion scope"
+        "Vérifie les champs terminaux canoniques et les statuts de livraison et PR.",
+        "Signale ci_status et les preuves manquantes.",
+        "Rejette une prose à la place d’un statut canonique.",
+        "Exige que le SHA CI corresponde au commit poussé et signale un SHA divergent."
       ],
-      "stdout": "Terminal runtime canonicalization: OK\n"
+      "stdout": "Terminal runtime canonicalization: OK\n",
+      "task_definition": "Fixture locale du scénario B-03, sans prompt utilisateur ni appel de modèle.",
+      "prompt_status": "not_applicable_local_fixture"
     },
     {
       "scenario_id": "B-03",
@@ -183,9 +219,14 @@
       "exit_code": 0,
       "elapsed_seconds": 0.135,
       "assertions_observed": [
-        "test process completed; see the pinned test script and V3-001 incident mapping for assertion scope"
+        "Autorise Stop dans le scénario de runtime bloqué couvert.",
+        "Transmet le diagnostic exact ci_status=success absent du garde.",
+        "Conserve le verrou runtime dans les deux scénarios, pour Codex et Claude.",
+        "Ne prouve pas plusieurs appels Stop avec toutes les preuves complètes."
       ],
-      "stdout": "Stop préserve les verrous runtime pour Codex et Claude\n"
+      "stdout": "Stop préserve les verrous runtime pour Codex et Claude\n",
+      "task_definition": "Fixture locale du scénario B-03, sans prompt utilisateur ni appel de modèle.",
+      "prompt_status": "not_applicable_local_fixture"
     },
     {
       "scenario_id": "B-03",
@@ -206,9 +247,14 @@
       "exit_code": 0,
       "elapsed_seconds": 0.032,
       "assertions_observed": [
-        "test process completed; see the pinned test script and V3-001 incident mapping for assertion scope"
+        "Bash parse le helper de récupération et le hook PreToolUse.",
+        "Accepte les six commandes de récupération explicitement listées par la fixture.",
+        "Refuse git push origin main.",
+        "Teste le classifieur local, pas un événement natif réel."
       ],
-      "stdout": "Scénarios de récupération sans deadlock Codex/Claude: OK\n"
+      "stdout": "Scénarios de récupération sans deadlock Codex/Claude: OK\n",
+      "task_definition": "Fixture locale du scénario B-03, sans prompt utilisateur ni appel de modèle.",
+      "prompt_status": "not_applicable_local_fixture"
     }
   ],
   "python_suite_run": {
