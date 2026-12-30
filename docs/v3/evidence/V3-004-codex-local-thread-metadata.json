@@ -1,0 +1,26 @@
+{
+  "evidence_class": "NATIVE_THREAD_METADATA_ONLY",
+  "collected_at": "2026-12-30",
+  "source": "Codex local thread metadata and native Goal tool",
+  "thread": {
+    "kind": "codex",
+    "host_id": "local",
+    "status": "active",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "low"
+  },
+  "goal": {
+    "status": "active",
+    "native_goal_observed": true
+  },
+  "delegation": {
+    "native_specialists_observed": true,
+    "separate_reports_received": true
+  },
+  "limitations": [
+    "The metadata does not identify Visual Studio Code as the host surface.",
+    "This record does not prove that the AGENTIC V2 project configuration was trusted or active.",
+    "It does not prove a Claude Code authenticated session, execution, or delegation.",
+    "Thread ID and personal workspace path are intentionally omitted."
+  ]
+}

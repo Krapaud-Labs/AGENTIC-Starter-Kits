@@ -56,7 +56,7 @@ Les scopes OAuth doivent être revus dans l’interface avant consentement. Cett
 
 Les sorties de commande et l’état de l’interface ont été observés pendant cette passe, mais aucun screenshot, export de log ni artefact signé n’a été conservé dans le dépôt. Le commit rend le compte rendu et sa méthode consultables. Il ne permet pas à un reviewer distant de reproduire l’état local de VS Code. L’installation est corroborée par la sortie du Marketplace CLI consignée ci-dessus. L’écran de connexion reste une observation manuelle non exportée.
 
-La lecture native des métadonnées du fil Codex du 30 décembre est une preuve complémentaire de session, Goal et modèle. Elle ne retourne aucun champ permettant d’identifier VS Code comme surface hôte et ne fournit pas de capture ni de journal exportable. Elle est donc classée comme observation du fil Codex local, sans être comptée comme preuve d’exécution dans l’extension VS Code.
+La lecture native des métadonnées du fil Codex du 30 décembre est une preuve complémentaire de session, Goal et modèle. Une version expurgée des identifiants de fil et du chemin personnel est conservée dans [`evidence/V3-004-codex-local-thread-metadata.json`](evidence/V3-004-codex-local-thread-metadata.json). Elle ne retourne aucun champ permettant d’identifier VS Code comme surface hôte et ne fournit pas de capture ni de journal exportable. Elle est donc classée comme observation du fil Codex local, sans être comptée comme preuve d’exécution dans l’extension VS Code.
 
 ## Observation Codex CLI avec les fichiers V2
 
