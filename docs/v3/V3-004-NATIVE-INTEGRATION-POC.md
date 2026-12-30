@@ -3,12 +3,12 @@
 - **État :** preuve partielle. L’authentification Claude.ai n’a pas été réalisée. V3-004 reste ouverte.
 - **Issue :** [V3-004 #1067](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1067).
 - **Branche :** `v3-004-native-integration-poc`, créée depuis `dev` après fusion de V3-003.
-- **Date d’observation :** 29 décembre 2026.
+- **Dates d’observation :** 29 et 30 décembre 2026.
 - **Portée :** intégrations natives dans VS Code, sans clé API payante et sans contournement des permissions.
 
 ## Résumé
 
-Cette passe confirme un usage natif de Codex avec Goal et sous-agents dans la session de travail. Elle confirme aussi que l’extension officielle Claude Code s’installe et démarre dans VS Code. Elle ne confirme pas une exécution Claude authentifiée : l’extension attend une connexion. Le flux d’abonnement présenté par l’extension demande une autorisation OAuth étendue, incluant la création de clé d’organisation et des accès MCP/plugins. L’autorisation n’a pas été accordée et la page externe n’a pas été ouverte.
+Cette passe confirme un usage natif de Codex avec Goal et sous-agents dans la session de travail. Une lecture des métadonnées du fil local le 30 décembre confirme aussi un Goal actif et le modèle `gpt-6-luna`. Les retours de plusieurs sous-agents sont observés séparément dans ce travail V3. Les métadonnées ne précisent cependant pas si cette surface Codex est l’extension VS Code ou une autre surface locale. Elles ne remplacent donc pas une preuve propre à l’extension. L’extension officielle Claude Code s’installe et démarre dans VS Code, mais aucune exécution Claude authentifiée n’est prouvée. L’extension attend une connexion. Le flux d’abonnement présenté par l’extension demande une autorisation OAuth étendue, incluant la création de clé d’organisation et des accès MCP/plugins. L’autorisation n’a pas été accordée et la page externe n’a pas été ouverte.
 
 **Conclusion :** parité d’installation partiellement prouvée, parité d’exécution non établie. La décision d’architecture de V3-003 reste provisoire.
 
@@ -16,11 +16,11 @@ Cette passe confirme un usage natif de Codex avec Goal et sous-agents dans la se
 
 | Capacité | Codex | Claude Code | Résultat |
 |---|---|---|---|
-| Extension VS Code détectée | Le panneau Codex est présent dans VS Code. | L’extension Marketplace `anthropic.claude-code` v2.1.358 a été installée et son panneau Sessions s’est ouvert. | Extension installée et panneau Sessions affiché; aucune session authentifiée. |
-| Démarrer/reprendre un travail natif | Le fil Codex courant expose le Goal natif; l’outil natif a confirmé le Goal V3 actif. | Non testé. L’extension affiche l’écran de connexion avant toute session. | Codex observé dans ce fil; Claude non vérifié. |
-| État de session / Goal | L’outil natif de lecture Goal a retourné le Goal actif. | Non testé. | Non équivalent tant que l’authentification Claude n’est pas effectuée. |
-| Délégation de spécialistes | Deux spécialistes natifs ont été réellement lancés pour les vérifications Codex et Claude; leurs résultats ont été reçus séparément. | Non testé. | Le système de sous-agents observé est celui du fil Codex; aucune délégation Claude n’est revendiquée. |
-| Événements et rapports | Les retours distincts des spécialistes Codex/Claude ont été récupérés dans le fil. | Non testé. | Les événements d’extension Claude ne sont pas prouvés. |
+| Extension VS Code détectée | Le panneau Codex est présent dans VS Code. | L’extension Marketplace `anthropic.claude-code` v2.1.358 a été installée et son panneau Sessions s’est ouvert. | Extension installée et panneau Sessions affiché. Aucune session authentifiée. |
+| Démarrer/reprendre un travail natif | Le fil local expose un Goal natif actif. Les métadonnées de lecture indiquent `kind=codex`, `hostId=local` et `model=gpt-6-luna`. Elles ne nomment pas l’extension VS Code. | Non testé. L’extension affiche l’écran de connexion avant toute session. | Codex local observé. La surface VS Code n’est pas identifiée et Claude reste non vérifié. |
+| État de session / Goal | La lecture native des métadonnées a retourné le fil actif et le modèle. L’outil Goal a retourné le Goal V3 actif. | Non testé. | L’état natif Codex est observé dans ce fil. Aucune parité Claude n’est prouvée. |
+| Délégation de spécialistes | Des spécialistes natifs ont été lancés pour les vérifications de baseline, de dépendances et d’évidence. Leurs résultats ont été reçus séparément. | Non testé. | La délégation Codex est observée dans ce fil. Aucune délégation Claude n’est revendiquée. |
+| Événements et rapports | Les retours séparés de spécialistes du fil Codex sont observés. L’un a audité l’installation et la documentation Claude Code, sans exécuter Claude Code. | Non testé. | Les événements de l’extension Claude ne sont pas prouvés. |
 | Abonnement existant, sans API payante | Le fil Codex utilise la session existante. Aucune clé API n’a été créée. | L’option « Claude.ai subscription » est disponible, mais aucune connexion n’a été autorisée. | Pas de preuve d’usage d’un abonnement Claude. |
 | Permissions | Les permissions natives de la session ont été conservées. | Aucun consentement OAuth n’a été donné. | Aucun accès supplémentaire accordé. |
 
@@ -30,7 +30,7 @@ La présence de l’extension, son ouverture et son écran de connexion ne prouv
 
 ## Procédure et résultats observés
 
-1. Vérification initiale des extensions via `code --list-extensions` : `openai.chatgpt` et `openai.codex-audio` apparaissaient; Claude Code n’était pas listé.
+1. Vérification initiale des extensions via `code --list-extensions`. `openai.chatgpt` et `openai.codex-audio` apparaissaient, mais Claude Code n’était pas listé.
 2. Installation depuis le Marketplace officiel : `code --install-extension anthropic.claude-code` a confirmé `anthropic.claude-code v2.1.358` installé.
 3. Le CLI a aussi signalé un refus EPERM en créant un répertoire de logs VS Code. L’installation s’est néanmoins terminée avec succès et la commande a listé l’extension. Ce refus de logs ne prouve pas l’échec du composant.
 4. Le panneau Claude Code « Sessions » s’est chargé. Il affichait « No sessions yet ».
@@ -42,27 +42,29 @@ La présence de l’extension, son ouverture et son écran de connexion ne prouv
 
 Une preuve complète nécessite une session Claude Code autorisée par le propriétaire dans VS Code. Le test doit être fait dans un workspace de test isolé et vérifier au minimum :
 
-1. démarrage de l’extension et authentification par abonnement Claude.ai;
-2. création puis reprise d’une session après redémarrage de VS Code;
-3. réception d’une réponse simple et traçage de l’identité de session sans exposer de secret;
-4. comportement d’une tâche de test bornée et vérification des changements dans le workspace temporaire;
-5. permissions natives, refus d’un accès hors périmètre et absence de clé API créée;
-6. délégation et événements uniquement si cette capacité est effectivement disponible dans l’extension;
+1. démarrer l’extension et s’authentifier par abonnement Claude.ai.
+2. créer puis reprendre une session après redémarrage de VS Code.
+3. recevoir une réponse simple et tracer l’identité de session sans exposer de secret.
+4. exécuter une tâche de test bornée et vérifier les changements dans le workspace temporaire.
+5. vérifier les permissions natives, le refus d’un accès hors périmètre et l’absence de clé API créée.
+6. tester délégation et événements uniquement si cette capacité est effectivement disponible dans l’extension.
 7. nettoyage du workspace temporaire et compte rendu des versions.
 
 Les scopes OAuth doivent être revus dans l’interface avant consentement. Cette passe n’a pas accordé les scopes, et le document ne les traite pas comme acceptés.
 
 ## Provenance et limite d’audit
 
-Les sorties de commande et l’état de l’interface ont été observés pendant cette passe, mais aucun screenshot, export de log ni artefact signé n’a été conservé dans le dépôt. Le commit rend le compte rendu et sa méthode consultables; il ne permet pas à un reviewer distant de reproduire l’état local de VS Code. L’installation est corroborée par la sortie du Marketplace CLI consignée ci-dessus, tandis que l’écran de connexion reste une observation manuelle non exportée.
+Les sorties de commande et l’état de l’interface ont été observés pendant cette passe, mais aucun screenshot, export de log ni artefact signé n’a été conservé dans le dépôt. Le commit rend le compte rendu et sa méthode consultables. Il ne permet pas à un reviewer distant de reproduire l’état local de VS Code. L’installation est corroborée par la sortie du Marketplace CLI consignée ci-dessus. L’écran de connexion reste une observation manuelle non exportée.
+
+La lecture native des métadonnées du fil Codex du 30 décembre est une preuve complémentaire de session, Goal et modèle. Elle ne retourne aucun champ permettant d’identifier VS Code comme surface hôte et ne fournit pas de capture ni de journal exportable. Elle est donc classée comme observation du fil Codex local, sans être comptée comme preuve d’exécution dans l’extension VS Code.
 
 ## Observation Codex CLI avec les fichiers V2
 
-Le 30 décembre 2026, Codex CLI `0.180.0-alpha.5.1` a exécuté un micro-parcours Python dans une fixture jetable contenant les fichiers `starter-kit-codex` du snapshot V2.1.24, commit `5d18f9e94bfba0a95d2140b8319737af38f1f8d6`. Le relevé apparié rapporte 7 tests réussis et 27,927 secondes mesurées par le wrapper externe. Les compteurs sont détaillés dans le suivi [V3-002 #1066](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1066#issuecomment-8216698822). Une tentative V2 antérieure distincte a rapporté 19,160665 secondes; elle n'est pas utilisée dans la paire décrite ici.
+Le 30 décembre 2026, Codex CLI `0.180.0-alpha.5.1` a exécuté un micro-parcours Python dans une fixture jetable contenant les fichiers `starter-kit-codex` du snapshot V2.1.24, commit `5d18f9e94bfba0a95d2140b8319737af38f1f8d6`. Le relevé apparié rapporte 7 tests réussis et 27,927 secondes mesurées par le wrapper externe. Les compteurs sont détaillés dans le suivi [V3-002 #1066](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1066#issuecomment-8216698822). Une tentative V2 antérieure distincte a rapporté 19,160665 secondes. Elle n'est pas utilisée dans la paire décrite ici.
 
 Codex a signalé que le projet n'était pas approuvé et que sa configuration locale ainsi que ses serveurs MCP étaient désactivés. Ce run ne prouve donc pas l'activation des hooks V2. Il ne prouve pas non plus l'exécution dans l'extension VS Code, l'authentification de l'extension ou l'identité du modèle. Aucune approbation de cette configuration ni aucune exécution des hooks n'est établie par les traces disponibles.
 
-Le journal du run a relevé 13 erreurs de chargement parmi les fichiers V2 `.codex/skills/*/SKILL.md`, en raison de l'absence de frontmatter YAML. Un inventaire séparé du snapshot a trouvé 15 fichiers Skill sans frontmatter en première ligne; le journal ne rapporte explicitement que 13 erreurs. La documentation OpenAI précise qu'un Skill Codex doit déclarer `name` et `description` dans un frontmatter YAML ([guide d’évaluation des Skills Codex](https://developers.openai.com/blog/eval-skills)). C'est une incompatibilité observée avec ce chargeur Codex CLI. Son impact sur l'extension VS Code reste à vérifier séparément. La limite de confiance et la provenance déclarée du snapshot sont aussi consignées dans le [suivi V3-002 #1066](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1066#issuecomment-8216917759). Ces commentaires GitHub sont des références de suivi; les traces JSONL brutes ne sont pas versionnées dans ce worktree.
+Le journal du run a relevé 13 erreurs de chargement parmi les fichiers V2 `.codex/skills/*/SKILL.md`, en raison de l'absence de frontmatter YAML. Un inventaire séparé du snapshot a trouvé 15 fichiers Skill sans frontmatter en première ligne. Le journal ne rapporte explicitement que 13 erreurs. La documentation OpenAI précise qu'un Skill Codex doit déclarer `name` et `description` dans un frontmatter YAML ([guide d’évaluation des Skills Codex](https://developers.openai.com/blog/eval-skills)). C'est une incompatibilité observée avec ce chargeur Codex CLI. Son impact sur l'extension VS Code reste à vérifier séparément. La limite de confiance et la provenance déclarée du snapshot sont aussi consignées dans le [suivi V3-002 #1066](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1066#issuecomment-8216917759). Ces commentaires GitHub sont des références de suivi. Les traces JSONL brutes ne sont pas versionnées dans ce worktree.
 
 Cette observation complète la matrice, sans remplacer la preuve de session VS Code du 29 décembre ni lever la porte d'authentification Claude. Elle est distincte d'une comparaison V2/V3 et d'une mesure générale d'efficacité.
 
@@ -79,6 +81,7 @@ Les pages officielles ont été ouvertes et relues pendant cette passe. Elles co
 - Installation Claude Code : **PASS**.
 - Activation du panneau Sessions : **PASS**.
 - Codex natif dans la session actuelle : **OBSERVÉ**, portée limitée au fil et à l’environnement présents.
+- Modèle du fil local au relevé du 30 décembre : **OBSERVÉ** (`gpt-6-luna`). Surface VS Code spécifique : **NON IDENTIFIÉE**.
 - Claude Code authentifié et exécutant une tâche : **NON VÉRIFIÉ**.
 - Parité des Goals, sessions, délégations et événements : **NON PROUVÉE**.
 - Choix final d’architecture : **EN ATTENTE** des preuves authentifiées ou d’une décision de cadrage compatible avec le cahier.
