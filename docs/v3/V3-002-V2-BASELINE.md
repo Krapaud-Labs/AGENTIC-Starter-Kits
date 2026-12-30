@@ -104,10 +104,21 @@ Ces neuf commandes sont des fixtures locales sans prompt utilisateur ni appel de
 | Interventions humaines | NOT MEASURED | Aucun parcours natif utilisateur n'est exécuté. |
 | CPU/RSS propres à chaque scénario | NOT MEASURED | Les mesures de ressources disponibles concernent seulement la suite shell complète. |
 | Croissance du stockage local temporaire | NOT MEASURED | Aucune mesure avant/après des répertoires temporaires n'a été collectée. |
-| Stockage/rétention GitHub Actions | NOT MEASURED | Aucun artefact CI correspondant à ce relevé n'a été lu. |
+| Stockage/rétention GitHub Actions | PARTIELLEMENT MESURÉ | Les runs #1771 et #251 associés au commit V2.1.24 ont chacun 0 artefact et 0 octet téléversé. Le stockage du replay local, des caches et des logs reste NOT MEASURED. |
 | Qualité comparative V2/V3 | NOT PROVEN | Aucun candidat V3 n'a encore exécuté les mêmes tâches et le même barème. |
 
 Les valeurs absentes ne valent pas zéro. Elles ne servent pas à annoncer une économie, une amélioration de qualité ou une comparaison des agents.
+
+## Mesure des artefacts Actions associés au commit V2.1.24
+
+Cette observation concerne les runs Actions déclenchés par le push de la baseline, pas les suites locales rejouées le 30 décembre.
+
+| Run | Workflow | SHA de tête | Résultat | Artefacts téléversés | Taille téléversée |
+|---|---|---|---|---:|---:|
+| #1771 | Validate starter kits | `5d18f9e94bfba0a95d2140b8319737af38f1f8d6` | success | 0 | 0 octet |
+| #251 | Publish release and repository about | `5d18f9e94bfba0a95d2140b8319737af38f1f8d6` | success | 0 | 0 octet |
+
+Les listes d’artefacts des deux runs sont vides. Aucun nombre de jours de rétention n’est donc applicable aux artefacts uploadés. La taille des caches, des logs Actions et du stockage général du dépôt n’est pas mesurée par cette observation.
 
 ## Artefacts et reproductibilité
 
