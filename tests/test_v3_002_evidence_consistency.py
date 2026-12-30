@@ -89,6 +89,20 @@ class V3002EvidenceConsistencyTests(unittest.TestCase):
         self.assertIn("était associé aux runs au moment de la première analyse", baseline)
         self.assertIn("Une revue ultérieure de cette paire est décrite plus bas", baseline)
 
+    def test_codex_startup_failure_is_excluded_before_model_invocation(self):
+        attempts = {
+            item["run_id"]: item for item in self.evidence["excluded_attempts"]
+        }
+        attempt = attempts["codex-explicit-model-20261230T123602Z"]
+
+        self.assertEqual(attempt["status"], "excluded_before_model")
+        self.assertFalse(attempt["model_invocation_observed"])
+        self.assertIn("Operation not permitted", attempt["reason"])
+        self.assertNotIn(
+            attempt["run_id"],
+            {item["run_id"] for item in self.evidence["native_microtask_runs"]},
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

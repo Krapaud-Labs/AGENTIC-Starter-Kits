@@ -523,6 +523,15 @@
       "run_id": "codex-no-kit-20261230-093023Z",
       "status": "prompt-mismatch-reference",
       "reason": "Same starting fixture, but the prompt included an extra sentence stating that no kit was installed; 78316 input tokens and 15.542359 seconds were recorded and are not part of the exact-prompt pair."
+    },
+    {
+      "run_id": "codex-explicit-model-20261230T123602Z",
+      "status": "excluded_before_model",
+      "evidence_class": "NATIVE_CODEX_CLI_STARTUP_FAILURE",
+      "client": "codex-cli 0.180.0-alpha.5.1",
+      "requested_model": "gpt-6.3-astra",
+      "model_invocation_observed": false,
+      "reason": "Codex exec failed while initializing its in-process app-server client with Operation not permitted (os error 1). The model was not invoked, so the attempt is excluded from all measurements."
     }
   ]
 }
