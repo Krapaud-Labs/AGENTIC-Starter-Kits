@@ -73,3 +73,5 @@ Avant de rendre la main, le garde canonise les statuts descriptifs uniquement si
 ## Programme V3
 
 Le kit V2.1.24 reste la version distribuée. Le chantier V3 est suivi séparément dans [le rapport d’intégration native](../docs/v3/V3-004-NATIVE-INTEGRATION-POC.md) et [l’ADR du noyau local](../docs/v3/V3-003-ARCHITECTURE-ADR.md). Aucune session Claude authentifiée n’est prouvée, et aucun abonnement ou accès payant n’est requis pour poursuivre le chantier. Les contrats documentés et les tests locaux ne sont pas présentés comme une exécution Claude.
+
+La baseline et le protocole V2 sont documentés dans [V3-002](../docs/v3/V3-002-V2-BASELINE.md) et [son protocole de benchmark](../docs/v3/V3-002-BENCHMARK-PROTOCOL.md). Les tests de contrats Claude ne sont pas une session Claude réelle; aucune exécution Claude ni aucun abonnement payant ne sont requis pour la baseline.
