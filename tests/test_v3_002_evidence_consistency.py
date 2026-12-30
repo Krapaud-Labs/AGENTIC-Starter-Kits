@@ -83,6 +83,12 @@ class V3002EvidenceConsistencyTests(unittest.TestCase):
         self.assertIn("one matched pair", limitations)
         self.assertNotIn("no quality review", limitations)
 
+        baseline = (REPO_ROOT / "docs/v3/V3-002-V2-BASELINE.md").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("était associé aux runs au moment de la première analyse", baseline)
+        self.assertIn("Une revue ultérieure de cette paire est décrite plus bas", baseline)
+
 
 if __name__ == "__main__":
     unittest.main()
