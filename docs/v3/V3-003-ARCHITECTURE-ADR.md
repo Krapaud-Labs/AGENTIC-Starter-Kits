@@ -1,6 +1,6 @@
-# V3-003 : ADR provisoire du noyau local
+# V3-003 : ADR du noyau local
 
-- **État :** proposition de prototype, décision définitive en attente de V3-004.
+- **État :** décision confirmée pour le prototype V3 après les observations V3-004, avec limites explicites sur les clients natifs.
 - **Issue :** [V3-003 #1068](https://github.com/Krapaud-Labs/AGENTIC-Starter-Kits/issues/1068).
 - **Référence V2 :** 2.1.24, commit `5d18f9e94bfba0a95d2140b8319737af38f1f8d6`.
 - **Périmètre :** architecture et contrats du prototype. Aucune capacité V2 n'est transférée; la porte V3-005 s'appliquera à chaque transfert ultérieur.
@@ -18,7 +18,7 @@ La V3 doit donner une source d'état durable et déterministe sans remplacer les
 3. Le noyau décide de l'état et des obligations à partir d'entrées structurées; le modèle réalise le travail autorisé.
 4. Redémarrage, retry, concurrence et réponse tardive ne doivent pas produire de doublon ni écraser un autre scope.
 5. Les projets consommateurs et les états V2 ne sont jamais migrés pendant un prototype.
-6. L'architecture, le contrat et le packaging restent provisoires jusqu'aux preuves du PoC natif V3-004.
+6. La décision d'architecture est confirmée après V3-004. Le packaging multi-OS et les capacités natives non observées restent à valider dans les cartes dédiées.
 
 ## Options comparées
 
@@ -48,9 +48,20 @@ Ces comparaisons reposent sur le code et les documents V2 inspectés, pas sur un
 - Les adaptateurs Codex et Claude traduisent uniquement les événements et capacités effectivement disponibles. Les différences sont consignées, pas masquées par le noyau.
 - Aucun daemon, serveur TCP, télémétrie distante, service IA ni dépendance tierce n'est ajouté au prototype.
 
-## Pourquoi ce n'est pas encore une décision finale
+## Décision confirmée après V3-004
 
-Le candidat Python/SQLite/CLI réduit la rupture avec la V2, mais le gain sur les fichiers atomiques, les limites de performances, le comportement multi-processus, le packaging Mac/Linux/Windows et les capacités natives Codex/Claude ne sont pas établis. Le prototype doit être mesuré et le PoC V3-004 doit vérifier les extensions réellement authentifiées. La décision finale peut conserver, modifier ou rejeter cette proposition.
+Le noyau V3 adopte Python de la bibliothèque standard, SQLite local, une CLI JSON versionnée et des hooks/adaptateurs natifs minces. Il ne contient pas d'appel de modèle et n'impose ni extension VS Code AGENTIC, ni serveur MCP, ni infrastructure ou API payante. MCP reste une option distincte qui ne sera ajoutée que si un besoin mesuré le justifie.
+
+Les adaptateurs Codex et Claude restent séparés. Chacun expose uniquement les capacités effectivement disponibles dans son client. Une capacité indisponible ou non observée est signalée comme telle, sans fabriquer une parité. V3-004 a observé un fil Codex natif, mais n'a pas identifié avec preuve la surface IDE. L'exécution Claude reste non vérifiée, car aucun abonnement Claude n'est disponible pour ce projet. Ces limites ne justifient pas de demander un abonnement ni de retarder le noyau déterministe.
+
+Cette décision confirme le candidat du prototype et les frontières du noyau. Elle ne constitue pas un benchmark de performance, une preuve de compatibilité multi-OS ou une validation de toutes les intégrations natives. Ces éléments restent mesurés dans les cartes correspondantes avant distribution stable.
+
+### Raisons
+
+- La CLI JSON et les hooks préservent les surfaces natives existantes et évitent de supposer un accès aux états privés des IDE.
+- Python et SQLite sont déjà utilisables sans service distant ni dépendance tierce obligatoire, et le prototype couvre transactions, reprise, idempotence et isolation de scope.
+- Les preuves V3-004 ne démontrent ni une parité d'exécution Claude ni une surface Codex spécifique à VS Code. L'architecture doit donc modéliser les différences plutôt que les masquer.
+- Le noyau local minimal est réversible et conserve l'option d'un adaptateur supplémentaire si les tests de capacité et de performance en démontrent la valeur.
 
 ## Critères du prototype
 
