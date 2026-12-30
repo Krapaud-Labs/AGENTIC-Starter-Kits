@@ -10,7 +10,7 @@
 
 Cette passe confirme un usage natif de Codex avec Goal et sous-agents dans la session de travail. Une lecture des métadonnées du fil local le 30 décembre confirme aussi un Goal actif et le modèle `gpt-6-luna`. Les retours de plusieurs sous-agents sont observés séparément dans ce travail V3. Les métadonnées ne précisent cependant pas si cette surface Codex est l’extension VS Code ou une autre surface locale. Elles ne remplacent donc pas une preuve propre à l’extension. L’extension officielle Claude Code s’installe et démarre dans VS Code, mais aucune exécution Claude authentifiée n’est prouvée. L’extension attend une connexion. Le flux d’abonnement présenté par l’extension demande une autorisation OAuth étendue, incluant la création de clé d’organisation et des accès MCP/plugins. L’autorisation n’a pas été accordée et la page externe n’a pas été ouverte.
 
-**Conclusion :** parité d’installation partiellement prouvée, parité d’exécution non établie. La décision d’architecture de V3-003 reste provisoire.
+**Conclusion :** l’installation des extensions a été observée, mais la parité d’exécution ne l’est pas. V3-004 confirme pour le prototype le noyau Python/SQLite local avec CLI JSON et adaptateurs natifs séparés. Cette décision n’affirme ni une exécution Claude, ni une surface Codex spécifiquement VS Code. L’absence d’abonnement Claude n’est pas une porte.
 
 ## Matrice des preuves
 
@@ -74,6 +74,6 @@ Les pages officielles ont été ouvertes et relues pendant cette passe. Elles co
 - Modèle du fil local au relevé du 30 décembre : **OBSERVÉ** (`gpt-6-luna`). Surface VS Code spécifique : **NON IDENTIFIÉE**.
 - Claude Code authentifié et exécutant une tâche : **NON VÉRIFIÉ**, aucun abonnement disponible; aucune action attendue du propriétaire.
 - Parité des Goals, sessions, délégations et événements : **NON PROUVÉE**.
-- Choix final d’architecture : **À confirmer dans l’ADR V3-003** à partir des capacités observées et documentées. L’absence d’abonnement Claude ne constitue pas un blocage ni une preuve de parité.
+- Choix d’architecture pour le prototype : **CONFIRMÉ** dans [l’ADR V3-003](V3-003-ARCHITECTURE-ADR.md). Les limites d’exécution native Claude et d’identification de la surface Codex IDE restent explicites et ne sont pas présentées comme PASS.
 
 Aucune clé API, dépense, modification d’un projet consommateur ou autorisation OAuth n’a été effectuée.

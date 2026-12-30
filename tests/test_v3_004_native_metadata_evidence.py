@@ -9,6 +9,7 @@ EVIDENCE_PATH = (
     / "docs/v3/evidence/V3-004-codex-local-thread-metadata.json"
 )
 REPORT_PATH = REPO_ROOT / "docs/v3/V3-004-NATIVE-INTEGRATION-POC.md"
+ADR_PATH = REPO_ROOT / "docs/v3/V3-003-ARCHITECTURE-ADR.md"
 
 
 class V3004NativeMetadataEvidenceTests(unittest.TestCase):
@@ -17,6 +18,7 @@ class V3004NativeMetadataEvidenceTests(unittest.TestCase):
         cls.raw_evidence = EVIDENCE_PATH.read_text(encoding="utf-8")
         cls.evidence = json.loads(cls.raw_evidence)
         cls.report = REPORT_PATH.read_text(encoding="utf-8")
+        cls.adr = ADR_PATH.read_text(encoding="utf-8")
 
     def test_native_codex_observation_is_structured(self):
         self.assertEqual(
@@ -59,6 +61,13 @@ class V3004NativeMetadataEvidenceTests(unittest.TestCase):
     def test_specialist_provenance_is_codex_not_claude(self):
         self.assertIn("spécialistes Codex affectés à cette revue", self.report)
         self.assertIn("La provenance des spécialistes est Codex", self.report)
+
+    def test_architecture_decision_is_confirmed_with_native_limits(self):
+        self.assertIn("CONFIRMÉ", self.report)
+        self.assertIn("décision confirmée pour le prototype V3", self.adr)
+        self.assertIn("aucun abonnement Claude", self.adr)
+        self.assertIn("Les adaptateurs Codex et Claude restent séparés", self.adr)
+        self.assertIn("MCP reste une option distincte", self.adr)
 
 
 if __name__ == "__main__":
