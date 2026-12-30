@@ -109,6 +109,8 @@ Dans cette paire unique, l'exécution avec les fichiers V2 présents rapporte 3,
 
 Les chiffres ne sont pas un benchmark stabilisé. Deux autres exécutions sans kit du même stub ont rapporté 50 783 et 78 316 tokens d'entrée, avec un prompt ayant une phrase d'environnement supplémentaire dans l'une d'elles. Cette variabilité du contexte client et l'absence d'identifiant du modèle interdisent d'attribuer causalement le différentiel au kit ou d'en faire un gain ou une régression générale. Les runs secondaires sont conservés dans le JSON d'évidence avec leur statut d'exclusion.
 
+Une revue qualité aveugle des deux sorties a été réalisée après les runs. Le reviewer a reçu les candidats anonymisés et le même barème, puis a conclu que les deux implémentations étaient équivalentes et que les deux suites passaient. Le candidat avec les fichiers V2 présents contient deux tests explicites supplémentaires. Ce résultat n’établit aucun effet causal du kit, puisque la configuration V2 n’était pas approuvée ou activée. Les candidats et leurs empreintes sont conservés dans [`evidence/V3-002-blind-quality-review.md`](evidence/V3-002-blind-quality-review.md).
+
 Le stderr du run V2 contient des erreurs de chargement pour plusieurs fichiers `.codex/skills/*/SKILL.md`, qui n'ont pas de frontmatter YAML reconnu par ce client, ainsi que des avertissements d'icônes et de snapshot shell. Le travail de code a néanmoins abouti. L'impact sur la découverte ou l'usage des Skills reste à vérifier séparément avec l'extension VS Code. Une tentative de lancement préalable a échoué avant l'appel du modèle à cause de la restriction de l'app-server local; elle n'est pas incluse dans les mesures du run réussi.
 
 ## Métriques absentes ou limitées
@@ -122,6 +124,7 @@ Le stderr du run V2 contient des erreurs de chargement pour plusieurs fichiers `
 | Tokens d'entrée/sortie | MESURÉ, comparaison non stabilisée | Une paire avec prompt identique rapporte 58 458 sans kit et 190 031 avec les fichiers V2 présents; les runs secondaires sans kit montrent une variation entre 50 783 et 78 316. |
 | Temps actif / attente d'un agent | PARTIELLEMENT MESURÉ | Durée murale des deux appels Codex mesurée; découpage actif/attente absent. |
 | Appels d'outils et relances | PARTIELLEMENT MESURÉ | Événements Codex visibles; les appels internes/attentes non exposés ne sont pas déduits. |
+| Qualité fonctionnelle sans kit / fichiers V2 présents | PARTIELLEMENT MESURÉ | Revue aveugle d’une paire: code jugé équivalent, deux suites passées, couverture de tests différente; aucun effet attribué au kit. |
 | Interventions humaines | PARTIELLEMENT MESURÉ | Aucun prompt de clarification utilisateur; une approbation d'environnement a été nécessaire pour joindre l'app-server local. |
 | CPU/RSS propres à chaque scénario | PARTIELLEMENT MESURÉ | `RUSAGE_CHILDREN` autour du processus CLI; cette mesure ne représente pas la somme du process tree. |
 | Croissance du stockage local temporaire | NOT MEASURED | Aucune mesure avant/après des répertoires temporaires n'a été collectée. |
@@ -147,6 +150,7 @@ Les relevés structurés, sorties brutes conservées et scénarios sont versionn
 
 - `V3-002-targeted-runs.json` : commandes, durée, code de sortie, mesures natives, exclusions et limites des dix replays, de la suite Python et des parcours Codex.
 - `V3-002-stop-repeat.log` et `fixtures/V3-002-stop-repeat/test-stop-repeat.sh` : résultat reproductible des trois appels Stop sur preuves complètes et du cas négatif CI.
+- `V3-002-blind-quality-review.md` et ses dossiers candidats : sorties et tests anonymisés, verdict indépendant et empreintes.
 - `fixtures/V3-002-normalize-label/` : prompt et fichiers initiaux communs aux parcours sans kit et V2.
 - `V3-002-shell-suite.log` : sortie brute de la suite shell mesurée, avec résumé 74/74.
 - `V3-002-shell-measurement.json` : horodatage, environnement, durée, CPU, RSS, code de sortie et sortie brute du run mesuré.

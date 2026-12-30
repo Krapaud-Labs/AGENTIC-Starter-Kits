@@ -475,6 +475,22 @@
       }
     }
   ],
+  "blind_quality_review": {
+    "artifact": "docs/v3/evidence/V3-002-blind-quality-review.md",
+    "reviewer": "Peirce, QA indépendant",
+    "candidate_mapping": {
+      "candidate-a": "matched no-kit Codex CLI run",
+      "candidate-b": "matched Codex CLI run with V2.1.24 files present; project configuration unapproved and disabled"
+    },
+    "verdict": "both implementations correct and functionally equivalent in this pair; both test suites pass",
+    "coverage_difference": "candidate-b adds two explicit tests for non-string types and mixed whitespace/separators",
+    "extra_probes": "both candidates passed probes for Unicode whitespace, empty/mixed separators, Unicode lowercase conversion, and non-string values",
+    "limitations": [
+      "The reviewer evaluated one matched pair; model identity is not reported.",
+      "V2 project configuration was not approved or active, so no difference is causally attributed to the kit.",
+      "The review does not compare the V2 output against a V3 candidate."
+    ]
+  },
   "excluded_attempts": [
     {
       "run_id": "v2-setup-20261230T092440Z",
